@@ -1,64 +1,18 @@
-<div class="company-grid" id="companyGrid"></div>
-
-<script type="module">
-
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
-  getFirestore,
-  collection,
-  getDocs
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
-
-  apiKey:"AIza...",
-  authDomain:"soukeiengekisai.firebaseapp.com",
-  projectId:"soukeiengekisai",
-  storageBucket:"soukeiengekisai.firebasestorage.app",
-  messagingSenderId:"421329522934",
-  appId:"1:421329522934:web:5011ab66c01335f12a5cd7"
-
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
-async function loadTheatres(){
-
-  const grid =
-    document.getElementById("companyGrid");
-
-  const snapshot =
-    await getDocs(collection(db,"theatres"));
-
-  grid.innerHTML = "";
-
-  snapshot.forEach(doc=>{
-
-    const data = doc.data();
-
-    grid.innerHTML += `
-      <div class="company-card">
-
-        <h3>${data.name}</h3>
-
-        <p>${data.university}</p>
-
-        <p>
-          次回公演：
-          ${data.nextShow}
-        </p>
-
-      </div>
-    `;
-
-  });
-
-}
-
-loadTheatres();
-
-</script>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url=Participant.html">
+  <title>ビラネ | Coming Soon... | Stage Link</title>
+  <style>body{margin:48px 24px;background:#FDFAF7;color:#1A1410;font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;line-height:1.8}main{max-width:640px;margin:auto}a{color:#8B1A2F}</style>
+</head>
+<body>
+  <main>
+    <h1>Coming Soon...</h1>
+    <p>ビラネの利用をご検討の団体様はこちらへ</p>
+    <p><a href="Participant.html">ビラネのご案内・お問い合わせ</a></p>
+  </main>
+</body>
+</html>

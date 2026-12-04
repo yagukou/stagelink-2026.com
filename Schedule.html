@@ -616,10 +616,12 @@
       <div class="heading-line"></div>
     </div>
 
+    <p style="text-align:center;">ビラネは公開準備中です。<a href="Participant.html">ご利用をご検討の団体様はこちらへ</a></p>
+
     <div class="top-tabs">
       <button type="button" class="top-tab active" onclick="switchTab('all', this)">すべて</button>
       <button type="button" class="top-tab" onclick="switchTab('events', this)">公演・企画</button>
-      <button type="button" class="top-tab" onclick="switchTab('requests', this)">ビラ折込</button>
+      <button type="button" class="top-tab" disabled>ビラ折込（公開準備中）</button>
     </div>
 
     <div class="schedule-sheet">
@@ -634,7 +636,7 @@
             <input type="text" id="events-search" class="search-input" placeholder="公演名・企画名・劇団名・会場で探す" oninput="filterScheduleItems()">
             <select id="events-kind-filter" class="filter-select" onchange="filterScheduleItems()">
               <option value="all">すべて</option>
-              <option value="performance">参加劇団の公演</option>
+              <option value="performance" disabled>参加劇団の公演（公開準備中）</option>
               <option value="event">企画</option>
             </select>
             <select id="events-troupe-filter" class="filter-select" onchange="filterScheduleItems()">
@@ -649,7 +651,7 @@
       </div>
 
       <!-- 2. ビラ折込スケジュール（新しい順） -->
-      <div id="requests-section" style="margin-top: 48px;">
+      <div id="requests-section" hidden style="margin-top: 48px;">
         <div class="section-header">
           <div class="section-title">
             <span>ビラ折込</span>
@@ -690,11 +692,7 @@
     let allTroupes = [];
     let allRequests = [];
 
-    const SUPABASE_URL = "https://azdvqobryrpxriftaale.supabase.co";
-    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF6ZHZxb2JyeXJweHJpZnRhYWxlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEzMzIzNjYsImV4cCI6MjA5NjkwODM2Nn0.tLopMSF670ok2jXHq6_G-MYtIajdCrxmsQ4TDIv5u_A";
-    const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
-    });
+    // ビラネ休止中は専用DBに接続しない。復旧方法: docs/birane-coming-soon.md
 
     const EVENTS_URL = "https://blviywoprvcatwwrrysi.supabase.co";
     const EVENTS_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJsdml5d29wcnZjYXR3d3JyeXNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MzM2MDUsImV4cCI6MjA5ODAwOTYwNX0.SAp7KNf21RKE5SStRlazyX5zKe-LVVCcEHz_fBV6UP8";
@@ -770,18 +768,17 @@
     }
 
     async function fetchAllData() {
-      const [eventsRes, perfsRes, troupesRes, reqsRes] = await Promise.all([
-        dbEvents.from('events').select('*'),
-        db.from('performances').select('*'),
-        db.from('troupes').select('*'),
-        db.from('requests').select('*')
-      ]);
+      const eventsRes = await dbEvents.from('events').select('*');
+      // 既存の描画処理には空配列を渡し、ビラネのデータを取得しない。
+      const perfsRes = { data: [], error: null };
+      const troupesRes = { data: [], error: null };
+      const reqsRes = { data: [], error: null };
 
       allPerformances = perfsRes.error ? [] : (perfsRes.data || []);
       allTroupes = troupesRes.error ? [] : (troupesRes.data || []);
       populateTroupeFilter();
 
-      if (eventsRes.error && perfsRes.error) {
+      if (eventsRes.error) {
         console.error('公演・企画取得エラー:', eventsRes.error, perfsRes.error);
         document.getElementById('events-container').innerHTML =
           `<div class="empty">読み込みに失敗しました。</div>`;
