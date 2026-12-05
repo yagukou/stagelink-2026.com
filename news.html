@@ -77,7 +77,7 @@
       /* ▼ カテゴリータブ：要素ごとに薄い下線 ＋ パステルマーカーアニメーション ▼ */
       .category-tabs {
         display: flex;
-        gap: 22px;
+        gap: 20px;
         flex-wrap: wrap;
         margin-bottom: 30px;
       }
@@ -112,10 +112,11 @@
         transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
       }
       .tab-btn[data-cat="すべて"]::before { background-color: rgba(255, 232, 117, 0.85); }
-      .tab-btn[data-cat="チケット"]::before { background-color: rgba(186, 225, 250, 0.85); }
+      .tab-btn[data-cat="学生演劇人へのインタビュー・クロストーク企画"]::before { background-color: rgba(232, 216, 248, 0.85); }
+      .tab-btn[data-cat="コラム"]::before { background-color: rgba(186, 225, 250, 0.85); }
       .tab-btn[data-cat="公演情報"]::before { background-color: rgba(255, 192, 209, 0.85); }
       .tab-btn[data-cat="トピックス"]::before { background-color: rgba(184, 235, 206, 0.85); }
-      .tab-btn[data-cat="アーカイブ"]::before { background-color: rgba(232, 216, 248, 0.85); }
+      .tab-btn[data-cat="開催企画"]::before { background-color: rgba(255, 214, 179, 0.85); }
 
       .tab-btn:hover,
       .tab-btn:active,
@@ -168,14 +169,15 @@
       }
 
       .news-body-wrap { flex-grow: 1; min-width: 0; }
-      .news-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+      .news-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
       .news-date { color: var(--ink-muted); font-size: 13px; font-family: 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.05em; }
       .news-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 11px; border-radius: 4px; letter-spacing: 0.04em; }
 
-      .tag-ticket { background: #e3effa; color: #2b5b84; }
+      .tag-interview { background: #f2eafb; color: #5b3a7d; }
+      .tag-column { background: #e3effa; color: #2b5b84; }
       .tag-info { background: #f6e8ec; color: #8D3043; }
-      .tag-topics { background: #edeae2; color: #57534a; }
-      .tag-ago { background: #e6e6e6; color: #555555; }
+      .tag-topics { background: #e5f4ec; color: #2d6647; }
+      .tag-event { background: #fdf0e4; color: #9c5319; }
 
       .news-title {
         font-size: 16px;
@@ -401,10 +403,11 @@
       </div>
       <div class="category-tabs">
         <button class="tab-btn active" data-cat="すべて" onclick="filterCategory('すべて')">すべて</button>
-        <button class="tab-btn" data-cat="チケット" onclick="filterCategory('チケット')">チケット</button>
+        <button class="tab-btn" data-cat="学生演劇人へのインタビュー・クロストーク企画" onclick="filterCategory('学生演劇人へのインタビュー・クロストーク企画')">学生演劇人へのインタビュー・クロストーク企画</button>
+        <button class="tab-btn" data-cat="コラム" onclick="filterCategory('コラム')">コラム</button>
         <button class="tab-btn" data-cat="公演情報" onclick="filterCategory('公演情報')">公演情報</button>
         <button class="tab-btn" data-cat="トピックス" onclick="filterCategory('トピックス')">トピックス</button>
-        <button class="tab-btn" data-cat="アーカイブ" onclick="filterCategory('アーカイブ')">アーカイブ</button>
+        <button class="tab-btn" data-cat="開催企画" onclick="filterCategory('開催企画')">開催企画</button>
       </div>
       <div id="news-list" class="news-list-container"></div>
       <div id="pagination" class="pagination"></div>
@@ -487,9 +490,10 @@
       }
 
       function getTagClass(category) {
-        if (category === 'チケット') return 'tag-ticket';
+        if (category === '学生演劇人へのインタビュー・クロストーク企画') return 'tag-interview';
+        if (category === 'コラム') return 'tag-column';
         if (category === '公演情報') return 'tag-info';
-        if (category === 'アーカイブ') return 'tag-ago';
+        if (category === '開催企画') return 'tag-event';
         return 'tag-topics';
       }
 
@@ -520,7 +524,7 @@
                 <div class="news-body-wrap">
                   <div class="news-meta">
                     <span class="news-date">${dateStr}</span>
-                    <span class="news-tag ${tagClass}">${item.category || 'トピックス'}</span>
+                    <span class="news-tag ${tagClass}">${escapeHtml(item.category || 'トピックス')}</span>
                   </div>
                   <h4 class="news-title">${escapeHtml(trans.title)}</h4>
                 </div>
