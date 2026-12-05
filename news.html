@@ -52,22 +52,27 @@
       .container { max-width: 940px; margin: 0 auto; padding: 40px 20px; }
       
       .page-header {
-        margin-bottom: 28px;
+        margin-bottom: 30px;
+      }
+      /* 見出しテキストと下の6色ラインの幅をぴったり揃えるラッパー */
+      .page-title-box {
+        display: inline-block;
       }
       .page-title {
         font-family: var(--font-tazugane);
         font-size: 32px;
         font-weight: 700;
-        margin: 0 0 12px 0;
+        margin: 0 0 10px 0;
         color: #1a1918;
         letter-spacing: 0.06em;
+        line-height: 1.2;
       }
 
-      /* ▼ Stage Link NEWS 下のパステル6色均等アクセントライン ▼ */
+      /* ▼ Stage Link NEWS 下のパステル6色均等ライン（文字幅いっぱい・太さ9px） ▼ */
       .title-pastel-line {
         display: flex;
-        width: 132px;
-        height: 4px;
+        width: 100%;
+        height: 9px;
         border-radius: 999px;
         overflow: hidden;
       }
@@ -164,7 +169,7 @@
       .news-item:hover,
       .news-item:active { transform: translateX(4px); }
 
-      /* サムネイル（画像あり） */
+      /* サムネイル（画像あり・固定デフォルト画像共通） */
       .news-thumb {
         width: 132px;
         height: 88px;
@@ -176,25 +181,6 @@
         background-color: #fff;
         box-shadow: 0 2px 6px rgba(0,0,0,0.08);
         border: 1px solid var(--border-paper);
-      }
-
-      /* サムネイルなし用プレースホルダー（頭位置を完全に揃える） */
-      .news-thumb-placeholder {
-        width: 132px;
-        height: 88px;
-        border-radius: 6px;
-        flex-shrink: 0;
-        box-sizing: border-box;
-        background-color: #f4f1ea;
-        border: 1px dashed #d6cfc2;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #b5aea0;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        user-select: none;
       }
 
       .news-body-wrap { flex-grow: 1; min-width: 0; }
@@ -438,14 +424,13 @@
 
       @media (max-width: 640px) {
         .page-title { font-size: 26px; }
-        .title-pastel-line { width: 108px; height: 3.5px; }
+        .title-pastel-line { height: 7px; }
         .category-tabs { gap: 14px; }
         .tab-btn { font-size: 13px; padding: 6px 4px 8px 4px; }
         .tab-btn::before { bottom: 7px; height: 8px; }
         .news-list-container { padding: 4px 16px; }
         .news-item { gap: 14px; padding: 16px 0; }
-        .news-thumb, .news-thumb-placeholder { width: 92px; height: 66px; }
-        .news-thumb-placeholder { font-size: 9px; }
+        .news-thumb { width: 92px; height: 66px; }
         .news-title { font-size: 14px; }
         .notebook-sheet { padding: 28px 20px 36px 26px; }
         .notebook-sheet::before { left: 12px; }
@@ -457,6 +442,9 @@
       const SUPABASE_URL = "https://blviywoprvcatwwrrysi.supabase.co";
       const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJsdml5d29wcnZjYXR3d3JyeXNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MzM2MDUsImV4cCI6MjA5ODAwOTYwNX0.SAp7KNf21RKE5SStRlazyX5zKe-LVVCcEHz_fBV6UP8";
       const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      // ★ サムネイル未設定の記事に固定表示する写真URL
+      const DEFAULT_THUMB_URL = "";
     </script>
   </head>
   <body>
@@ -467,9 +455,11 @@
 
     <div id="list-view" class="container">
       <div class="page-header">
-        <h2 class="page-title">Stage Link NEWS</h2>
-        <div class="title-pastel-line" aria-hidden="true">
-          <span></span><span></span><span></span><span></span><span></span><span></span>
+        <div class="page-title-box">
+          <h2 class="page-title">Stage Link NEWS</h2>
+          <div class="title-pastel-line" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
         </div>
       </div>
       <div class="category-tabs">
@@ -594,9 +584,9 @@
             const globalIndex = allNews.findIndex(n => n.id === item.id);
             const { thumb } = parseImages(item.image_url);
 
-            const thumbHtml = thumb
-              ? `<img class="news-thumb" src="${escapeHtml(thumb)}" alt="" loading="lazy">`
-              : `<div class="news-thumb-placeholder" aria-hidden="true">Stage Link</div>`;
+            // サムネイル設定があればそれを、なければ固定デフォルト画像を表示
+            const displayThumb = thumb || DEFAULT_THUMB_URL;
+            const thumbHtml = `<img class="news-thumb" src="${escapeHtml(displayThumb)}" alt="" loading="lazy">`;
 
             listContainer.innerHTML += `
               <div class="news-item" onclick="openDetailPage(${globalIndex})">
@@ -680,7 +670,7 @@
         const url = location.href;
         const btn = document.getElementById('copy-link-btn');
         const original = btn.innerText;
-        const showCopied = () => { btn.innerText = '✅ コピーしました'; setTimeout(() => { btn.innerText = original; }, 1800); };
+        const showCopied = () => { btn.innerText = 'シェアありがとうございます！リンクをコピーしました'; setTimeout(() => { btn.innerText = original; }, 1800); };
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(showCopied).catch(() => { prompt('このURLをコピーしてください:', url); });
         } else {
