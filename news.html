@@ -5,64 +5,359 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google" content="notranslate">
     <title>ニュース一覧｜早慶演劇祭</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+    
     <style>
+      :root {
+        --paper-bg: #f5f2eb;       /* デスクや台本の背景色 */
+        --paper-sheet: #fcfbf7;    /* 上質紙ノートの紙面色 */
+        --ink-main: #262523;       /* 真っ黒ではない、インクのような深いチャコール */
+        --ink-muted: #757169;
+        --crimson: #8D3043;        /* 学生演劇の熱量を表す深い臙脂色 */
+        --rule-line: rgba(141, 48, 67, 0.12);
+        --border-paper: #e2ddd2;
+      }
+
+      /* 上質紙の「ざらざら感」を生むノイズテクスチャ */
       body {
         margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", sans-serif;
-        background: #fcfbfa;
-        color: #333;
-        padding-bottom: 60px;
+        font-family: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+        background-color: var(--paper-bg);
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+        color: var(--ink-main);
+        padding-bottom: 90px;
+        -webkit-font-smoothing: antialiased;
       }
-      .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
-      .breadcrumb { font-size: 13px; color: #888; margin-bottom: 10px; }
-      .page-title { font-size: 28px; font-weight: bold; margin: 0 0 30px 0; color: #111; }
 
-      .category-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; border-bottom: 1px solid #eaeaea; padding-bottom: 20px; }
-      .tab-btn { background: #f1f0ea; color: #555; border: none; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-size: 14px; font-weight: 500; transition: 0.2s; }
-      .tab-btn:hover { background: #e5e4de; }
-      .tab-btn.active { background: #111; color: #fff; }
+      /* 読了プログレスバー（記事詳細画面で表示） */
+      .reading-progress-wrap {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: rgba(0, 0, 0, 0.05);
+        z-index: 1000;
+        display: none;
+      }
+      .reading-progress-bar {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #8D3043, #c85a6e);
+        transition: width 0.1s ease-out;
+      }
 
-      .news-list-container { border-top: 1px solid #eaeaea; margin-bottom: 30px; }
-      .news-item { display: flex; align-items: center; padding: 20px 0; border-bottom: 1px solid #eaeaea; cursor: pointer; transition: background-color 0.2s ease; text-decoration: none; color: inherit; }
-      .news-item:hover { background-color: #f7f6f0; }
-      .news-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 140px; flex-shrink: 0; }
-      .news-date { color: #666; font-size: 14px; font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: 500; }
-      .news-tag { display: inline-block; font-size: 12px; font-weight: bold; padding: 4px 0; width: 110px; text-align: center; border-radius: 12px; border: 1px solid transparent; }
+      .container { max-width: 940px; margin: 0 auto; padding: 36px 20px; }
+      .breadcrumb { font-size: 12px; color: var(--ink-muted); margin-bottom: 8px; letter-spacing: 0.06em; }
+      
+      .page-header {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        margin-bottom: 28px;
+      }
+      .page-title {
+        font-family: "Noto Serif JP", serif;
+        font-size: 32px;
+        font-weight: 700;
+        margin: 0;
+        color: #1a1918;
+        letter-spacing: 0.08em;
+      }
+      .page-subtitle {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--crimson);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
 
-      .tag-ticket { background: #e0ebf7; color: #4a779d; }
-      .tag-info { background: #f3eff0; color: #6e645e; border: 1px solid #e1dad7; }
-      .tag-topics { background: #f3eff0; color: #6e645e; border: 1px solid #e1dad7; }
-      .tag-notice { background: #fee2e2; color: #991b1b; }
-      .news-title { font-size: 16px; font-weight: 600; line-height: 1.5; margin: 0; color: #222; flex-grow: 1; padding-right: 20px; }
-      .news-arrow { color: #b3b3b3; font-family: monospace; font-size: 18px; font-weight: bold; flex-shrink: 0; padding-right: 5px; }
+      /* カテゴリータブ（インデックス付箋風） */
+      .category-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+      .tab-btn {
+        background: rgba(255, 255, 255, 0.65);
+        color: #55524c;
+        border: 1px solid var(--border-paper);
+        padding: 7px 18px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 700;
+        transition: all 0.2s ease;
+      }
+      .tab-btn:hover { background: #fff; border-color: #c5bfb2; color: #111; }
+      .tab-btn.active {
+        background: var(--crimson);
+        color: #fff;
+        border-color: var(--crimson);
+        box-shadow: 0 3px 10px rgba(141, 48, 67, 0.22);
+      }
 
-      .pagination { display: flex; justify-content: center; gap: 8px; margin-top: 40px; }
-      .page-btn { background: #f1f0ea; color: #333; border: none; width: 38px; height: 38px; border-radius: 8px; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center; font-size: 14px; }
-      .page-btn.active { background: #111; color: #fff; }
-      .detail-container { display: none; max-width: 800px; margin: 0 auto; padding: 20px; animation: fadeIn 0.3s ease-out; }
-      @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-      .back-btn { background: none; border: none; color: #666; font-size: 14px; cursor: pointer; padding: 0; margin-bottom: 25px; display: flex; align-items: center; gap: 5px; }
-      .back-btn:hover { color: #111; }
-      .detail-header-meta { margin-bottom: 15px; display: flex; gap: 12px; align-items: center; }
-      .copy-link-btn { margin-left: auto; background: #f1f0ea; color: #555; border: none; padding: 6px 14px; border-radius: 16px; cursor: pointer; font-size: 13px; }
-      .copy-link-btn:hover { background: #e5e4de; color: #111; }
-      .detail-title { font-size: 26px; font-weight: bold; margin: 0 0 30px 0; color: #111; line-height: 1.4; }
+      /* ニュース一覧（上質紙カードリスト） */
+      .news-list-container {
+        background-color: var(--paper-sheet);
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+        border-radius: 12px;
+        padding: 6px 28px;
+        box-shadow: 0 6px 24px rgba(38, 37, 35, 0.05), 0 1px 2px rgba(0,0,0,0.04);
+        border: 1px solid var(--border-paper);
+      }
+      .news-item {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 22px 0;
+        border-bottom: 1px dashed #dcd6c8;
+        cursor: pointer;
+        transition: transform 0.2s ease, background-color 0.2s ease;
+        text-decoration: none;
+        color: inherit;
+      }
+      .news-item:last-child { border-bottom: none; }
+      .news-item:hover { transform: translateX(4px); }
+      .news-item:hover .news-title { color: var(--crimson); }
 
-      .inline-story-img { width: 100%; max-height: 500px; object-fit: contain; background: #f7f7f7; border-radius: 12px; margin: 15px 0; border: 1px solid #eaeaea; display: block; }
+      /* ポラロイド・切り抜き風サムネイル */
+      .news-thumb {
+        width: 132px;
+        height: 88px;
+        border-radius: 6px;
+        object-fit: cover;
+        flex-shrink: 0;
+        background: #eae6dc;
+        padding: 3px;
+        background-color: #fff;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        border: 1px solid var(--border-paper);
+      }
 
-      /* ▼ 本文はリッチテキスト（見出し・太字・下線・文字サイズ）を含むHTMLとして描画 */
-      .detail-content { font-size: 16px; line-height: 1.9; color: #333; margin: 0; }
-      .detail-content p { margin: 0 0 16px; }
-      .detail-content h2 { font-size: 24px; font-weight: bold; margin: 28px 0 14px; color: #111; line-height: 1.5; }
-      .detail-content h3 { font-size: 19px; font-weight: bold; margin: 22px 0 10px; color: #111; line-height: 1.5; }
-      .detail-content b, .detail-content strong { font-weight: bold; }
-      .detail-content u { text-decoration: underline; }
-      .detail-content a { color: #4a779d; text-decoration: underline; word-break: break-all; }
-      .detail-content a:hover { color: #35597a; }
+      .news-body-wrap { flex-grow: 1; min-width: 0; }
+      .news-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+      .news-date { color: var(--ink-muted); font-size: 13px; font-family: 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.05em; }
+      .news-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 11px; border-radius: 4px; letter-spacing: 0.04em; }
+
+      .tag-ticket { background: #e3effa; color: #2b5b84; }
+      .tag-info { background: #f6e8ec; color: #8D3043; }
+      .tag-topics { background: #edeae2; color: #57534a; }
+      .tag-notice { background: #fde2e2; color: #9b1c1c; }
+      .tag-ago { background: #e6e6e6; color: #555555; }
+
+      .news-title {
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.55;
+        margin: 0;
+        color: var(--ink-main);
+        transition: color 0.2s;
+      }
+      .news-arrow { color: #b8b1a4; font-size: 18px; flex-shrink: 0; font-weight: bold; }
+
+      /* ページネーション */
+      .pagination { display: flex; justify-content: center; gap: 8px; margin-top: 36px; }
+      .page-btn {
+        background: var(--paper-sheet); color: var(--ink-main); border: 1px solid var(--border-paper);
+        width: 38px; height: 38px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; transition: 0.2s;
+      }
+      .page-btn:hover { background: #ece8de; }
+      .page-btn.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+
+      /* ▼ 記事詳細画面（上質紙ノート・創作台本スタイル） ▼ */
+      .detail-container { display: none; max-width: 800px; margin: 0 auto; padding: 32px 20px; animation: fadeIn 0.35s ease-out; }
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+      
+      .back-btn {
+        background: none; border: none; color: var(--ink-muted); font-size: 14px; cursor: pointer;
+        padding: 0; margin-bottom: 18px; display: inline-flex; align-items: center; gap: 6px; font-weight: 700;
+      }
+      .back-btn:hover { color: var(--crimson); }
+
+      /* 上質紙のシート表現（左端にノートの綴じライン） */
+      .notebook-sheet {
+        position: relative;
+        background-color: var(--paper-sheet);
+        background-image:
+          url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.038'/%3E%3C/svg%3E");
+        border-radius: 6px 14px 14px 6px;
+        padding: 46px 52px 54px 62px;
+        box-shadow:
+          0 10px 30px rgba(38, 37, 35, 0.06),
+          0 1px 3px rgba(0, 0, 0, 0.04),
+          inset 12px 0 18px -12px rgba(0, 0, 0, 0.08);
+        border: 1px solid var(--border-paper);
+      }
+
+      /* ノートの赤いマージン線（左端の縦ライン） */
+      .notebook-sheet::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 34px;
+        width: 1px;
+        background: var(--rule-line);
+      }
+
+      .detail-header-meta { margin-bottom: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+      .copy-link-btn {
+        margin-left: auto; background: #f2efe7; color: #55524c; border: 1px solid var(--border-paper);
+        padding: 5px 14px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 700; transition: 0.2s;
+      }
+      .copy-link-btn:hover { background: #e6e1d5; color: #111; }
+
+      .detail-title {
+        font-family: "Noto Serif JP", serif;
+        font-size: 27px;
+        font-weight: 700;
+        margin: 0 0 28px 0;
+        color: #181716;
+        line-height: 1.5;
+        padding-bottom: 22px;
+        border-bottom: 2px solid #ece7dc;
+      }
+
+      /* トップ画像（写真プリント風フレーム） */
+      .detail-hero-img {
+        width: 100%;
+        max-height: 440px;
+        object-fit: cover;
+        border-radius: 6px;
+        padding: 6px;
+        background: #fff;
+        box-sizing: border-box;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+        border: 1px solid var(--border-paper);
+        margin-bottom: 34px;
+      }
+
+      .inline-story-img {
+        width: 100%;
+        max-height: 500px;
+        object-fit: contain;
+        background: #fff;
+        padding: 6px;
+        box-sizing: border-box;
+        border-radius: 6px;
+        margin: 26px 0;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        border: 1px solid var(--border-paper);
+        display: block;
+      }
+
+      /* 本文デザイン（読みやすさ重視の広め行間と余白） */
+      .detail-content {
+        font-size: 16px;
+        line-height: 2.0;
+        color: var(--ink-main);
+        margin: 0;
+        letter-spacing: 0.03em;
+      }
+      .detail-content p { margin: 0 0 20px; }
+      
+      /* H2：熱量を感じる臙脂のアクセント＋手書き風アンダーライン */
+      .detail-content h2 {
+        font-family: "Noto Serif JP", serif;
+        font-size: 21px;
+        font-weight: 700;
+        margin: 44px 0 18px;
+        padding: 8px 14px;
+        background: rgba(141, 48, 67, 0.04);
+        border-left: 4px solid var(--crimson);
+        color: #181716;
+        line-height: 1.45;
+      }
+
+      /* H3：ノートの小見出し風 */
+      .detail-content h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin: 32px 0 14px;
+        padding-bottom: 6px;
+        border-bottom: 2px dashed #dcd5c7;
+        color: var(--crimson);
+        line-height: 1.5;
+      }
+
+      /* ★ 上質紙の上で映えるパステル蛍光ペンマーカー ★ */
+      .detail-content span[style*="background-color"] {
+        padding: 2px 5px;
+        border-radius: 3px;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+        font-weight: 700;
+      }
+      /* パステルイエロー（ほんのり温かみのあるレモン） */
+      .detail-content span[style*="rgb(255, 243, 176)"],
+      .detail-content span[style*="#fff3b0"] {
+        background: linear-gradient(transparent 48%, rgba(255, 232, 117, 0.85) 48%) !important;
+      }
+      /* パステルピンク（さくら・コーラル系） */
+      .detail-content span[style*="rgb(255, 214, 224)"],
+      .detail-content span[style*="#ffd6e0"] {
+        background: linear-gradient(transparent 48%, rgba(255, 192, 209, 0.85) 48%) !important;
+      }
+      /* パステルブルー（水色・ソーダ系） */
+      .detail-content span[style*="rgb(214, 234, 248)"],
+      .detail-content span[style*="#d6eaf8"] {
+        background: linear-gradient(transparent 48%, rgba(186, 225, 250, 0.85) 48%) !important;
+      }
+      /* パステルグリーン（ミント・若草系） */
+      .detail-content span[style*="rgb(212, 239, 223)"],
+      .detail-content span[style*="#d4efdf"] {
+        background: linear-gradient(transparent 48%, rgba(184, 235, 206, 0.85) 48%) !important;
+      }
+
+      /* 引用ブロック（台本のト書き・付箋メモ風） */
+      .detail-content blockquote {
+        margin: 26px 0;
+        padding: 18px 22px;
+        background: #f5f2e9;
+        border-left: 4px solid #b5aa96;
+        color: #4a4742;
+        border-radius: 0 8px 8px 0;
+        font-size: 15px;
+      }
+
+      .detail-content ul, .detail-content ol {
+        padding-left: 24px;
+        margin: 0 0 22px;
+        background: rgba(255, 255, 255, 0.5);
+        padding-top: 12px;
+        padding-bottom: 12px;
+        padding-right: 16px;
+        border-radius: 8px;
+        border: 1px solid #ede9df;
+      }
+      .detail-content li { margin-bottom: 8px; }
+      .detail-content li:last-child { margin-bottom: 0; }
+      .detail-content a { color: var(--crimson); text-decoration: underline; text-underline-offset: 3px; word-break: break-all; font-weight: 500; }
+      .detail-content a:hover { opacity: 0.72; }
+
+      /* 記事末尾の締めくくりライン（読了感の演出） */
+      .article-footer-end {
+        margin-top: 48px;
+        padding-top: 24px;
+        border-top: 1px dashed #dcd6c8;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--ink-muted);
+        font-size: 13px;
+      }
+
+      @media (max-width: 640px) {
+        .news-list-container { padding: 4px 16px; }
+        .news-item { gap: 14px; padding: 16px 0; }
+        .news-thumb { width: 92px; height: 66px; }
+        .news-title { font-size: 14px; }
+        .notebook-sheet { padding: 28px 20px 36px 26px; }
+        .notebook-sheet::before { left: 12px; }
+        .detail-title { font-size: 21px; }
+      }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-      // ★ admin.htmlと完全に同一のキーに修正しました
       const SUPABASE_URL = "https://blviywoprvcatwwrrysi.supabase.co";
       const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJsdml5d29wcnZjYXR3d3JyeXNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MzM2MDUsImV4cCI6MjA5ODAwOTYwNX0.SAp7KNf21RKE5SStRlazyX5zKe-LVVCcEHz_fBV6UP8";
       const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -70,9 +365,17 @@
   </head>
   <body>
 
+    <!-- 読了プログレスバー -->
+    <div id="progress-wrap" class="reading-progress-wrap">
+      <div id="progress-bar" class="reading-progress-bar"></div>
+    </div>
+
     <div id="list-view" class="container">
       <div class="breadcrumb">ホーム / ニュース</div>
-      <h2 class="page-title">ニュース一覧</h2>
+      <div class="page-header">
+        <h2 class="page-title">ニュース一覧</h2>
+        <span class="page-subtitle">NEWS &amp; TOPICS</span>
+      </div>
       <div class="category-tabs">
         <button class="tab-btn active" onclick="filterCategory('すべて')">すべて</button>
         <button class="tab-btn" onclick="filterCategory('チケット')">チケット</button>
@@ -84,24 +387,61 @@
       <div id="news-list" class="news-list-container"></div>
       <div id="pagination" class="pagination"></div>
     </div>
+
     <div id="detail-view" class="detail-container">
       <button class="back-btn" onclick="closeDetailPage()">← ニュース一覧に戻る</button>
 
-      <div class="detail-header-meta">
-        <span id="detail-date" style="color: #666; font-size: 14px; font-family: monospace;"></span>
-        <span id="detail-tag" class="news-tag" style="width: auto; padding: 3px 12px;"></span>
-        <button id="copy-link-btn" class="copy-link-btn" onclick="copyNewsLink()">🔗 このニュースのリンクをコピー</button>
-      </div>
+      <article class="notebook-sheet">
+        <div class="detail-header-meta">
+          <span id="detail-date" class="news-date"></span>
+          <span id="detail-tag" class="news-tag"></span>
+          <button id="copy-link-btn" class="copy-link-btn" onclick="copyNewsLink()">🔗 リンクをコピー</button>
+        </div>
 
-      <h1 id="detail-title" class="detail-title"></h1>
-      <div id="detail-content-area" class="detail-content"></div>
+        <h1 id="detail-title" class="detail-title"></h1>
+        <div id="detail-hero-area"></div>
+        <div id="detail-content-area" class="detail-content"></div>
+
+        <div class="article-footer-end">
+          <span>早慶演劇祭 実行委員会</span>
+          <button class="back-btn" style="margin:0;" onclick="closeDetailPage()">一覧へ戻る ↗</button>
+        </div>
+      </article>
     </div>
+
     <script>
       let allNews = [];
       let currentCategory = 'すべて';
       let currentPage = 1;
       const itemsPerPage = 7;
+
       document.addEventListener('DOMContentLoaded', fetchNews);
+
+      // スクロールに応じた読了プログレスバー更新
+      window.addEventListener('scroll', () => {
+        const detailView = document.getElementById('detail-view');
+        if (detailView.style.display !== 'block') return;
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 100;
+        document.getElementById('progress-bar').style.width = percent + '%';
+      });
+
+      function parseImages(imageUrlStr) {
+        if (!imageUrlStr || imageUrlStr.trim() === '') return { thumb: null, inlines: [] };
+        const parts = imageUrlStr.split(',').map(s => s.trim()).filter(Boolean);
+        let thumb = null;
+        const inlines = [];
+        parts.forEach(p => {
+          if (p.startsWith('thumb:')) {
+            thumb = p.replace(/^thumb:/, '');
+          } else {
+            inlines.push(p);
+          }
+        });
+        return { thumb, inlines };
+      }
+
       async function fetchNews() {
         try {
           const { data, error } = await db
@@ -112,10 +452,10 @@
           if (error) throw error;
           allNews = data;
           renderData();
-          // URLに個別ニュースへのリンク（#news-<id>）が含まれていれば、その記事を直接開く
           handleHashRoute();
         } catch (error) { console.error('ニュース読み込みエラー:', error); }
       }
+
       function filterCategory(cat) {
         currentCategory = cat;
         currentPage = 1;
@@ -124,50 +464,65 @@
         });
         renderData();
       }
+
+      function getTagClass(category) {
+        if (category === 'チケット') return 'tag-ticket';
+        if (category === '公演情報') return 'tag-info';
+        if (category === '重要なお知らせ') return 'tag-notice';
+        if (category === 'アーカイブ') return 'tag-ago';
+        return 'tag-topics';
+      }
+
       function renderData() {
         const filtered = currentCategory === 'すべて' ? allNews : allNews.filter(item => item.category === currentCategory);
         const totalPages = Math.ceil(filtered.length / itemsPerPage) || 1;
         const pageItems = filtered.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
         const listContainer = document.getElementById('news-list');
         listContainer.innerHTML = '';
+
         if (pageItems.length === 0) {
-          listContainer.innerHTML = '<p style="padding:40px 0; color:#888; text-align:center;">該当するニュースはありません。</p>';
+          listContainer.innerHTML = '<p style="padding:50px 0; color:#888; text-align:center;">該当するニュースはありません。</p>';
         } else {
           pageItems.forEach((item) => {
             const trans = item.news_translations[0];
             const dateStr = new Date(item.created_at).toLocaleDateString('ja-JP', {year:'numeric', month:'2-digit', day:'2-digit'}).replace(/\//g, '.');
-
-            let tagClass = 'tag-topics';
-            if (item.category === 'チケット') tagClass = 'tag-ticket';
-            if (item.category === '公演情報') tagClass = 'tag-info';
-            if (item.category === '重要なお知らせ') tagClass = 'tag-notice';
-            if (item.category === 'アーカイブ') tagClass = 'tag-ago';
+            const tagClass = getTagClass(item.category);
             const globalIndex = allNews.findIndex(n => n.id === item.id);
+            const { thumb } = parseImages(item.image_url);
+
+            const thumbHtml = thumb
+              ? `<img class="news-thumb" src="${escapeHtml(thumb)}" alt="" loading="lazy">`
+              : '';
+
             listContainer.innerHTML += `
               <div class="news-item" onclick="openDetailPage(${globalIndex})">
-                <div class="news-meta">
-                  <span class="news-date">${dateStr}</span>
-                  <span class="news-tag ${tagClass}">${item.category || 'トピックス'}</span>
+                ${thumbHtml}
+                <div class="news-body-wrap">
+                  <div class="news-meta">
+                    <span class="news-date">${dateStr}</span>
+                    <span class="news-tag ${tagClass}">${item.category || 'トピックス'}</span>
+                  </div>
+                  <h4 class="news-title">${escapeHtml(trans.title)}</h4>
                 </div>
-                <h4 class="news-title">${escapeHtml(trans.title)}</h4>
-                <span class="news-arrow">&gt;</span>
+                <span class="news-arrow">›</span>
               </div>
             `;
           });
         }
+
         const pager = document.getElementById('pagination');
         pager.innerHTML = '';
         for (let i = 1; i <= totalPages; i++) {
           pager.innerHTML += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
         }
       }
-      // 記事クリック時：URLのハッシュにその記事のIDをセットする（実際の表示はhandleHashRoute経由で行う）
+
       function openDetailPage(index) {
         const item = allNews[index];
         if (!item) return;
         location.hash = 'news-' + item.id;
       }
-      // 個別記事の詳細画面を描画する
+
       function renderDetailView(item) {
         const trans = item.news_translations[0];
         const dateStr = new Date(item.created_at).toLocaleDateString('ja-JP', {year:'numeric', month:'2-digit', day:'2-digit'}).replace(/\//g, '.');
@@ -175,39 +530,34 @@
 
         const tag = document.getElementById('detail-tag');
         tag.innerText = item.category || 'トピックス';
-        tag.className = 'news-tag';
-        if (item.category === 'チケット') tag.classList.add('tag-ticket');
-        if (item.category === '公演情報') tag.classList.add('tag-info');
-        if (item.category === '重要なお知らせ') tag.classList.add('tag-notice');
-        if (!item.category || item.category === 'トピックス') tag.classList.add('tag-topics');
-        if (!item.category || item.category === 'アーカイブ') tag.classList.add('tag-ago');
+        tag.className = 'news-tag ' + getTagClass(item.category);
         document.getElementById('detail-title').innerText = trans.title;
 
-        // 本文の描画：新形式（リッチテキストHTML）はそのまま、
-        // 旧形式（プレーンテキスト）はエスケープ＋改行変換で表示（後方互換）
+        const { thumb, inlines } = parseImages(item.image_url);
+        const heroArea = document.getElementById('detail-hero-area');
+        heroArea.innerHTML = thumb ? `<img class="detail-hero-img" src="${escapeHtml(thumb)}" alt="記事トップ画像">` : '';
+
         let bodyHtml = trans.content || '';
         if (!/<[a-z][\s\S]*>/i.test(bodyHtml)) {
           bodyHtml = escapeHtml(bodyHtml).replace(/\n/g, '<br>');
         }
-        // プレーンテキストのまま入力されたURLも自動的にリンク化する
         bodyHtml = linkifyHtml(bodyHtml);
 
-        if (item.image_url && item.image_url.trim() !== "") {
-          const imagesList = item.image_url.split(',');
-          imagesList.forEach((url, i) => {
-            const code = `\\[image${i + 1}\\]`;
-            const imgTag = `<img class="inline-story-img" src="${url.trim()}" alt="ニュース内画像">`;
-            const regex = new RegExp(code, 'g');
-            bodyHtml = bodyHtml.replace(regex, imgTag);
-          });
-        }
+        inlines.forEach((url, i) => {
+          const code = `\\[image${i + 1}\\]`;
+          const imgTag = `<img class="inline-story-img" src="${url}" alt="ニュース内画像">`;
+          const regex = new RegExp(code, 'g');
+          bodyHtml = bodyHtml.replace(regex, imgTag);
+        });
+
         document.getElementById('detail-content-area').innerHTML = bodyHtml;
         document.getElementById('list-view').style.display = 'none';
         document.getElementById('detail-view').style.display = 'block';
+        document.getElementById('progress-wrap').style.display = 'block';
+        document.getElementById('progress-bar').style.width = '0%';
         window.scrollTo(0, 0);
       }
-      // URLのハッシュ（#news-<id>）を見て、一覧を出すか個別記事を出すか判断する
-      // ブラウザの戻る/進むボタンや、共有された直リンクを開いたときにも呼ばれる
+
       function handleHashRoute() {
         const match = (location.hash || '').match(/^#news-(.+)$/);
         if (match) {
@@ -221,7 +571,7 @@
         showListView();
       }
       window.addEventListener('hashchange', handleHashRoute);
-      // このニュースへの直リンクをクリップボードにコピーする
+
       function copyNewsLink() {
         const url = location.href;
         const btn = document.getElementById('copy-link-btn');
@@ -233,13 +583,14 @@
           prompt('このURLをコピーしてください:', url);
         }
       }
+
       function showListView() {
         document.getElementById('detail-view').style.display = 'none';
+        document.getElementById('progress-wrap').style.display = 'none';
         document.getElementById('list-view').style.display = 'block';
         window.scrollTo(0, 0);
       }
-      // 本文中のプレーンテキストURL（<a>タグになっていないもの）を自動でリンクに変換する
-      // 既に<a>タグの中にあるテキストは対象にしない（href属性を壊さないため）
+
       function linkifyHtml(html) {
         const container = document.createElement('div');
         container.innerHTML = html;
@@ -255,7 +606,6 @@
             let match;
             while ((match = urlRegex.exec(text)) !== null) {
               let url = match[0];
-              // 末尾の句読点やカッコはリンクに含めない
               const trailingPunct = /[.,;:!?、。）」』\)\]]+$/;
               const trimMatch = url.match(trailingPunct);
               let trail = '';
@@ -286,6 +636,7 @@
         Array.from(container.childNodes).forEach(walk);
         return container.innerHTML;
       }
+
       function closeDetailPage() {
         if (location.hash) {
           history.pushState('', document.title, window.location.pathname + window.location.search);
