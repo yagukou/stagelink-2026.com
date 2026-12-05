@@ -86,22 +86,21 @@
       .title-pastel-line span:nth-child(5) { background-color: #b8ebce; }
       .title-pastel-line span:nth-child(6) { background-color: #ffd6b3; }
 
-      /* ▼ トップ画像無限ループマーキー（右から左へ流れ続ける） ▼ */
+      /* ▼ トップ画像無限ループマーキー（大きく・隙間極小・白い額縁なし） ▼ */
       .hero-marquee-section {
-        display: none; /* 画像がある記事が読み込まれたら表示 */
+        display: none;
         position: relative;
         width: 100%;
         overflow: hidden;
-        margin: 0 0 28px 0;
-        padding: 8px 0;
-        /* 左右の端を上質紙背景に自然に溶け込ませるフェード */
-        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
-        mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+        margin: 0 0 30px 0;
+        padding: 4px 0;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
       }
       .hero-marquee-track {
         display: flex;
         width: max-content;
-        animation: marqueeScrollLeft var(--marquee-duration, 30s) linear infinite;
+        animation: marqueeScrollLeft var(--marquee-duration, 32s) linear infinite;
       }
       .hero-marquee-section:hover .hero-marquee-track {
         animation-play-state: paused;
@@ -117,50 +116,49 @@
       .marquee-group {
         display: flex;
         align-items: center;
-        gap: 16px;
-        padding-right: 16px;
+        gap: 5px;
+        padding-right: 5px;
       }
       .marquee-card {
         position: relative;
         display: block;
-        width: 210px;
-        height: 132px;
-        border-radius: 8px;
-        padding: 4px;
-        box-sizing: border-box;
-        background: #fff;
-        border: 1px solid var(--border-paper);
-        box-shadow: 0 3px 10px rgba(38, 37, 35, 0.06);
+        width: 290px;
+        height: 184px;
+        border-radius: 6px;
+        padding: 0;
+        background: transparent;
+        border: none;
+        box-shadow: none;
         cursor: pointer;
         flex-shrink: 0;
         overflow: hidden;
-        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        transition: transform 0.25s ease, filter 0.25s ease;
         text-decoration: none;
       }
       .marquee-card:hover {
-        transform: translateY(-3px) scale(1.02);
-        box-shadow: 0 8px 20px rgba(38, 37, 35, 0.12);
+        transform: scale(1.015);
+        filter: brightness(1.03);
+        z-index: 2;
       }
       .marquee-card img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        border-radius: 5px;
+        border-radius: 6px;
         display: block;
       }
-      /* ホバー時に下からふわっと出る記事タイトルラベル */
       .marquee-caption {
         position: absolute;
-        left: 4px;
-        right: 4px;
-        bottom: 4px;
-        padding: 18px 8px 6px 8px;
-        border-radius: 0 0 5px 5px;
-        background: linear-gradient(to top, rgba(24, 23, 22, 0.82) 0%, rgba(24, 23, 22, 0.45) 65%, transparent 100%);
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 24px 10px 8px 10px;
+        border-radius: 0 0 6px 6px;
+        background: linear-gradient(to top, rgba(20, 19, 18, 0.85) 0%, rgba(20, 19, 18, 0.45) 65%, transparent 100%);
         color: #fff;
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 700;
-        line-height: 1.35;
+        line-height: 1.4;
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
@@ -510,8 +508,8 @@
       @media (max-width: 640px) {
         .page-title { font-size: 26px; }
         .title-pastel-line { height: 7px; }
-        .marquee-card { width: 156px; height: 100px; }
-        .marquee-group { gap: 12px; padding-right: 12px; }
+        .marquee-card { width: 215px; height: 138px; }
+        .marquee-group { gap: 4px; padding-right: 4px; }
         .category-tabs { gap: 14px; }
         .tab-btn { font-size: 13px; padding: 6px 4px 8px 4px; }
         .tab-btn::before { bottom: 7px; height: 8px; }
@@ -531,7 +529,7 @@
       const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
       // ★ サムネイル未設定の記事に固定表示する写真URL（お好みの画像URLに差し替えてください）
-      const DEFAULT_THUMB_URL = "Stage Link ロゴ";
+      const DEFAULT_THUMB_URL = "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=400&q=80";
     </script>
   </head>
   <body>
@@ -582,7 +580,7 @@
         <div id="detail-content-area" class="detail-content"></div>
 
         <div class="article-footer-end">
-          <span>Stage Link</span>
+          <span>早慶演劇祭 実行委員会</span>
           <button class="back-btn" style="margin:0;" onclick="closeDetailPage()">一覧へ戻る ↗</button>
         </div>
       </article>
@@ -635,12 +633,10 @@
         } catch (error) { console.error('ニュース読み込みエラー:', error); }
       }
 
-      // トップ画像が設定された記事だけを抽出して無限ループマーキーを構築
       function renderMarquee() {
         const section = document.getElementById('hero-marquee-section');
         const track = document.getElementById('hero-marquee-track');
 
-        // トップ画像（thumb:）が個別に設定されている記事のみ抽出
         const featuredItems = allNews
           .map((item, globalIndex) => {
             const { thumb } = parseImages(item.image_url);
@@ -653,7 +649,6 @@
           return;
         }
 
-        // 画面横幅に対して要素数が少ない場合でも途切れないよう最低6枚分になるまで繰り返す
         let baseList = [...featuredItems];
         while (baseList.length < 6) {
           baseList = baseList.concat(featuredItems);
@@ -669,14 +664,12 @@
           `;
         }).join('');
 
-        // まったく同じグループを2つ並べることで -50% 到達時に0%へシームレスに繋がる
         track.innerHTML = `
           <div class="marquee-group">${cardsHtml}</div>
           <div class="marquee-group" aria-hidden="true">${cardsHtml}</div>
         `;
 
-        // 枚数に応じて一定速度（1枚あたり約4.5秒）になるよう再生時間を自動設定
-        const durationSec = Math.max(18, baseList.length * 4.5);
+        const durationSec = Math.max(20, baseList.length * 5);
         track.style.setProperty('--marquee-duration', `${durationSec}s`);
         section.style.display = 'block';
       }
