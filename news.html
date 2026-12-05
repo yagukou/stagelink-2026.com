@@ -52,16 +52,35 @@
       .container { max-width: 940px; margin: 0 auto; padding: 40px 20px; }
       
       .page-header {
-        margin-bottom: 26px;
+        margin-bottom: 28px;
       }
       .page-title {
         font-family: var(--font-tazugane);
         font-size: 32px;
         font-weight: 700;
-        margin: 0;
+        margin: 0 0 12px 0;
         color: #1a1918;
         letter-spacing: 0.06em;
       }
+
+      /* ▼ Stage Link NEWS 下のパステル6色均等アクセントライン ▼ */
+      .title-pastel-line {
+        display: flex;
+        width: 132px;
+        height: 4px;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .title-pastel-line span {
+        flex: 1;
+        height: 100%;
+      }
+      .title-pastel-line span:nth-child(1) { background-color: #ffe875; } /* イエロー */
+      .title-pastel-line span:nth-child(2) { background-color: #e8d8f8; } /* ラベンダー */
+      .title-pastel-line span:nth-child(3) { background-color: #bae1fa; } /* ブルー */
+      .title-pastel-line span:nth-child(4) { background-color: #ffc0d1; } /* ピンク */
+      .title-pastel-line span:nth-child(5) { background-color: #b8ebce; } /* グリーン */
+      .title-pastel-line span:nth-child(6) { background-color: #ffd6b3; } /* オレンジ */
 
       /* ▼ カテゴリータブ：要素ごとに薄い下線 ＋ パステルマーカーアニメーション ▼ */
       .category-tabs {
@@ -145,7 +164,7 @@
       .news-item:hover,
       .news-item:active { transform: translateX(4px); }
 
-      /* サムネイル */
+      /* サムネイル（画像あり） */
       .news-thumb {
         width: 132px;
         height: 88px;
@@ -153,9 +172,29 @@
         object-fit: cover;
         flex-shrink: 0;
         padding: 3px;
+        box-sizing: border-box;
         background-color: #fff;
         box-shadow: 0 2px 6px rgba(0,0,0,0.08);
         border: 1px solid var(--border-paper);
+      }
+
+      /* サムネイルなし用プレースホルダー（頭位置を完全に揃える） */
+      .news-thumb-placeholder {
+        width: 132px;
+        height: 88px;
+        border-radius: 6px;
+        flex-shrink: 0;
+        box-sizing: border-box;
+        background-color: #f4f1ea;
+        border: 1px dashed #d6cfc2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #b5aea0;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        user-select: none;
       }
 
       .news-body-wrap { flex-grow: 1; min-width: 0; }
@@ -187,10 +226,8 @@
         background-position: left bottom;
         background-size: 0% 100%;
         transition: background-size 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-        /* デフォルト（トピックス：パステルグリーン） */
         background-image: linear-gradient(transparent 50%, rgba(184, 235, 206, 0.85) 50%);
       }
-      /* カテゴリー別のパステルマーカーカラー */
       .marker-interview {
         background-image: linear-gradient(transparent 50%, rgba(232, 216, 248, 0.85) 50%);
       }
@@ -207,7 +244,6 @@
         background-image: linear-gradient(transparent 50%, rgba(255, 214, 179, 0.85) 50%);
       }
 
-      /* ホバー（PC）またはタップ/選択（スマホ）時にマーカーが左から右へ引かれる */
       .news-item:hover .news-title-text,
       .news-item:active .news-title-text,
       .news-item:focus-visible .news-title-text {
@@ -359,6 +395,10 @@
       .detail-content span[style*="#d4efdf"] {
         background: linear-gradient(transparent 48%, rgba(184, 235, 206, 0.85) 48%) !important;
       }
+      .detail-content span[style*="rgb(232, 216, 248)"],
+      .detail-content span[style*="#e8d8f8"] {
+        background: linear-gradient(transparent 48%, rgba(232, 216, 248, 0.85) 48%) !important;
+      }
 
       .detail-content blockquote {
         margin: 26px 0;
@@ -398,12 +438,14 @@
 
       @media (max-width: 640px) {
         .page-title { font-size: 26px; }
+        .title-pastel-line { width: 108px; height: 3.5px; }
         .category-tabs { gap: 14px; }
         .tab-btn { font-size: 13px; padding: 6px 4px 8px 4px; }
         .tab-btn::before { bottom: 7px; height: 8px; }
         .news-list-container { padding: 4px 16px; }
         .news-item { gap: 14px; padding: 16px 0; }
-        .news-thumb { width: 92px; height: 66px; }
+        .news-thumb, .news-thumb-placeholder { width: 92px; height: 66px; }
+        .news-thumb-placeholder { font-size: 9px; }
         .news-title { font-size: 14px; }
         .notebook-sheet { padding: 28px 20px 36px 26px; }
         .notebook-sheet::before { left: 12px; }
@@ -426,6 +468,9 @@
     <div id="list-view" class="container">
       <div class="page-header">
         <h2 class="page-title">Stage Link NEWS</h2>
+        <div class="title-pastel-line" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
       </div>
       <div class="category-tabs">
         <button class="tab-btn active" data-cat="すべて" onclick="filterCategory('すべて')">すべて</button>
@@ -551,7 +596,7 @@
 
             const thumbHtml = thumb
               ? `<img class="news-thumb" src="${escapeHtml(thumb)}" alt="" loading="lazy">`
-              : '';
+              : `<div class="news-thumb-placeholder" aria-hidden="true">Stage Link</div>`;
 
             listContainer.innerHTML += `
               <div class="news-item" onclick="openDetailPage(${globalIndex})">
