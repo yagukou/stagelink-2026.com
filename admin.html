@@ -5,10 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>【管理画面】ニュース編集・削除</title>
     
-    <!-- Supabase JS SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <!-- Quill (リッチテキストエディタ) CDN -->
     <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet" />
     <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
 
@@ -17,7 +14,7 @@
     .admin-container { max-width: 800px; margin: 0 auto; }
     h2 { color: #c5a059; border-bottom: 2px solid #c5a059; padding-bottom: 10px; }
     
-    .news-item { background: #333; padding: 15px; margin-bottom: 15px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .news-item { background: #333; padding: 15px; margin-bottom: 15px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .news-info { flex: 1; }
     .news-meta { color: #aaa; font-size: 13px; margin-bottom: 5px; }
     .news-title { font-size: 16px; margin: 5px 0 0 0; color: #fff; }
@@ -28,44 +25,39 @@
     .delete-btn { background: #ff4d4d; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
     .delete-btn:hover { background: #e04343; }
     
-    .form-section { background: #111; padding: 20px; border-radius: 8px; margin-top: 40px; border: 1px solid #444; }
+    .form-section { background: #111; padding: 24px; border-radius: 8px; margin-top: 40px; border: 1px solid #444; }
     .form-section.editing { border-color: #c5a059; box-shadow: 0 0 10px rgba(197, 160, 89, 0.2); }
-    .form-group { margin-bottom: 15px; }
-    .form-group label { display: block; margin-bottom: 5px; color: #ccc; font-size: 14px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; margin-bottom: 6px; color: #ccc; font-size: 14px; font-weight: bold; }
     .form-group input, .form-group select {
       width: 100%; padding: 10px; background: #222; border: 1px solid #555; color: white; border-radius: 4px; box-sizing: border-box;
     }
-    .form-group input[type="file"] { background: #333; border: 1px dashed #666; padding: 12px; cursor: pointer; color: #fff; }
+    .form-group input[type="file"] { background: #2a2a2a; border: 1px dashed #666; padding: 12px; cursor: pointer; color: #fff; }
     .form-group input:focus, .form-group select:focus { border-color: #c5a059; outline: none; }
     
-    .submit-btn { background: #b90e0e; color: white; border: none; padding: 12px 24px; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%; margin-bottom: 10px; }
+    .submit-btn { background: #b90e0e; color: white; border: none; padding: 14px 24px; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%; margin-bottom: 10px; font-size: 15px; }
     .submit-btn:hover { background: #d61515; }
     .cancel-btn { background: #444; color: white; border: none; padding: 10px 24px; border-radius: 4px; cursor: pointer; width: 100%; display: none; }
     .cancel-btn:hover { background: #555; }
 
-    .upload-status { background: #222; border: 1px solid #444; padding: 10px; margin-top: 5px; border-radius: 4px; font-size: 13px; display: none; color: #c5a059; }
+    .upload-status { background: #222; border: 1px solid #444; padding: 10px; margin-top: 6px; border-radius: 4px; font-size: 13px; display: none; color: #c5a059; }
     .code-badge { background: #444; color: #fff; padding: 2px 6px; border-radius: 3px; font-family: monospace; font-weight: bold; }
 
+    /* サムネイルプレビュー */
+    .thumb-preview-box { margin-top: 10px; display: none; align-items: center; gap: 12px; background: #222; padding: 10px; border-radius: 6px; border: 1px solid #444; }
+    .thumb-preview-box img { width: 120px; height: 80px; object-fit: cover; border-radius: 4px; }
+    .remove-thumb-btn { background: #555; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+    .remove-thumb-btn:hover { background: #777; }
+
     /* --- Quill エディタ用スタイル調整 --- */
-    .ql-toolbar {
-      background: #333;
-      border-color: #555 !important;
-      border-top-left-radius: 4px;
-      border-top-right-radius: 4px;
-    }
+    .ql-toolbar { background: #333; border-color: #555 !important; border-top-left-radius: 4px; border-top-right-radius: 4px; }
     .ql-stroke { stroke: #ccc !important; }
     .ql-fill { fill: #ccc !important; }
     .ql-picker { color: #ccc !important; }
     .ql-picker-options { background-color: #333 !important; border-color: #555 !important; }
-    .ql-container {
-      background: #222;
-      color: white;
-      border-color: #555 !important;
-      border-bottom-left-radius: 4px;
-      border-bottom-right-radius: 4px;
-      font-size: 15px;
-    }
+    .ql-container { background: #222; color: white; border-color: #555 !important; border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; font-size: 15px; }
     .ql-editor.ql-blank::before { color: #777; }
+    .ql-editor span[style*="background-color"] { color: #111 !important; padding: 1px 3px; border-radius: 2px; }
     </style>
     
     <script>
@@ -89,13 +81,22 @@
               <option value="トピックス">トピックス</option>
               <option value="チケット">チケット</option>
               <option value="公演情報">公演情報</option>
-              <option value="重要なお知らせ">重要なお知らせ</option>
               <option value="アーカイブ">アーカイブ</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label>画像をアップロードして本文用コードを発行する</label>
+            <label>トップ画像（一覧のサムネイル＆記事の最初に表示されます・任意）</label>
+            <input type="file" id="news-thumb-file" accept="image/*" onchange="uploadThumbnailImage()">
+            <div id="thumb-status" class="upload-status"></div>
+            <div id="thumb-preview-box" class="thumb-preview-box">
+              <img id="thumb-preview-img" src="" alt="サムネイルプレビュー">
+              <button type="button" class="remove-thumb-btn" onclick="removeThumbnail()">トップ画像を削除</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>本文中に差し込む画像をアップロード（[image1] などのコード発行）</label>
             <input type="file" id="news-file" accept="image/*" onchange="uploadInlineImage()">
             <div id="upload-status" class="upload-status"></div>
           </div>
@@ -106,8 +107,8 @@
           </div>
           
           <div class="form-group">
-            <label>本文 * (文字装飾・見出し対応 / 上の画像コード [image1] も配置可能)</label>
-            <div id="editor-container" style="height: 250px;"></div>
+            <label>本文 *（見出し・太字・パステルマーカー対応 / [image1] も配置可能）</label>
+            <div id="editor-container" style="height: 280px;"></div>
           </div>
 
           <button type="submit" id="submit-button" class="submit-btn">ニュースを掲載する</button>
@@ -117,23 +118,24 @@
     </div>
 
     <script>
-    let allNewsData = []; // 取得した全ニュースをローカルで保持
-    let uploadedImages = []; // 現在のフォームに紐づいている画像URLの配列
-    let editingNewsId = null; // 編集中のニュースID
-    let quill; // Quillエディタインスタンス
+    let allNewsData = [];
+    let thumbnailUrl = null;
+    let uploadedImages = [];
+    let editingNewsId = null;
+    let quill;
 
     document.addEventListener('DOMContentLoaded', () => { 
-      // Quillエディタの初期化
       quill = new Quill('#editor-container', {
         theme: 'snow',
         placeholder: 'ニュースの本文を入力してください...',
         modules: {
           toolbar: [
-            [{ 'header': [1, 2, 3, false] }],
-            ['bold', 'italic', { 'color': [] }],
-            [{ 'align': [] }],
+            [{ 'header': [2, 3, false] }],
+            ['bold', 'italic', 'blockquote'],
+            [{ 'background': ['#fff3b0', '#ffd6e0', '#d6eaf8', '#d4efdf', false] }],
+            [{ 'color': ['#111111', '#8D3043', '#36648b', '#555555', false] }],
             [{ 'list': 'bullet' }, { 'list': 'ordered' }],
-            ['link', 'code-block']
+            ['link']
           ]
         }
       });
@@ -141,7 +143,56 @@
       fetchGlobalNews(); 
     });
 
-    // 画像のアップロード処理
+    async function uploadThumbnailImage() {
+      const fileInput = document.getElementById('news-thumb-file');
+      const statusDiv = document.getElementById('thumb-status');
+      if (!fileInput || fileInput.files.length === 0) return;
+
+      statusDiv.style.display = "block";
+      statusDiv.innerHTML = "⏳ トップ画像をアップロード中...";
+
+      try {
+        const file = fileInput.files[0];
+        const fileExt = file.name.split('.').pop();
+        const fileName = `thumb_${Date.now()}.${fileExt}`;
+
+        const { error: uploadError } = await db.storage
+          .from('news-images')
+          .upload(fileName, file);
+
+        if (uploadError) throw uploadError;
+
+        const { data: publicUrlData } = db.storage
+          .from('news-images')
+          .getPublicUrl(fileName);
+
+        thumbnailUrl = publicUrlData.publicUrl;
+        updateThumbPreview();
+        statusDiv.innerHTML = "✅ トップ画像を設定しました！";
+        fileInput.value = "";
+      } catch (error) {
+        statusDiv.innerHTML = "❌ アップロード失敗: " + error.message;
+      }
+    }
+
+    function updateThumbPreview() {
+      const box = document.getElementById('thumb-preview-box');
+      const img = document.getElementById('thumb-preview-img');
+      if (thumbnailUrl) {
+        img.src = thumbnailUrl;
+        box.style.display = "flex";
+      } else {
+        img.src = "";
+        box.style.display = "none";
+      }
+    }
+
+    function removeThumbnail() {
+      thumbnailUrl = null;
+      updateThumbPreview();
+      document.getElementById('thumb-status').style.display = "none";
+    }
+
     async function uploadInlineImage() {
       const fileInput = document.getElementById('news-file');
       const statusDiv = document.getElementById('upload-status');
@@ -154,30 +205,47 @@
         const file = fileInput.files[0];
         const fileExt = file.name.split('.').pop();
         const fileName = `${Date.now()}.${fileExt}`;
-        const filePath = `${fileName}`;
 
-        const { data: uploadData, error: uploadError } = await db.storage
+        const { error: uploadError } = await db.storage
           .from('news-images')
-          .upload(filePath, file);
+          .upload(fileName, file);
 
         if (uploadError) throw uploadError;
 
         const { data: publicUrlData } = db.storage
           .from('news-images')
-          .getPublicUrl(filePath);
+          .getPublicUrl(fileName);
         
-        const imageUrl = publicUrlData.publicUrl;
-        uploadedImages.push(imageUrl);
+        uploadedImages.push(publicUrlData.publicUrl);
 
         const imageCode = `[image${uploadedImages.length}]`;
-        statusDiv.innerHTML = `✅ アップロード完了！本文の好きな場所に <span class="code-badge">${imageCode}</span> と直接入力するか貼り付けてください。`;
+        statusDiv.innerHTML = `✅ アップロード完了！本文の好きな場所に <span class="code-badge">${imageCode}</span> と入力してください。`;
         fileInput.value = ""; 
       } catch (error) {
         statusDiv.innerHTML = "❌ アップロード失敗: " + error.message;
       }
     }
 
-    // フォーム送信時の分岐（新規追加 or 更新保存）
+    function buildImageUrlsString() {
+      const list = [];
+      if (thumbnailUrl) list.push(`thumb:${thumbnailUrl}`);
+      uploadedImages.forEach(url => list.push(url));
+      return list.join(',');
+    }
+
+    function parseImageUrlsString(str) {
+      thumbnailUrl = null;
+      uploadedImages = [];
+      if (!str || str.trim() === '') return;
+      str.split(',').map(s => s.trim()).filter(Boolean).forEach(p => {
+        if (p.startsWith('thumb:')) {
+          thumbnailUrl = p.replace(/^thumb:/, '');
+        } else {
+          uploadedImages.push(p);
+        }
+      });
+    }
+
     async function handleFormSubmit(event) {
       event.preventDefault();
       if (editingNewsId) {
@@ -187,16 +255,13 @@
       }
     }
 
-    // 新規ニュースの掲載処理
     async function submitNews() {
       const category = document.getElementById('news-category').value;
       const titleJa = document.getElementById('news-title-ja').value;
-      
-      // ★ QuillエディタからリッチテキストHTMLを取得
       const contentJa = quill ? quill.root.innerHTML : '';
 
       try {
-        const imageUrlsString = uploadedImages.join(',');
+        const imageUrlsString = buildImageUrlsString();
 
         const { data: newsRows, error: newsError } = await db
           .from('news')
@@ -204,8 +269,6 @@
           .select();
         
         if (newsError) throw newsError;
-        if (!newsRows || newsRows.length === 0) throw new Error("データの作成に失敗しました。");
-
         const insertedNews = newsRows[0];
 
         const { error: transError } = await db.from('news_translations').insert([
@@ -221,18 +284,14 @@
       }
     }
 
-    // 既存ニュースの更新処理
     async function updateNews() {
       const category = document.getElementById('news-category').value;
       const titleJa = document.getElementById('news-title-ja').value;
-      
-      // ★ QuillエディタからリッチテキストHTMLを取得
       const contentJa = quill ? quill.root.innerHTML : '';
 
       try {
-        const imageUrlsString = uploadedImages.join(',');
+        const imageUrlsString = buildImageUrlsString();
 
-        // 1. 親テーブル（news）の更新
         const { error: newsError } = await db
           .from('news')
           .update({ category, image_url: imageUrlsString })
@@ -240,7 +299,6 @@
         
         if (newsError) throw newsError;
 
-        // 2. 子テーブル（news_translations）の更新
         const { error: transError } = await db
           .from('news_translations')
           .update({ title: titleJa, content: contentJa })
@@ -257,28 +315,26 @@
       }
     }
 
-    // 一覧の「編集」ボタン処理
     function startEditMode(index) {
       const item = allNewsData[index];
       const translation = item.news_translations[0];
       if (!item || !translation) return;
 
       editingNewsId = item.id;
-
       document.getElementById('news-category').value = item.category || 'トピックス';
       document.getElementById('news-title-ja').value = translation.title || '';
       
-      // ★ Quillエディタへ装飾付きコンテンツを復元
       if (quill) {
         quill.clipboard.dangerouslyPasteHTML(translation.content || '');
       }
       
-      if (item.image_url && item.image_url.trim() !== '') {
-        uploadedImages = item.image_url.split(',').map(url => url.trim());
+      parseImageUrlsString(item.image_url);
+      updateThumbPreview();
+
+      if (uploadedImages.length > 0) {
         document.getElementById('upload-status').style.display = "block";
-        document.getElementById('upload-status').innerHTML = `ℹ️ このニュースには既に ${uploadedImages.length} 枚の画像が登録されています。新しく追加すると [image${uploadedImages.length + 1}] になります。`;
+        document.getElementById('upload-status').innerHTML = `ℹ️ 本文用画像が ${uploadedImages.length} 枚登録されています。追加すると [image${uploadedImages.length + 1}] になります。`;
       } else {
-        uploadedImages = [];
         document.getElementById('upload-status').style.display = "none";
       }
 
@@ -290,7 +346,6 @@
       document.getElementById('form-panel').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // 編集モード解除
     function exitEditMode() {
       editingNewsId = null;
       document.getElementById('form-panel').classList.remove('editing');
@@ -300,17 +355,16 @@
       resetForm();
     }
 
-    // 入力クリア
     function resetForm() {
       document.getElementById('news-form').reset();
       document.getElementById('upload-status').style.display = "none";
+      document.getElementById('thumb-status').style.display = "none";
+      thumbnailUrl = null;
       uploadedImages = [];
-      if (quill) {
-        quill.setText('');
-      }
+      updateThumbPreview();
+      if (quill) quill.setText('');
     }
 
-    // グローバルニュース一覧の取得
     async function fetchGlobalNews() {
       try {
         const { data: newsList, error } = await db
@@ -319,16 +373,12 @@
           .eq('news_translations.lang', 'ja')
           .order('created_at', { ascending: false });
 
-        if (error) {
-          console.error('ニュース取得エラー詳細:', error);
-          return;
-        }
+        if (error) return;
         allNewsData = newsList;
         renderNewsList(newsList);
       } catch (error) { console.error('ニュース取得エラー:', error); }
     }
 
-    // ニュース一覧のHTML描画
     function renderNewsList(newsList) {
       const container = document.getElementById('news-container');
       container.innerHTML = ''; 
@@ -340,6 +390,7 @@
         const translation = item.news_translations[0]; 
         if (!translation) return;
         const dateStr = new Date(item.created_at).toLocaleDateString('ja-JP', {year: 'numeric', month: '2-digit', day: '2-digit'});
+        const hasThumb = item.image_url && item.image_url.includes('thumb:');
         
         container.innerHTML += `
           <div class="news-item">
@@ -347,6 +398,7 @@
               <div class="news-meta">
                 <span style="color:#c5a059; margin-right:10px;">[${item.category || 'トピックス'}]</span>
                 <span>${dateStr}</span>
+                ${hasThumb ? '<span style="margin-left:8px; font-size:11px; background:#444; padding:2px 6px; border-radius:3px; color:#ddd;">🖼️ トップ画像あり</span>' : ''}
               </div>
               <h4 class="news-title">${escapeHtml(translation.title)}</h4>
             </div>
@@ -359,7 +411,6 @@
       });
     }
 
-    // 削除処理
     async function deleteNews(newsId) {
       if (!confirm('このニュースを削除してもよろしいですか？')) return;
       try {
