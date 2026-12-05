@@ -50,14 +50,122 @@
     .remove-thumb-btn:hover { background: #777; }
 
     /* --- Quill エディタ用スタイル調整 --- */
-    .ql-toolbar { background: #333; border-color: #555 !important; border-top-left-radius: 4px; border-top-right-radius: 4px; }
+    .ql-toolbar {
+      background: #333;
+      border-color: #555 !important;
+      border-top-left-radius: 4px;
+      border-top-right-radius: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px;
+    }
     .ql-stroke { stroke: #ccc !important; }
     .ql-fill { fill: #ccc !important; }
     .ql-picker { color: #ccc !important; }
     .ql-picker-options { background-color: #333 !important; border-color: #555 !important; }
     .ql-container { background: #222; color: white; border-color: #555 !important; border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; font-size: 15px; }
     .ql-editor.ql-blank::before { color: #777; }
-    .ql-editor span[style*="background-color"] { color: #111 !important; padding: 1px 3px; border-radius: 2px; }
+    .ql-editor span[style*="background-color"] { color: #111 !important; padding: 1px 4px; border-radius: 3px; font-weight: bold; }
+
+    /* ▼ Excel風 パステルマーカー スプリットボタン ▼ */
+    .pastel-split-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      margin: 0 4px;
+      vertical-align: middle;
+    }
+    .pastel-apply-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #2b2b2b;
+      border: 1px solid #555;
+      border-right: none;
+      border-radius: 4px 0 0 4px;
+      color: #eee;
+      padding: 3px 7px;
+      height: 26px;
+      cursor: pointer;
+      font-size: 12px;
+      line-height: 1;
+      transition: background 0.15s;
+    }
+    .pastel-apply-btn:hover { background: #444; }
+    .pastel-color-bar {
+      width: 16px;
+      height: 4px;
+      border-radius: 1px;
+      margin-top: 2px;
+      background-color: #fff3b0; /* 初期色：パステルイエロー */
+    }
+    .pastel-dropdown-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #2b2b2b;
+      border: 1px solid #555;
+      border-radius: 0 4px 4px 0;
+      color: #ccc;
+      width: 16px;
+      height: 26px;
+      padding: 0;
+      cursor: pointer;
+      font-size: 9px;
+      transition: background 0.15s;
+    }
+    .pastel-dropdown-btn:hover { background: #444; color: #fff; }
+
+    .pastel-menu {
+      display: none;
+      position: absolute;
+      top: 30px;
+      left: 0;
+      background: #2b2b2b;
+      border: 1px solid #666;
+      border-radius: 6px;
+      padding: 8px;
+      z-index: 100;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      min-width: 175px;
+    }
+    .pastel-menu.open { display: block; }
+    .pastel-menu-title {
+      font-size: 11px;
+      color: #aaa;
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #444;
+    }
+    .pastel-swatch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .pastel-swatch-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      color: #eee;
+      padding: 5px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      text-align: left;
+      width: 100%;
+    }
+    .pastel-swatch-item:hover { background: #3d3d3d; }
+    .pastel-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
+      border: 1px solid rgba(255,255,255,0.25);
+      flex-shrink: 0;
+    }
     </style>
     
     <script>
@@ -78,10 +186,11 @@
           <div class="form-group">
             <label>カテゴリー *</label>
             <select id="news-category">
-              <option value="トピックス">トピックス</option>
-              <option value="チケット">チケット</option>
+              <option value="学生演劇人へのインタビュー・クロストーク企画">学生演劇人へのインタビュー・クロストーク企画</option>
+              <option value="コラム">コラム</option>
               <option value="公演情報">公演情報</option>
-              <option value="アーカイブ">アーカイブ</option>
+              <option value="トピックス">トピックス</option>
+              <option value="開催企画">開催企画</option>
             </select>
           </div>
 
@@ -123,6 +232,15 @@
     let uploadedImages = [];
     let editingNewsId = null;
     let quill;
+    let selectedPastelColor = '#fff3b0'; // 現在選択中のパステルマーカー色
+
+    const PASTEL_COLORS = [
+      { name: 'パステルイエロー', value: '#fff3b0' },
+      { name: 'パステルピンク',   value: '#ffd6e0' },
+      { name: 'パステルブルー',   value: '#d6eaf8' },
+      { name: 'パステルグリーン', value: '#d4efdf' },
+      { name: 'パステルラベンダー', value: '#e8d8f8' }
+    ];
 
     document.addEventListener('DOMContentLoaded', () => { 
       quill = new Quill('#editor-container', {
@@ -132,7 +250,6 @@
           toolbar: [
             [{ 'header': [2, 3, false] }],
             ['bold', 'italic', 'blockquote'],
-            [{ 'background': ['#fff3b0', '#ffd6e0', '#d6eaf8', '#d4efdf', false] }],
             [{ 'color': ['#111111', '#8D3043', '#36648b', '#555555', false] }],
             [{ 'list': 'bullet' }, { 'list': 'ordered' }],
             ['link']
@@ -140,8 +257,92 @@
         }
       });
 
+      setupExcelStylePastelButton();
       fetchGlobalNews(); 
     });
+
+    // Excelの塗りつぶしボタン風の「パステルマーカー」ボタンをツールバーに挿入
+    function setupExcelStylePastelButton() {
+      const toolbar = document.querySelector('.ql-toolbar');
+      if (!toolbar) return;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'pastel-split-wrap';
+
+      const swatchItemsHtml = PASTEL_COLORS.map(c => `
+        <button type="button" class="pastel-swatch-item" data-color="${c.value}">
+          <span class="pastel-dot" style="background:${c.value};"></span>
+          <span>${c.name}</span>
+        </button>
+      `).join('');
+
+      wrap.innerHTML = `
+        <button type="button" class="pastel-apply-btn" id="pastel-apply-btn" title="選択中のパステルカラーでマーカーを引く">
+          <span>🖍️</span>
+          <span class="pastel-color-bar" id="pastel-color-bar"></span>
+        </button>
+        <button type="button" class="pastel-dropdown-btn" id="pastel-dropdown-btn" title="マーカーの色を選択">▼</button>
+        <div class="pastel-menu" id="pastel-menu">
+          <div class="pastel-menu-title">パステルマーカー色を選択</div>
+          <div class="pastel-swatch-list">
+            ${swatchItemsHtml}
+            <button type="button" class="pastel-swatch-item" data-color="">
+              <span class="pastel-dot" style="background:transparent; border:1px dashed #888;"></span>
+              <span>マーカーを消す</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      // 「文字色」の後ろに挿入
+      const colorPicker = toolbar.querySelector('.ql-color');
+      if (colorPicker && colorPicker.parentNode) {
+        colorPicker.parentNode.insertAdjacentElement('afterend', wrap);
+      } else {
+        toolbar.appendChild(wrap);
+      }
+
+      const applyBtn = document.getElementById('pastel-apply-btn');
+      const dropdownBtn = document.getElementById('pastel-dropdown-btn');
+      const menu = document.getElementById('pastel-menu');
+      const colorBar = document.getElementById('pastel-color-bar');
+
+      // 左側のメインボタン：現在の色でマーカーを適用
+      applyBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        quill.focus();
+        quill.format('background', selectedPastelColor || false);
+      });
+
+      // 右側の▼ボタン：カラーパレットの開閉
+      dropdownBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        menu.classList.toggle('open');
+      });
+
+      // カラー選択時：色を記憶＋バーの色更新＋選択テキストに即適用
+      menu.querySelectorAll('.pastel-swatch-item').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const color = btn.dataset.color;
+          selectedPastelColor = color;
+          colorBar.style.backgroundColor = color || 'transparent';
+          colorBar.style.border = color ? 'none' : '1px dashed #888';
+          quill.focus();
+          quill.format('background', color || false);
+          menu.classList.remove('open');
+        });
+      });
+
+      // メニュー外クリックで閉じる
+      document.addEventListener('click', (e) => {
+        if (!wrap.contains(e.target)) {
+          menu.classList.remove('open');
+        }
+      });
+    }
 
     async function uploadThumbnailImage() {
       const fileInput = document.getElementById('news-thumb-file');
@@ -396,7 +597,7 @@
           <div class="news-item">
             <div class="news-info">
               <div class="news-meta">
-                <span style="color:#c5a059; margin-right:10px;">[${item.category || 'トピックス'}]</span>
+                <span style="color:#c5a059; margin-right:10px;">[${escapeHtml(item.category || 'トピックス')}]</span>
                 <span>${dateStr}</span>
                 ${hasThumb ? '<span style="margin-left:8px; font-size:11px; background:#444; padding:2px 6px; border-radius:3px; color:#ddd;">🖼️ トップ画像あり</span>' : ''}
               </div>
