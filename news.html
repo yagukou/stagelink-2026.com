@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google" content="notranslate">
-    <title>Stage Link News</title>
+    <title>Stage Link NEWS｜早慶演劇祭</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -261,7 +261,7 @@
         align-items: center;
         gap: 24px;
         padding: 26px 0;
-        border-bottom: 1px solid rgba(220, 214, 200, 0.55); /* 薄い区切り線 */
+        border-bottom: 1px solid rgba(220, 214, 200, 0.55);
         cursor: pointer;
         text-decoration: none;
         color: inherit;
@@ -768,12 +768,12 @@
       const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJsdml5d29wcnZjYXR3d3JyeXNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MzM2MDUsImV4cCI6MjA5ODAwOTYwNX0.SAp7KNf21RKE5SStRlazyX5zKe-LVVCcEHz_fBV6UP8";
       const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-      // ★ サムネイル未設定の記事に固定表示する写真URL
-      const DEFAULT_THUMB_URL = "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=400&q=80";
+      // ★ サムネイル未設定の記事に固定表示する写真パス
+      const DEFAULT_THUMB_URL = "Stage Link ロゴ";
 
-      // ★ Editorial Team（編集長・企画統括）の丸アイコン画像URL（お二人の写真URLに差し替えてください）
-      const OWNER_SHIMIZU_IMG = "https://ui-avatars.com/api/?name=Sayuri+S&background=f6e8ec&color=8D3043&size=128&bold=true";
-      const OWNER_MIYAKAWA_IMG = "https://ui-avatars.com/api/?name=Hisashi+M&background=e8f1fa&color=2b5b84&size=128&bold=true";
+      // ★ Editorial Team（編集長・企画統括）の丸アイコン画像パス
+      const OWNER_SHIMIZU_IMG = "Koyuri Shimizu";
+      const OWNER_MIYAKAWA_IMG = "Hiasashi Miyakawa";
     </script>
   </head>
   <body>
@@ -820,9 +820,9 @@
             <h3 class="side-heading">Editorial Team</h3>
             <div class="owner-list">
               <div class="owner-item">
-                <img id="avatar-shimizu" class="owner-avatar" src="" alt="清水小百合">
+                <img id="avatar-shimizu" class="owner-avatar" src="" alt="清水子百合">
                 <div class="owner-info">
-                  <p class="owner-name">編集長：清水小百合</p>
+                  <p class="owner-name">編集長：清水子百合</p>
                   <p class="owner-role-sub">企画部</p>
                 </div>
               </div>
@@ -879,7 +879,7 @@
         <div id="detail-content-area" class="detail-content"></div>
 
         <div class="article-footer-end">
-          <span>Stage Link</span>
+          <span>早慶演劇祭 実行委員会</span>
           <button class="back-btn" style="margin:0;" onclick="closeDetailPage()">一覧へ戻る ↗</button>
         </div>
       </article>
@@ -1069,7 +1069,7 @@
         listContainer.innerHTML = '';
 
         if (pageItems.length === 0) {
-          listContainer.innerHTML = '<p style="padding:50px 0; color:#888; text-align:center;">まだニュースはありません。</p>';
+          listContainer.innerHTML = '<p style="padding:50px 0; color:#888; text-align:center;">該当するニュースはありません。</p>';
         } else {
           pageItems.forEach((item) => {
             const trans = item.news_translations[0];
@@ -1178,7 +1178,7 @@
         const url = location.href;
         const btn = document.getElementById('copy-link-btn');
         const original = btn.innerText;
-        const showCopied = () => { btn.innerText = 'コピーしました'; setTimeout(() => { btn.innerText = original; }, 1800); };
+        const showCopied = () => { btn.innerText = '✅ コピーしました'; setTimeout(() => { btn.innerText = original; }, 1800); };
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(showCopied).catch(() => { prompt('このURLをコピーしてください:', url); });
         } else {
