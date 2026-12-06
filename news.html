@@ -519,7 +519,7 @@
         text-underline-offset: 2px;
       }
 
-      /* ③ Stage Link について ／ Stage Link Newsとは（赤い縦線なし・余白で上品な階層設計） */
+      /* ③ Stage Linkについて ／ Stage Link - News & Storiesとは（別カラーのパステルライン＋本文同色マーカー） */
       .about-section-box {
         padding: 28px 26px;
       }
@@ -537,17 +537,52 @@
         font-size: 15px;
         font-weight: 700;
         color: #181716;
-        margin: 0 0 12px 0;
+        margin: 0 0 8px 0;
         letter-spacing: 0.04em;
         line-height: 1.4;
       }
+      /* 見出し下のパステルライン（2テーマで色分け） */
+      .about-pastel-line {
+        display: block;
+        width: 44px;
+        height: 4px;
+        border-radius: 999px;
+        margin: 0 0 14px 0;
+      }
+      .about-pastel-line.pink {
+        background-color: #ffc0d1; /* Stage Linkについて：パステルピンク */
+      }
+      .about-pastel-line.blue {
+        background-color: #bae1fa; /* Stage Link - News & Storiesとは：パステルブルー */
+      }
+
       .about-text {
         font-size: 13px;
         font-weight: 400;
-        line-height: 1.85;
+        line-height: 1.9;
         color: var(--ink-sub);
         margin: 0 0 12px 0;
       }
+      /* 本文中の同色パステル蛍光ペンハイライト */
+      .hl-pink {
+        background: linear-gradient(transparent 50%, rgba(255, 192, 209, 0.85) 50%);
+        color: #1a1918;
+        font-weight: 700;
+        padding: 1px 3px;
+        border-radius: 3px;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+      }
+      .hl-blue {
+        background: linear-gradient(transparent 50%, rgba(186, 225, 250, 0.85) 50%);
+        color: #1a1918;
+        font-weight: 700;
+        padding: 1px 3px;
+        border-radius: 3px;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+      }
+
       .read-more-btn {
         background: none;
         border: none;
@@ -847,7 +882,7 @@
       const DEFAULT_THUMB_URL = "Stage Link ロゴ";
 
       // ★ Stage Link 編集部員の丸アイコン画像パス
-      const OWNER_SHIMIZU_IMG = "Koyuri Shimizu";
+      const OWNER_SHIMIZU_IMG = "Koyuri Shimizu.JPG";
       const OWNER_MIYAKAWA_IMG = "Hisashi Miyakawa.JPG";
     </script>
   </head>
@@ -919,17 +954,19 @@
             <div id="rec-grid" class="rec-grid"></div>
           </section>
 
-          <!-- ③ Stage Linkについて ／ Stage Link Newsとは（排他アコーディオン） -->
+          <!-- ③ Stage Linkについて ／ Stage Link - News & Storiesとは（色分けパステルライン＋同色マーカー＋排他アコーディオン） -->
           <section class="side-box about-section-box">
             <div class="about-block">
               <h4 class="about-title">Stage Linkについて</h4>
-              <p id="about-text-1" class="about-text">演劇に足を運ぶ人、演劇に興味をもってくれる人を増やす。その想いから、Stage Linkは生まれました。</p>
+              <span class="about-pastel-line pink" aria-hidden="true"></span>
+              <p id="about-text-1" class="about-text"><span class="hl-pink">演劇に足を運ぶ人、演劇に興味をもってくれる人を増やす</span>。その想いから、Stage Linkは生まれました。</p>
               <button type="button" id="about-btn-1" class="read-more-btn" onclick="toggleExclusiveAbout(1)">続きを読む →</button>
             </div>
 
             <div class="about-block">
-              <h4 class="about-title">Stage Link Newsとは</h4>
-              <p id="about-text-2" class="about-text">学生演劇の表現者や劇団の想い、舞台の魅力を届けるメディアです。</p>
+              <h4 class="about-title">Stage Link - News &amp; Storiesとは</h4>
+              <span class="about-pastel-line blue" aria-hidden="true"></span>
+              <p id="about-text-2" class="about-text"><span class="hl-blue">学生演劇の表現者や劇団の想い、舞台の魅力を届けるメディア</span>です。</p>
               <button type="button" id="about-btn-2" class="read-more-btn" onclick="toggleExclusiveAbout(2)">続きを読む →</button>
             </div>
           </section>
@@ -971,15 +1008,15 @@
       let currentPage = 1;
       const itemsPerPage = 7;
 
-      // 「Stage Linkについて」「Stage Link Newsとは」の短縮文と全文
+      // 「Stage Linkについて」「Stage Link - News & Storiesとは」の短縮文と全文（見出しと同色のパステルハイライト付き）
       const ABOUT_DATA = {
         1: {
-          short: "演劇に足を運ぶ人、演劇に興味をもってくれる人を増やす。その想いから、Stage Linkは生まれました。",
-          full: "劇場に足を運ぶ人、演劇に興味をもってくれる人をどうすれば増やすことができるかという問を起点に、慶應義塾大学公認団体の4劇団（創像工房 in front of., 劇団EnTRoPy, 演劇研究会, STEPS Musical Company）所属のメンバーが有志で立ち上げた団体です。交流WSや合同演劇祭の企画実施、まだ繋がりのない劇団同士をオンライン上でつなぎ、公演広報の劇団間互助を後押しする制作担当者向け・折り込み支援サービス（ビラネットワーク。2026年12月より先行利用団体募集開始）の開発、舞台に熱中する学生演劇人へのインタビュー・クロストークの発信等を行っています。"
+          shortHtml: '<span class="hl-pink">演劇に足を運ぶ人、演劇に興味をもってくれる人を増やす</span>。その想いから、Stage Linkは生まれました。',
+          fullHtml: '<span class="hl-pink">劇場に足を運ぶ人、演劇に興味をもってくれる人をどうすれば増やすことができるか</span>という問を起点に、<span class="hl-pink">慶應義塾大学公認団体の4劇団（創像工房 in front of., 劇団EnTRoPy, 演劇研究会, STEPS Musical Company）所属のメンバーが有志で立ち上げた団体</span>です。交流WSや合同演劇祭の企画実施、まだ繋がりのない劇団同士をオンライン上でつなぎ、公演広報の劇団間互助を後押しする制作担当者向け・折り込み支援サービス（<span class="hl-pink">ビラネットワーク。2026年12月より先行利用団体募集開始</span>）の開発、舞台に熱中する学生演劇人へのインタビュー・クロストークの発信等を行っています。'
         },
         2: {
-          short: "学生演劇の表現者や劇団の想い、舞台の魅力を届けるメディアです。",
-          full: "「演劇には枠やルールがない。そのため表現者の熱やバックグラウンド、劇団の思惑によって演じ方や何をどう伝えるかは幾通りにも変化する。そのため、千の劇団があれば千の色がある一方、それらの劇団が他の劇団の色に触れる機会は非常に限られており、舞台全体の魅力を発信したり、お互いの色を重ね合わせ舞台を共創する上では、まず先に劇団どうしが繋がりお互いを知るところからはじめなければならない。」このStage Link の企画理念に立ち、Stage Link Newsでは、単に舞台の魅力を発信する媒体としてではなく、演劇界全体として舞台の魅力を発信するために、劇団どうしが繋がり異なる演劇の価値観に触れる機会と、それによる繋がりや気付きが劇団の舞台づくりに活かされることを目指しています。"
+          shortHtml: '<span class="hl-blue">学生演劇の表現者や劇団の想い、舞台の魅力を届けるメディア</span>です。',
+          fullHtml: '「演劇には枠やルールがない。そのため表現者の熱やバックグラウンド、劇団の思惑によって演じ方や何をどう伝えるかは幾通りにも変化する。そのため、千の劇団があれば千の色がある一方、それらの劇団が他の劇団の色に触れる機会は非常に限られており、舞台全体の魅力を発信したり、お互いの色を重ね合わせ舞台を共創する上では、<span class="hl-blue">まず先に劇団どうしが繋がりお互いを知るところからはじめなければならない</span>。」このStage Link の企画理念に立ち、Stage Link - News &amp; Storiesでは、単に舞台の魅力を発信する媒体としてではなく、<span class="hl-blue">演劇界全体として舞台の魅力を発信するため</span>に、<span class="hl-blue">劇団どうしが繋がり異なる演劇の価値観に触れる機会と、それによる繋がりや気付きが劇団の舞台づくりに活かされること</span>を目指しています。'
         }
       };
       let openAboutId = null;
@@ -1006,10 +1043,10 @@
           const textEl = document.getElementById(`about-text-${num}`);
           const btnEl = document.getElementById(`about-btn-${num}`);
           if (openAboutId === num) {
-            textEl.innerText = ABOUT_DATA[num].full;
+            textEl.innerHTML = ABOUT_DATA[num].fullHtml;
             btnEl.innerText = '閉じる ↑';
           } else {
-            textEl.innerText = ABOUT_DATA[num].short;
+            textEl.innerHTML = ABOUT_DATA[num].shortHtml;
             btnEl.innerText = '続きを読む →';
           }
         });
@@ -1258,8 +1295,8 @@
 
         // 前後の記事（次へ・前へ）ナビゲーションの生成
         const currentIndex = allNews.findIndex(n => n.id === item.id);
-        const prevItem = currentIndex > 0 ? allNews[currentIndex - 1] : null; // より新しい記事
-        const nextItem = (currentIndex !== -1 && currentIndex < allNews.length - 1) ? allNews[currentIndex + 1] : null; // より過去の記事
+        const prevItem = currentIndex > 0 ? allNews[currentIndex - 1] : null;
+        const nextItem = (currentIndex !== -1 && currentIndex < allNews.length - 1) ? allNews[currentIndex + 1] : null;
 
         const prevNextNav = document.getElementById('article-prev-next');
         const prevHtml = prevItem
