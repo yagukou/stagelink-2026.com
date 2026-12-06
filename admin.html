@@ -16,8 +16,9 @@
     
     .news-item { background: #333; padding: 15px; margin-bottom: 15px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .news-info { flex: 1; }
-    .news-meta { color: #aaa; font-size: 13px; margin-bottom: 5px; }
+    .news-meta { color: #aaa; font-size: 13px; margin-bottom: 5px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
     .news-title { font-size: 16px; margin: 5px 0 0 0; color: #fff; }
+    .news-sub-preview { font-size: 12.5px; color: #bbb; margin: 4px 0 0 0; }
     
     .btn-group { display: flex; gap: 8px; flex-shrink: 0; }
     .edit-btn { background: #c5a059; color: black; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; }
@@ -29,11 +30,34 @@
     .form-section.editing { border-color: #c5a059; box-shadow: 0 0 10px rgba(197, 160, 89, 0.2); }
     .form-group { margin-bottom: 18px; }
     .form-group label { display: block; margin-bottom: 6px; color: #ccc; font-size: 14px; font-weight: bold; }
-    .form-group input, .form-group select {
+    .form-group input[type="text"], .form-group select {
       width: 100%; padding: 10px; background: #222; border: 1px solid #555; color: white; border-radius: 4px; box-sizing: border-box;
     }
-    .form-group input[type="file"] { background: #2a2a2a; border: 1px dashed #666; padding: 12px; cursor: pointer; color: #fff; }
+    .form-group input[type="file"] { background: #2a2a2a; border: 1px dashed #666; padding: 12px; cursor: pointer; color: #fff; width: 100%; box-sizing: border-box; }
     .form-group input:focus, .form-group select:focus { border-color: #c5a059; outline: none; }
+
+    /* おすすめチェックボックス枠 */
+    .checkbox-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #1d1b16;
+      border: 1px solid #4d4534;
+      padding: 12px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .checkbox-card input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #c5a059;
+      cursor: pointer;
+    }
+    .checkbox-card span {
+      font-size: 14px;
+      color: #f3e6c8;
+      font-weight: bold;
+    }
     
     .submit-btn { background: #b90e0e; color: white; border: none; padding: 14px 24px; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%; margin-bottom: 10px; font-size: 15px; }
     .submit-btn:hover { background: #d61515; }
@@ -68,7 +92,7 @@
     .ql-editor.ql-blank::before { color: #777; }
     .ql-editor span[style*="background-color"] { color: #111 !important; padding: 1px 4px; border-radius: 3px; font-weight: bold; }
 
-    /* ▼ Excel風 パステルマーカー スプリットボタン ▼ */
+    /* Excel風 パステルマーカー スプリットボタン＆カラーパレット */
     .pastel-split-wrap {
       position: relative;
       display: inline-flex;
@@ -76,47 +100,48 @@
       margin: 0 4px;
       vertical-align: middle;
     }
-    .pastel-apply-btn {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: #2b2b2b;
-      border: 1px solid #555;
-      border-right: none;
-      border-radius: 4px 0 0 4px;
-      color: #eee;
-      padding: 3px 7px;
-      height: 26px;
+    .ql-toolbar .pastel-apply-btn {
+      display: inline-flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: #2b2b2b !important;
+      border: 1px solid #555 !important;
+      border-right: none !important;
+      border-radius: 4px 0 0 4px !important;
+      color: #eee !important;
+      padding: 2px 6px !important;
+      width: 30px !important;
+      height: 26px !important;
       cursor: pointer;
       font-size: 12px;
       line-height: 1;
       transition: background 0.15s;
     }
-    .pastel-apply-btn:hover { background: #444; }
+    .ql-toolbar .pastel-apply-btn:hover { background: #444 !important; }
     .pastel-color-bar {
       width: 16px;
       height: 4px;
       border-radius: 1px;
       margin-top: 2px;
-      background-color: #fff3b0; /* 初期色：パステルイエロー */
+      background-color: #fff3b0;
     }
-    .pastel-dropdown-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #2b2b2b;
-      border: 1px solid #555;
-      border-radius: 0 4px 4px 0;
-      color: #ccc;
-      width: 16px;
-      height: 26px;
-      padding: 0;
+    .ql-toolbar .pastel-dropdown-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: #2b2b2b !important;
+      border: 1px solid #555 !important;
+      border-radius: 0 4px 4px 0 !important;
+      color: #ccc !important;
+      width: 16px !important;
+      height: 26px !important;
+      padding: 0 !important;
       cursor: pointer;
       font-size: 9px;
       transition: background 0.15s;
     }
-    .pastel-dropdown-btn:hover { background: #444; color: #fff; }
+    .ql-toolbar .pastel-dropdown-btn:hover { background: #444 !important; color: #fff !important; }
 
     .pastel-menu {
       display: none;
@@ -128,43 +153,42 @@
       border-radius: 6px;
       padding: 8px;
       z-index: 100;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-      min-width: 175px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
     }
     .pastel-menu.open { display: block; }
-    .pastel-menu-title {
-      font-size: 11px;
-      color: #aaa;
-      margin-bottom: 6px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid #444;
+    .pastel-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 24px);
+      gap: 6px;
     }
-    .pastel-swatch-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .pastel-swatch-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: transparent;
-      border: none;
-      color: #eee;
-      padding: 5px 6px;
-      border-radius: 4px;
+    .ql-toolbar .pastel-swatch-tile {
+      width: 24px !important;
+      height: 24px !important;
+      padding: 0 !important;
+      border-radius: 4px !important;
+      border: 1px solid rgba(255, 255, 255, 0.25) !important;
       cursor: pointer;
-      font-size: 12px;
-      text-align: left;
-      width: 100%;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+      position: relative;
     }
-    .pastel-swatch-item:hover { background: #3d3d3d; }
-    .pastel-dot {
-      width: 16px;
-      height: 16px;
-      border-radius: 3px;
-      border: 1px solid rgba(255,255,255,0.25);
-      flex-shrink: 0;
+    .ql-toolbar .pastel-swatch-tile:hover {
+      transform: scale(1.14);
+      border-color: #fff !important;
+      z-index: 2;
+    }
+    .ql-toolbar .pastel-swatch-tile.clear-tile {
+      background: #1f1f1f !important;
+      overflow: hidden;
+    }
+    .ql-toolbar .pastel-swatch-tile.clear-tile::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: -4px;
+      right: -4px;
+      height: 2px;
+      background: #ff6b6b;
+      transform: rotate(-45deg);
     }
     </style>
     
@@ -195,6 +219,13 @@
           </div>
 
           <div class="form-group">
+            <label class="checkbox-card">
+              <input type="checkbox" id="news-recommended">
+              <span>⭐ Editor's Recommendation（右サイドバーのおすすめ記事）に掲載する</span>
+            </label>
+          </div>
+
+          <div class="form-group">
             <label>トップ画像（一覧のサムネイル＆記事の最初に表示されます・任意）</label>
             <input type="file" id="news-thumb-file" accept="image/*" onchange="uploadThumbnailImage()">
             <div id="thumb-status" class="upload-status"></div>
@@ -214,6 +245,11 @@
             <label>タイトル *</label>
             <input type="text" id="news-title-ja" required placeholder="ニュースのタイトルを入力してください">
           </div>
+
+          <div class="form-group">
+            <label>サブタイトル（任意・一覧のタイトル下に細字で表示されます）</label>
+            <input type="text" id="news-subtitle-ja" placeholder="記事の要約やリード文を入力（空欄の場合は表示されません）">
+          </div>
           
           <div class="form-group">
             <label>本文 *（見出し・太字・パステルマーカー対応 / [image1] も配置可能）</label>
@@ -232,7 +268,7 @@
     let uploadedImages = [];
     let editingNewsId = null;
     let quill;
-    let selectedPastelColor = '#fff3b0'; // 現在選択中のパステルマーカー色
+    let selectedPastelColor = '#fff3b0';
 
     const PASTEL_COLORS = [
       { name: 'パステルイエロー', value: '#fff3b0' },
@@ -261,7 +297,6 @@
       fetchGlobalNews(); 
     });
 
-    // Excelの塗りつぶしボタン風の「パステルマーカー」ボタンをツールバーに挿入
     function setupExcelStylePastelButton() {
       const toolbar = document.querySelector('.ql-toolbar');
       if (!toolbar) return;
@@ -269,11 +304,8 @@
       const wrap = document.createElement('div');
       wrap.className = 'pastel-split-wrap';
 
-      const swatchItemsHtml = PASTEL_COLORS.map(c => `
-        <button type="button" class="pastel-swatch-item" data-color="${c.value}">
-          <span class="pastel-dot" style="background:${c.value};"></span>
-          <span>${c.name}</span>
-        </button>
+      const swatchTilesHtml = PASTEL_COLORS.map(c => `
+        <button type="button" class="pastel-swatch-tile" data-color="${c.value}" title="${c.name}" style="background:${c.value} !important;"></button>
       `).join('');
 
       wrap.innerHTML = `
@@ -283,18 +315,13 @@
         </button>
         <button type="button" class="pastel-dropdown-btn" id="pastel-dropdown-btn" title="マーカーの色を選択">▼</button>
         <div class="pastel-menu" id="pastel-menu">
-          <div class="pastel-menu-title">パステルマーカー色を選択</div>
-          <div class="pastel-swatch-list">
-            ${swatchItemsHtml}
-            <button type="button" class="pastel-swatch-item" data-color="">
-              <span class="pastel-dot" style="background:transparent; border:1px dashed #888;"></span>
-              <span>マーカーを消す</span>
-            </button>
+          <div class="pastel-swatch-grid">
+            ${swatchTilesHtml}
+            <button type="button" class="pastel-swatch-tile clear-tile" data-color="" title="マーカーを消す"></button>
           </div>
         </div>
       `;
 
-      // 「文字色」の後ろに挿入
       const colorPicker = toolbar.querySelector('.ql-color');
       if (colorPicker && colorPicker.parentNode) {
         colorPicker.parentNode.insertAdjacentElement('afterend', wrap);
@@ -307,22 +334,19 @@
       const menu = document.getElementById('pastel-menu');
       const colorBar = document.getElementById('pastel-color-bar');
 
-      // 左側のメインボタン：現在の色でマーカーを適用
       applyBtn.addEventListener('click', (e) => {
         e.preventDefault();
         quill.focus();
         quill.format('background', selectedPastelColor || false);
       });
 
-      // 右側の▼ボタン：カラーパレットの開閉
       dropdownBtn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
         menu.classList.toggle('open');
       });
 
-      // カラー選択時：色を記憶＋バーの色更新＋選択テキストに即適用
-      menu.querySelectorAll('.pastel-swatch-item').forEach(btn => {
+      menu.querySelectorAll('.pastel-swatch-tile').forEach(btn => {
         btn.addEventListener('click', (e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -336,7 +360,6 @@
         });
       });
 
-      // メニュー外クリックで閉じる
       document.addEventListener('click', (e) => {
         if (!wrap.contains(e.target)) {
           menu.classList.remove('open');
@@ -427,24 +450,54 @@
       }
     }
 
+    // DB保存用 image_url 文字列の構築（thumb: / rec:1 / 本文画像）
     function buildImageUrlsString() {
       const list = [];
       if (thumbnailUrl) list.push(`thumb:${thumbnailUrl}`);
+      const isRec = document.getElementById('news-recommended').checked;
+      if (isRec) list.push('rec:1');
       uploadedImages.forEach(url => list.push(url));
       return list.join(',');
     }
 
+    // DBの image_url 文字列を分解
     function parseImageUrlsString(str) {
       thumbnailUrl = null;
       uploadedImages = [];
-      if (!str || str.trim() === '') return;
+      let isRecommended = false;
+      if (!str || str.trim() === '') return { isRecommended };
       str.split(',').map(s => s.trim()).filter(Boolean).forEach(p => {
         if (p.startsWith('thumb:')) {
           thumbnailUrl = p.replace(/^thumb:/, '');
+        } else if (p === 'rec:1') {
+          isRecommended = true;
         } else {
           uploadedImages.push(p);
         }
       });
+      return { isRecommended };
+    }
+
+    // サブタイトル＋本文をDB保存用HTMLに結合
+    function buildContentWithSubtitle(subtitle, editorHtml) {
+      const cleanSub = (subtitle || '').replace(/-->/g, '＞').trim();
+      if (cleanSub) {
+        return `<!--SUB:${cleanSub}-->\n${editorHtml}`;
+      }
+      return editorHtml;
+    }
+
+    // DBの content からサブタイトルと本文を分離
+    function parseSubtitleAndBody(rawContent) {
+      if (!rawContent) return { subtitle: '', body: '' };
+      const match = rawContent.match(/^<!--SUB:([\s\S]*?)-->\s*/);
+      if (match) {
+        return {
+          subtitle: match[1].trim(),
+          body: rawContent.slice(match[0].length)
+        };
+      }
+      return { subtitle: '', body: rawContent };
     }
 
     async function handleFormSubmit(event) {
@@ -459,7 +512,9 @@
     async function submitNews() {
       const category = document.getElementById('news-category').value;
       const titleJa = document.getElementById('news-title-ja').value;
-      const contentJa = quill ? quill.root.innerHTML : '';
+      const subtitleJa = document.getElementById('news-subtitle-ja').value;
+      const editorHtml = quill ? quill.root.innerHTML : '';
+      const contentJa = buildContentWithSubtitle(subtitleJa, editorHtml);
 
       try {
         const imageUrlsString = buildImageUrlsString();
@@ -488,7 +543,9 @@
     async function updateNews() {
       const category = document.getElementById('news-category').value;
       const titleJa = document.getElementById('news-title-ja').value;
-      const contentJa = quill ? quill.root.innerHTML : '';
+      const subtitleJa = document.getElementById('news-subtitle-ja').value;
+      const editorHtml = quill ? quill.root.innerHTML : '';
+      const contentJa = buildContentWithSubtitle(subtitleJa, editorHtml);
 
       try {
         const imageUrlsString = buildImageUrlsString();
@@ -524,12 +581,16 @@
       editingNewsId = item.id;
       document.getElementById('news-category').value = item.category || 'トピックス';
       document.getElementById('news-title-ja').value = translation.title || '';
+
+      const { subtitle, body } = parseSubtitleAndBody(translation.content || '');
+      document.getElementById('news-subtitle-ja').value = subtitle;
       
       if (quill) {
-        quill.clipboard.dangerouslyPasteHTML(translation.content || '');
+        quill.clipboard.dangerouslyPasteHTML(body);
       }
       
-      parseImageUrlsString(item.image_url);
+      const { isRecommended } = parseImageUrlsString(item.image_url);
+      document.getElementById('news-recommended').checked = isRecommended;
       updateThumbPreview();
 
       if (uploadedImages.length > 0) {
@@ -560,6 +621,7 @@
       document.getElementById('news-form').reset();
       document.getElementById('upload-status').style.display = "none";
       document.getElementById('thumb-status').style.display = "none";
+      document.getElementById('news-recommended').checked = false;
       thumbnailUrl = null;
       uploadedImages = [];
       updateThumbPreview();
@@ -592,16 +654,20 @@
         if (!translation) return;
         const dateStr = new Date(item.created_at).toLocaleDateString('ja-JP', {year: 'numeric', month: '2-digit', day: '2-digit'});
         const hasThumb = item.image_url && item.image_url.includes('thumb:');
+        const isRec = item.image_url && item.image_url.includes('rec:1');
+        const { subtitle } = parseSubtitleAndBody(translation.content || '');
         
         container.innerHTML += `
           <div class="news-item">
             <div class="news-info">
               <div class="news-meta">
-                <span style="color:#c5a059; margin-right:10px;">[${escapeHtml(item.category || 'トピックス')}]</span>
+                <span style="color:#c5a059;">[${escapeHtml(item.category || 'トピックス')}]</span>
                 <span>${dateStr}</span>
-                ${hasThumb ? '<span style="margin-left:8px; font-size:11px; background:#444; padding:2px 6px; border-radius:3px; color:#ddd;">🖼️ トップ画像あり</span>' : ''}
+                ${isRec ? '<span style="font-size:11px; background:#5a4618; padding:2px 6px; border-radius:3px; color:#ffe082;">⭐ おすすめ</span>' : ''}
+                ${hasThumb ? '<span style="font-size:11px; background:#444; padding:2px 6px; border-radius:3px; color:#ddd;">🖼️ トップ画像あり</span>' : ''}
               </div>
               <h4 class="news-title">${escapeHtml(translation.title)}</h4>
+              ${subtitle ? `<p class="news-sub-preview">${escapeHtml(subtitle)}</p>` : ''}
             </div>
             <div class="btn-group">
               <button class="edit-btn" onclick="startEditMode(${index})">編集</button>
