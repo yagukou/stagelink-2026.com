@@ -1,876 +1,695 @@
 <!DOCTYPE html>
-<html lang="ja" translate="no">
+<html lang="ja">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="google" content="notranslate">
-    <title>Stage Link NEWS｜早慶演劇祭</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+    <title>【管理画面】ニュース編集・削除</title>
     
-    <style>
-      :root {
-        --paper-bg: #f5f2eb;
-        --paper-sheet: #fcfbf7;
-        --ink-main: #262523;
-        --ink-muted: #757169;
-        --crimson: #8D3043;
-        --rule-line: rgba(141, 48, 67, 0.12);
-        --border-paper: #e2ddd2;
-        --font-tazugane: "Tazugane Gothic", "たづがね角ゴシック", "TazuganeGothicStdN-Regular", "TazuganeGothicStdN-Bold", "Tazugane Gothic StdN", "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
-      }
-
-      body {
-        margin: 0;
-        font-family: var(--font-tazugane);
-        background-color: var(--paper-bg);
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
-        color: var(--ink-main);
-        padding-bottom: 90px;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      /* 読了プログレスバー */
-      .reading-progress-wrap {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 4px;
-        background: rgba(0, 0, 0, 0.05);
-        z-index: 1000;
-        display: none;
-      }
-      .reading-progress-bar {
-        height: 100%;
-        width: 0%;
-        background: linear-gradient(90deg, #8D3043, #c85a6e);
-        transition: width 0.1s ease-out;
-      }
-
-      .container { max-width: 940px; margin: 0 auto; padding: 40px 20px; }
-      
-      .page-header {
-        margin-bottom: 24px;
-      }
-      .page-title-box {
-        display: inline-block;
-      }
-      .page-title {
-        font-family: var(--font-tazugane);
-        font-size: 32px;
-        font-weight: 700;
-        margin: 0 0 10px 0;
-        color: #1a1918;
-        letter-spacing: 0.06em;
-        line-height: 1.2;
-      }
-
-      /* ▼ Stage Link NEWS 下のパステル6色均等ライン ▼ */
-      .title-pastel-line {
-        display: flex;
-        width: 100%;
-        height: 9px;
-        border-radius: 999px;
-        overflow: hidden;
-      }
-      .title-pastel-line span {
-        flex: 1;
-        height: 100%;
-      }
-      .title-pastel-line span:nth-child(1) { background-color: #ffe875; }
-      .title-pastel-line span:nth-child(2) { background-color: #e8d8f8; }
-      .title-pastel-line span:nth-child(3) { background-color: #bae1fa; }
-      .title-pastel-line span:nth-child(4) { background-color: #ffc0d1; }
-      .title-pastel-line span:nth-child(5) { background-color: #b8ebce; }
-      .title-pastel-line span:nth-child(6) { background-color: #ffd6b3; }
-
-      /* ▼ トップ画像無限ループマーキー（大きく・隙間極小・白い額縁なし） ▼ */
-      .hero-marquee-section {
-        display: none;
-        position: relative;
-        width: 100%;
-        overflow: hidden;
-        margin: 0 0 30px 0;
-        padding: 4px 0;
-        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
-        mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
-      }
-      .hero-marquee-track {
-        display: flex;
-        width: max-content;
-        animation: marqueeScrollLeft var(--marquee-duration, 32s) linear infinite;
-      }
-      .hero-marquee-section:hover .hero-marquee-track {
-        animation-play-state: paused;
-      }
-      @keyframes marqueeScrollLeft {
-        0% {
-          transform: translateX(0);
-        }
-        100% {
-          transform: translateX(-50%);
-        }
-      }
-      .marquee-group {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        padding-right: 5px;
-      }
-      .marquee-card {
-        position: relative;
-        display: block;
-        width: 290px;
-        height: 184px;
-        border-radius: 6px;
-        padding: 0;
-        background: transparent;
-        border: none;
-        box-shadow: none;
-        cursor: pointer;
-        flex-shrink: 0;
-        overflow: hidden;
-        transition: transform 0.25s ease, filter 0.25s ease;
-        text-decoration: none;
-      }
-      .marquee-card:hover {
-        transform: scale(1.015);
-        filter: brightness(1.03);
-        z-index: 2;
-      }
-      .marquee-card img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        border-radius: 6px;
-        display: block;
-      }
-      .marquee-caption {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        padding: 24px 10px 8px 10px;
-        border-radius: 0 0 6px 6px;
-        background: linear-gradient(to top, rgba(20, 19, 18, 0.85) 0%, rgba(20, 19, 18, 0.45) 65%, transparent 100%);
-        color: #fff;
-        font-size: 12px;
-        font-weight: 700;
-        line-height: 1.4;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        opacity: 0;
-        transition: opacity 0.22s ease;
-      }
-      .marquee-card:hover .marquee-caption {
-        opacity: 1;
-      }
-
-      /* ▼ カテゴリータブ：要素ごとに薄い下線 ＋ パステルマーカーアニメーション ▼ */
-      .category-tabs {
-        display: flex;
-        gap: 20px;
-        flex-wrap: wrap;
-        margin-bottom: 30px;
-      }
-      .tab-btn {
-        position: relative;
-        background: transparent;
-        color: #66625a;
-        border: none;
-        border-bottom: 1px solid #cfc8ba;
-        padding: 8px 6px 10px 6px;
-        cursor: pointer;
-        font-family: var(--font-tazugane);
-        font-size: 14px;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        transition: color 0.25s ease, border-color 0.25s ease;
-        z-index: 1;
-        -webkit-tap-highlight-color: transparent;
-      }
-      .tab-btn::before {
-        content: "";
-        position: absolute;
-        left: -2px;
-        right: -2px;
-        bottom: 9px;
-        height: 9px;
-        background-color: rgba(255, 232, 117, 0.85);
-        border-radius: 2px;
-        z-index: -1;
-        transform: scaleX(0);
-        transform-origin: left center;
-        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .tab-btn[data-cat="すべて"]::before { background-color: rgba(255, 232, 117, 0.85); }
-      .tab-btn[data-cat="学生演劇人へのインタビュー・クロストーク企画"]::before { background-color: rgba(232, 216, 248, 0.85); }
-      .tab-btn[data-cat="コラム"]::before { background-color: rgba(186, 225, 250, 0.85); }
-      .tab-btn[data-cat="公演情報"]::before { background-color: rgba(255, 192, 209, 0.85); }
-      .tab-btn[data-cat="トピックス"]::before { background-color: rgba(184, 235, 206, 0.85); }
-      .tab-btn[data-cat="開催企画"]::before { background-color: rgba(255, 214, 179, 0.85); }
-
-      .tab-btn:hover,
-      .tab-btn:active,
-      .tab-btn:focus-visible,
-      .tab-btn.active {
-        color: #1a1918;
-        border-bottom-color: #9e9689;
-      }
-      .tab-btn:hover::before,
-      .tab-btn:active::before,
-      .tab-btn.active::before {
-        transform: scaleX(1);
-      }
-
-      /* ニュース一覧（上質紙カードリスト） */
-      .news-list-container {
-        background-color: var(--paper-sheet);
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
-        border-radius: 12px;
-        padding: 6px 28px;
-        box-shadow: 0 6px 24px rgba(38, 37, 35, 0.05), 0 1px 2px rgba(0,0,0,0.04);
-        border: 1px solid var(--border-paper);
-      }
-      .news-item {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        padding: 22px 0;
-        border-bottom: 1px dashed #dcd6c8;
-        cursor: pointer;
-        transition: transform 0.2s ease;
-        text-decoration: none;
-        color: inherit;
-        -webkit-tap-highlight-color: transparent;
-      }
-      .news-item:last-child { border-bottom: none; }
-      .news-item:hover,
-      .news-item:active { transform: translateX(4px); }
-
-      /* サムネイル（画像あり・固定デフォルト画像共通） */
-      .news-thumb {
-        width: 132px;
-        height: 88px;
-        border-radius: 6px;
-        object-fit: cover;
-        flex-shrink: 0;
-        padding: 3px;
-        box-sizing: border-box;
-        background-color: #fff;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-        border: 1px solid var(--border-paper);
-      }
-
-      .news-body-wrap { flex-grow: 1; min-width: 0; }
-      .news-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
-      .news-date { color: var(--ink-muted); font-size: 13px; letter-spacing: 0.05em; }
-      .news-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 11px; border-radius: 4px; letter-spacing: 0.04em; }
-
-      .tag-interview { background: #f2eafb; color: #5b3a7d; }
-      .tag-column { background: #e3effa; color: #2b5b84; }
-      .tag-info { background: #f6e8ec; color: #8D3043; }
-      .tag-topics { background: #e5f4ec; color: #2d6647; }
-      .tag-event { background: #fdf0e4; color: #9c5319; }
-
-      /* ▼ タイトルのパステルマーカーアニメーション（赤文字化なし・複数行対応） ▼ */
-      .news-title {
-        font-size: 16px;
-        font-weight: 700;
-        line-height: 1.65;
-        margin: 0;
-        color: #1a1918;
-      }
-      .news-title-text {
-        display: inline;
-        padding: 2px 3px;
-        border-radius: 3px;
-        box-decoration-break: clone;
-        -webkit-box-decoration-break: clone;
-        background-repeat: no-repeat;
-        background-position: left bottom;
-        background-size: 0% 100%;
-        transition: background-size 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-        background-image: linear-gradient(transparent 50%, rgba(184, 235, 206, 0.85) 50%);
-      }
-      .marker-interview {
-        background-image: linear-gradient(transparent 50%, rgba(232, 216, 248, 0.85) 50%);
-      }
-      .marker-column {
-        background-image: linear-gradient(transparent 50%, rgba(186, 225, 250, 0.85) 50%);
-      }
-      .marker-info {
-        background-image: linear-gradient(transparent 50%, rgba(255, 192, 209, 0.85) 50%);
-      }
-      .marker-topics {
-        background-image: linear-gradient(transparent 50%, rgba(184, 235, 206, 0.85) 50%);
-      }
-      .marker-event {
-        background-image: linear-gradient(transparent 50%, rgba(255, 214, 179, 0.85) 50%);
-      }
-
-      .news-item:hover .news-title-text,
-      .news-item:active .news-title-text,
-      .news-item:focus-visible .news-title-text {
-        background-size: 100% 100%;
-      }
-
-      .news-arrow { color: #b8b1a4; font-size: 18px; flex-shrink: 0; font-weight: bold; }
-
-      /* ページネーション */
-      .pagination { display: flex; justify-content: center; gap: 8px; margin-top: 36px; }
-      .page-btn {
-        background: var(--paper-sheet); color: var(--ink-main); border: 1px solid var(--border-paper);
-        width: 38px; height: 38px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; transition: 0.2s;
-      }
-      .page-btn:hover { background: #ece8de; }
-      .page-btn.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
-
-      /* ▼ 記事詳細画面（上質紙ノートスタイル） ▼ */
-      .detail-container { display: none; max-width: 800px; margin: 0 auto; padding: 32px 20px; animation: fadeIn 0.35s ease-out; }
-      @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-      
-      .back-btn {
-        background: none; border: none; color: var(--ink-muted); font-family: var(--font-tazugane); font-size: 14px; cursor: pointer;
-        padding: 0; margin-bottom: 18px; display: inline-flex; align-items: center; gap: 6px; font-weight: 700;
-      }
-      .back-btn:hover { color: var(--crimson); }
-
-      .notebook-sheet {
-        position: relative;
-        background-color: var(--paper-sheet);
-        background-image:
-          url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.038'/%3E%3C/svg%3E");
-        border-radius: 6px 14px 14px 6px;
-        padding: 46px 52px 54px 62px;
-        box-shadow:
-          0 10px 30px rgba(38, 37, 35, 0.06),
-          0 1px 3px rgba(0, 0, 0, 0.04),
-          inset 12px 0 18px -12px rgba(0, 0, 0, 0.08);
-        border: 1px solid var(--border-paper);
-      }
-
-      .notebook-sheet::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 34px;
-        width: 1px;
-        background: var(--rule-line);
-      }
-
-      .detail-header-meta { margin-bottom: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-      .copy-link-btn {
-        margin-left: auto; background: #f2efe7; color: #55524c; border: 1px solid var(--border-paper);
-        padding: 5px 14px; border-radius: 6px; cursor: pointer; font-family: var(--font-tazugane); font-size: 12px; font-weight: 700; transition: 0.2s;
-      }
-      .copy-link-btn:hover { background: #e6e1d5; color: #111; }
-
-      .detail-title {
-        font-family: var(--font-tazugane);
-        font-size: 26px;
-        font-weight: 700;
-        margin: 0 0 28px 0;
-        color: #181716;
-        line-height: 1.5;
-        padding-bottom: 22px;
-        border-bottom: 2px solid #ece7dc;
-      }
-
-      .detail-hero-img {
-        width: 100%;
-        max-height: 440px;
-        object-fit: cover;
-        border-radius: 6px;
-        padding: 6px;
-        background: #fff;
-        box-sizing: border-box;
-        box-shadow: 0 4px 14px rgba(0,0,0,0.06);
-        border: 1px solid var(--border-paper);
-        margin-bottom: 34px;
-      }
-
-      .inline-story-img {
-        width: 100%;
-        max-height: 500px;
-        object-fit: contain;
-        background: #fff;
-        padding: 6px;
-        box-sizing: border-box;
-        border-radius: 6px;
-        margin: 26px 0;
-        box-shadow: 0 3px 12px rgba(0,0,0,0.05);
-        border: 1px solid var(--border-paper);
-        display: block;
-      }
-
-      .detail-content {
-        font-size: 16px;
-        line-height: 2.0;
-        color: var(--ink-main);
-        margin: 0;
-        letter-spacing: 0.03em;
-      }
-      .detail-content p { margin: 0 0 20px; }
-      
-      .detail-content h2 {
-        font-family: var(--font-tazugane);
-        font-size: 21px;
-        font-weight: 700;
-        margin: 44px 0 18px;
-        padding: 8px 14px;
-        background: rgba(141, 48, 67, 0.04);
-        border-left: 4px solid var(--crimson);
-        color: #181716;
-        line-height: 1.45;
-      }
-
-      .detail-content h3 {
-        font-size: 18px;
-        font-weight: 700;
-        margin: 32px 0 14px;
-        padding-bottom: 6px;
-        border-bottom: 2px dashed #dcd5c7;
-        color: var(--crimson);
-        line-height: 1.5;
-      }
-
-      /* 上質紙の上で映えるパステル蛍光ペンマーカー */
-      .detail-content span[style*="background-color"] {
-        padding: 2px 5px;
-        border-radius: 3px;
-        box-decoration-break: clone;
-        -webkit-box-decoration-break: clone;
-        font-weight: 700;
-      }
-      .detail-content span[style*="rgb(255, 243, 176)"],
-      .detail-content span[style*="#fff3b0"] {
-        background: linear-gradient(transparent 48%, rgba(255, 232, 117, 0.85) 48%) !important;
-      }
-      .detail-content span[style*="rgb(255, 214, 224)"],
-      .detail-content span[style*="#ffd6e0"] {
-        background: linear-gradient(transparent 48%, rgba(255, 192, 209, 0.85) 48%) !important;
-      }
-      .detail-content span[style*="rgb(214, 234, 248)"],
-      .detail-content span[style*="#d6eaf8"] {
-        background: linear-gradient(transparent 48%, rgba(186, 225, 250, 0.85) 48%) !important;
-      }
-      .detail-content span[style*="rgb(212, 239, 223)"],
-      .detail-content span[style*="#d4efdf"] {
-        background: linear-gradient(transparent 48%, rgba(184, 235, 206, 0.85) 48%) !important;
-      }
-      .detail-content span[style*="rgb(232, 216, 248)"],
-      .detail-content span[style*="#e8d8f8"] {
-        background: linear-gradient(transparent 48%, rgba(232, 216, 248, 0.85) 48%) !important;
-      }
-
-      .detail-content blockquote {
-        margin: 26px 0;
-        padding: 18px 22px;
-        background: #f5f2e9;
-        border-left: 4px solid #b5aa96;
-        color: #4a4742;
-        border-radius: 0 8px 8px 0;
-        font-size: 15px;
-      }
-
-      .detail-content ul, .detail-content ol {
-        padding-left: 24px;
-        margin: 0 0 22px;
-        background: rgba(255, 255, 255, 0.5);
-        padding-top: 12px;
-        padding-bottom: 12px;
-        padding-right: 16px;
-        border-radius: 8px;
-        border: 1px solid #ede9df;
-      }
-      .detail-content li { margin-bottom: 8px; }
-      .detail-content li:last-child { margin-bottom: 0; }
-      .detail-content a { color: var(--crimson); text-decoration: underline; text-underline-offset: 3px; word-break: break-all; font-weight: 500; }
-      .detail-content a:hover { opacity: 0.72; }
-
-      .article-footer-end {
-        margin-top: 48px;
-        padding-top: 24px;
-        border-top: 1px dashed #dcd6c8;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        color: var(--ink-muted);
-        font-size: 13px;
-      }
-
-      @media (max-width: 640px) {
-        .page-title { font-size: 26px; }
-        .title-pastel-line { height: 7px; }
-        .marquee-card { width: 215px; height: 138px; }
-        .marquee-group { gap: 4px; padding-right: 4px; }
-        .category-tabs { gap: 14px; }
-        .tab-btn { font-size: 13px; padding: 6px 4px 8px 4px; }
-        .tab-btn::before { bottom: 7px; height: 8px; }
-        .news-list-container { padding: 4px 16px; }
-        .news-item { gap: 14px; padding: 16px 0; }
-        .news-thumb { width: 92px; height: 66px; }
-        .news-title { font-size: 14px; }
-        .notebook-sheet { padding: 28px 20px 36px 26px; }
-        .notebook-sheet::before { left: 12px; }
-        .detail-title { font-size: 21px; }
-      }
-    </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-      const SUPABASE_URL = "https://blviywoprvcatwwrrysi.supabase.co";
-      const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJsdml5d29wcnZjYXR3d3JyeXNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MzM2MDUsImV4cCI6MjA5ODAwOTYwNX0.SAp7KNf21RKE5SStRlazyX5zKe-LVVCcEHz_fBV6UP8";
-      const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
 
-      // ★ サムネイル未設定の記事に固定表示する写真URL（お好みの画像URLに差し替えてください）
-      const DEFAULT_THUMB_URL = "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=400&q=80";
+    <style> 
+    body { margin: 0; font-family: sans-serif; background: #222; color: white; padding: 20px; }
+    .admin-container { max-width: 800px; margin: 0 auto; }
+    h2 { color: #c5a059; border-bottom: 2px solid #c5a059; padding-bottom: 10px; }
+    
+    .news-item { background: #333; padding: 15px; margin-bottom: 15px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .news-info { flex: 1; }
+    .news-meta { color: #aaa; font-size: 13px; margin-bottom: 5px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .news-title { font-size: 16px; margin: 5px 0 0 0; color: #fff; }
+    .news-sub-preview { font-size: 12.5px; color: #bbb; margin: 4px 0 0 0; }
+    
+    .btn-group { display: flex; gap: 8px; flex-shrink: 0; }
+    .edit-btn { background: #c5a059; color: black; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    .edit-btn:hover { background: #ae8a47; }
+    .delete-btn { background: #ff4d4d; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+    .delete-btn:hover { background: #e04343; }
+    
+    .form-section { background: #111; padding: 24px; border-radius: 8px; margin-top: 40px; border: 1px solid #444; }
+    .form-section.editing { border-color: #c5a059; box-shadow: 0 0 10px rgba(197, 160, 89, 0.2); }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; margin-bottom: 6px; color: #ccc; font-size: 14px; font-weight: bold; }
+    .form-group input[type="text"], .form-group select {
+      width: 100%; padding: 10px; background: #222; border: 1px solid #555; color: white; border-radius: 4px; box-sizing: border-box;
+    }
+    .form-group input[type="file"] { background: #2a2a2a; border: 1px dashed #666; padding: 12px; cursor: pointer; color: #fff; width: 100%; box-sizing: border-box; }
+    .form-group input:focus, .form-group select:focus { border-color: #c5a059; outline: none; }
+
+    /* おすすめチェックボックス枠 */
+    .checkbox-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #1d1b16;
+      border: 1px solid #4d4534;
+      padding: 12px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .checkbox-card input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #c5a059;
+      cursor: pointer;
+    }
+    .checkbox-card span {
+      font-size: 14px;
+      color: #f3e6c8;
+      font-weight: bold;
+    }
+    
+    .submit-btn { background: #b90e0e; color: white; border: none; padding: 14px 24px; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%; margin-bottom: 10px; font-size: 15px; }
+    .submit-btn:hover { background: #d61515; }
+    .cancel-btn { background: #444; color: white; border: none; padding: 10px 24px; border-radius: 4px; cursor: pointer; width: 100%; display: none; }
+    .cancel-btn:hover { background: #555; }
+
+    .upload-status { background: #222; border: 1px solid #444; padding: 10px; margin-top: 6px; border-radius: 4px; font-size: 13px; display: none; color: #c5a059; }
+    .code-badge { background: #444; color: #fff; padding: 2px 6px; border-radius: 3px; font-family: monospace; font-weight: bold; }
+
+    /* サムネイルプレビュー */
+    .thumb-preview-box { margin-top: 10px; display: none; align-items: center; gap: 12px; background: #222; padding: 10px; border-radius: 6px; border: 1px solid #444; }
+    .thumb-preview-box img { width: 120px; height: 80px; object-fit: cover; border-radius: 4px; }
+    .remove-thumb-btn { background: #555; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+    .remove-thumb-btn:hover { background: #777; }
+
+    /* --- Quill エディタ用スタイル調整 --- */
+    .ql-toolbar {
+      background: #333;
+      border-color: #555 !important;
+      border-top-left-radius: 4px;
+      border-top-right-radius: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px;
+    }
+    .ql-stroke { stroke: #ccc !important; }
+    .ql-fill { fill: #ccc !important; }
+    .ql-picker { color: #ccc !important; }
+    .ql-picker-options { background-color: #333 !important; border-color: #555 !important; }
+    .ql-container { background: #222; color: white; border-color: #555 !important; border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; font-size: 15px; }
+    .ql-editor.ql-blank::before { color: #777; }
+    .ql-editor span[style*="background-color"] { color: #111 !important; padding: 1px 4px; border-radius: 3px; font-weight: bold; }
+
+    /* Excel風 パステルマーカー スプリットボタン＆カラーパレット */
+    .pastel-split-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      margin: 0 4px;
+      vertical-align: middle;
+    }
+    .ql-toolbar .pastel-apply-btn {
+      display: inline-flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: #2b2b2b !important;
+      border: 1px solid #555 !important;
+      border-right: none !important;
+      border-radius: 4px 0 0 4px !important;
+      color: #eee !important;
+      padding: 2px 6px !important;
+      width: 30px !important;
+      height: 26px !important;
+      cursor: pointer;
+      font-size: 12px;
+      line-height: 1;
+      transition: background 0.15s;
+    }
+    .ql-toolbar .pastel-apply-btn:hover { background: #444 !important; }
+    .pastel-color-bar {
+      width: 16px;
+      height: 4px;
+      border-radius: 1px;
+      margin-top: 2px;
+      background-color: #fff3b0;
+    }
+    .ql-toolbar .pastel-dropdown-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: #2b2b2b !important;
+      border: 1px solid #555 !important;
+      border-radius: 0 4px 4px 0 !important;
+      color: #ccc !important;
+      width: 16px !important;
+      height: 26px !important;
+      padding: 0 !important;
+      cursor: pointer;
+      font-size: 9px;
+      transition: background 0.15s;
+    }
+    .ql-toolbar .pastel-dropdown-btn:hover { background: #444 !important; color: #fff !important; }
+
+    .pastel-menu {
+      display: none;
+      position: absolute;
+      top: 30px;
+      left: 0;
+      background: #2b2b2b;
+      border: 1px solid #666;
+      border-radius: 6px;
+      padding: 8px;
+      z-index: 100;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    }
+    .pastel-menu.open { display: block; }
+    .pastel-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 24px);
+      gap: 6px;
+    }
+    .ql-toolbar .pastel-swatch-tile {
+      width: 24px !important;
+      height: 24px !important;
+      padding: 0 !important;
+      border-radius: 4px !important;
+      border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+      position: relative;
+    }
+    .ql-toolbar .pastel-swatch-tile:hover {
+      transform: scale(1.14);
+      border-color: #fff !important;
+      z-index: 2;
+    }
+    .ql-toolbar .pastel-swatch-tile.clear-tile {
+      background: #1f1f1f !important;
+      overflow: hidden;
+    }
+    .ql-toolbar .pastel-swatch-tile.clear-tile::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: -4px;
+      right: -4px;
+      height: 2px;
+      background: #ff6b6b;
+      transform: rotate(-45deg);
+    }
+    </style>
+    
+    <script>
+      const SUPABASE_URL = "https://blviywoprvcatwwrrysi.supabase.co"; 
+      const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJsdml5d29wcnZjYXR3d3JyeXNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MzM2MDUsImV4cCI6MjA5ODAwOTYwNX0.SAp7KNf21RKE5SStRlazyX5zKe-LVVCcEHz_fBV6UP8"; 
+      const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     </script>
   </head>
   <body>
+    <div class="admin-container">
+      <h2>📢 ニュース管理画面</h2>
+      <div id="news-container"></div>
 
-    <div id="progress-wrap" class="reading-progress-wrap">
-      <div id="progress-bar" class="reading-progress-bar"></div>
-    </div>
-
-    <div id="list-view" class="container">
-      <div class="page-header">
-        <div class="page-title-box">
-          <h2 class="page-title">Stage Link NEWS</h2>
-          <div class="title-pastel-line" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span>
+      <div id="form-panel" class="form-section">
+        <h3 id="form-title">➕ 新しいニュースを掲載する</h3>
+        <form id="news-form" onsubmit="handleFormSubmit(event)">
+          
+          <div class="form-group">
+            <label>カテゴリー *</label>
+            <select id="news-category">
+              <option value="学生演劇人へのインタビュー・クロストーク企画">学生演劇人へのインタビュー・クロストーク企画</option>
+              <option value="コラム">コラム</option>
+              <option value="公演情報">公演情報</option>
+              <option value="トピックス">トピックス</option>
+              <option value="開催企画">開催企画</option>
+            </select>
           </div>
-        </div>
+
+          <div class="form-group">
+            <label class="checkbox-card">
+              <input type="checkbox" id="news-recommended">
+              <span>⭐ Editor's Recommendation（右サイドバーのおすすめ記事）に掲載する</span>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label>トップ画像（一覧のサムネイル＆記事の最初に表示されます・任意）</label>
+            <input type="file" id="news-thumb-file" accept="image/*" onchange="uploadThumbnailImage()">
+            <div id="thumb-status" class="upload-status"></div>
+            <div id="thumb-preview-box" class="thumb-preview-box">
+              <img id="thumb-preview-img" src="" alt="サムネイルプレビュー">
+              <button type="button" class="remove-thumb-btn" onclick="removeThumbnail()">トップ画像を削除</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>本文中に差し込む画像をアップロード（[image1] などのコード発行）</label>
+            <input type="file" id="news-file" accept="image/*" onchange="uploadInlineImage()">
+            <div id="upload-status" class="upload-status"></div>
+          </div>
+
+          <div class="form-group">
+            <label>タイトル *</label>
+            <input type="text" id="news-title-ja" required placeholder="ニュースのタイトルを入力してください">
+          </div>
+
+          <div class="form-group">
+            <label>サブタイトル（任意・一覧のタイトル下に細字で表示されます）</label>
+            <input type="text" id="news-subtitle-ja" placeholder="記事の要約やリード文を入力（空欄の場合は表示されません）">
+          </div>
+          
+          <div class="form-group">
+            <label>本文 *（見出し・太字・パステルマーカー対応 / [image1] も配置可能）</label>
+            <div id="editor-container" style="height: 280px;"></div>
+          </div>
+
+          <button type="submit" id="submit-button" class="submit-btn">ニュースを掲載する</button>
+          <button type="button" id="cancel-button" class="cancel-btn" onclick="exitEditMode()">編集をキャンセル</button>
+        </form>
       </div>
-
-      <!-- ▼ トップ画像が設定された記事が右から左へ流れ続けるアニメーション ▼ -->
-      <div id="hero-marquee-section" class="hero-marquee-section" aria-label="ピックアップ記事スライダー">
-        <div id="hero-marquee-track" class="hero-marquee-track"></div>
-      </div>
-
-      <div class="category-tabs">
-        <button class="tab-btn active" data-cat="すべて" onclick="filterCategory('すべて')">すべて</button>
-        <button class="tab-btn" data-cat="学生演劇人へのインタビュー・クロストーク企画" onclick="filterCategory('学生演劇人へのインタビュー・クロストーク企画')">学生演劇人へのインタビュー・クロストーク企画</button>
-        <button class="tab-btn" data-cat="コラム" onclick="filterCategory('コラム')">コラム</button>
-        <button class="tab-btn" data-cat="公演情報" onclick="filterCategory('公演情報')">公演情報</button>
-        <button class="tab-btn" data-cat="トピックス" onclick="filterCategory('トピックス')">トピックス</button>
-        <button class="tab-btn" data-cat="開催企画" onclick="filterCategory('開催企画')">開催企画</button>
-      </div>
-      <div id="news-list" class="news-list-container"></div>
-      <div id="pagination" class="pagination"></div>
-    </div>
-
-    <div id="detail-view" class="detail-container">
-      <button class="back-btn" onclick="closeDetailPage()">← Stage Link NEWSに戻る</button>
-
-      <article class="notebook-sheet">
-        <div class="detail-header-meta">
-          <span id="detail-date" class="news-date"></span>
-          <span id="detail-tag" class="news-tag"></span>
-          <button id="copy-link-btn" class="copy-link-btn" onclick="copyNewsLink()">🔗 リンクをコピー</button>
-        </div>
-
-        <h1 id="detail-title" class="detail-title"></h1>
-        <div id="detail-hero-area"></div>
-        <div id="detail-content-area" class="detail-content"></div>
-
-        <div class="article-footer-end">
-          <span>早慶演劇祭 実行委員会</span>
-          <button class="back-btn" style="margin:0;" onclick="closeDetailPage()">一覧へ戻る ↗</button>
-        </div>
-      </article>
     </div>
 
     <script>
-      let allNews = [];
-      let currentCategory = 'すべて';
-      let currentPage = 1;
-      const itemsPerPage = 7;
+    let allNewsData = [];
+    let thumbnailUrl = null;
+    let uploadedImages = [];
+    let editingNewsId = null;
+    let quill;
+    let selectedPastelColor = '#fff3b0';
 
-      document.addEventListener('DOMContentLoaded', fetchNews);
+    const PASTEL_COLORS = [
+      { name: 'パステルイエロー', value: '#fff3b0' },
+      { name: 'パステルピンク',   value: '#ffd6e0' },
+      { name: 'パステルブルー',   value: '#d6eaf8' },
+      { name: 'パステルグリーン', value: '#d4efdf' },
+      { name: 'パステルラベンダー', value: '#e8d8f8' }
+    ];
 
-      window.addEventListener('scroll', () => {
-        const detailView = document.getElementById('detail-view');
-        if (detailView.style.display !== 'block') return;
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 100;
-        document.getElementById('progress-bar').style.width = percent + '%';
+    document.addEventListener('DOMContentLoaded', () => { 
+      quill = new Quill('#editor-container', {
+        theme: 'snow',
+        placeholder: 'ニュースの本文を入力してください...',
+        modules: {
+          toolbar: [
+            [{ 'header': [2, 3, false] }],
+            ['bold', 'italic', 'blockquote'],
+            [{ 'color': ['#111111', '#8D3043', '#36648b', '#555555', false] }],
+            [{ 'list': 'bullet' }, { 'list': 'ordered' }],
+            ['link']
+          ]
+        }
       });
 
-      function parseImages(imageUrlStr) {
-        if (!imageUrlStr || imageUrlStr.trim() === '') return { thumb: null, inlines: [] };
-        const parts = imageUrlStr.split(',').map(s => s.trim()).filter(Boolean);
-        let thumb = null;
-        const inlines = [];
-        parts.forEach(p => {
-          if (p.startsWith('thumb:')) {
-            thumb = p.replace(/^thumb:/, '');
-          } else {
-            inlines.push(p);
-          }
+      setupExcelStylePastelButton();
+      fetchGlobalNews(); 
+    });
+
+    function setupExcelStylePastelButton() {
+      const toolbar = document.querySelector('.ql-toolbar');
+      if (!toolbar) return;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'pastel-split-wrap';
+
+      const swatchTilesHtml = PASTEL_COLORS.map(c => `
+        <button type="button" class="pastel-swatch-tile" data-color="${c.value}" title="${c.name}" style="background:${c.value} !important;"></button>
+      `).join('');
+
+      wrap.innerHTML = `
+        <button type="button" class="pastel-apply-btn" id="pastel-apply-btn" title="選択中のパステルカラーでマーカーを引く">
+          <span>🖍️</span>
+          <span class="pastel-color-bar" id="pastel-color-bar"></span>
+        </button>
+        <button type="button" class="pastel-dropdown-btn" id="pastel-dropdown-btn" title="マーカーの色を選択">▼</button>
+        <div class="pastel-menu" id="pastel-menu">
+          <div class="pastel-swatch-grid">
+            ${swatchTilesHtml}
+            <button type="button" class="pastel-swatch-tile clear-tile" data-color="" title="マーカーを消す"></button>
+          </div>
+        </div>
+      `;
+
+      const colorPicker = toolbar.querySelector('.ql-color');
+      if (colorPicker && colorPicker.parentNode) {
+        colorPicker.parentNode.insertAdjacentElement('afterend', wrap);
+      } else {
+        toolbar.appendChild(wrap);
+      }
+
+      const applyBtn = document.getElementById('pastel-apply-btn');
+      const dropdownBtn = document.getElementById('pastel-dropdown-btn');
+      const menu = document.getElementById('pastel-menu');
+      const colorBar = document.getElementById('pastel-color-bar');
+
+      applyBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        quill.focus();
+        quill.format('background', selectedPastelColor || false);
+      });
+
+      dropdownBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        menu.classList.toggle('open');
+      });
+
+      menu.querySelectorAll('.pastel-swatch-tile').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const color = btn.dataset.color;
+          selectedPastelColor = color;
+          colorBar.style.backgroundColor = color || 'transparent';
+          colorBar.style.border = color ? 'none' : '1px dashed #888';
+          quill.focus();
+          quill.format('background', color || false);
+          menu.classList.remove('open');
         });
-        return { thumb, inlines };
-      }
+      });
 
-      async function fetchNews() {
-        try {
-          const { data, error } = await db
-            .from('news')
-            .select(`id, created_at, category, image_url, news_translations!inner (title, content)`)
-            .eq('news_translations.lang', 'ja')
-            .order('created_at', { ascending: false });
-          if (error) throw error;
-          allNews = data;
-          renderMarquee();
-          renderData();
-          handleHashRoute();
-        } catch (error) { console.error('ニュース読み込みエラー:', error); }
-      }
-
-      function renderMarquee() {
-        const section = document.getElementById('hero-marquee-section');
-        const track = document.getElementById('hero-marquee-track');
-
-        const featuredItems = allNews
-          .map((item, globalIndex) => {
-            const { thumb } = parseImages(item.image_url);
-            return { item, globalIndex, thumb };
-          })
-          .filter(entry => entry.thumb && entry.thumb.trim() !== '');
-
-        if (featuredItems.length === 0) {
-          section.style.display = 'none';
-          return;
+      document.addEventListener('click', (e) => {
+        if (!wrap.contains(e.target)) {
+          menu.classList.remove('open');
         }
+      });
+    }
 
-        let baseList = [...featuredItems];
-        while (baseList.length < 6) {
-          baseList = baseList.concat(featuredItems);
-        }
+    async function uploadThumbnailImage() {
+      const fileInput = document.getElementById('news-thumb-file');
+      const statusDiv = document.getElementById('thumb-status');
+      if (!fileInput || fileInput.files.length === 0) return;
 
-        const cardsHtml = baseList.map(({ item, globalIndex, thumb }) => {
-          const title = item.news_translations[0]?.title || '';
-          return `
-            <a class="marquee-card" href="#news-${encodeURIComponent(item.id)}" onclick="event.preventDefault(); openDetailPage(${globalIndex});" title="${escapeHtml(title)}">
-              <img src="${escapeHtml(thumb)}" alt="${escapeHtml(title)}">
-              <div class="marquee-caption">${escapeHtml(title)}</div>
-            </a>
-          `;
-        }).join('');
+      statusDiv.style.display = "block";
+      statusDiv.innerHTML = "⏳ トップ画像をアップロード中...";
 
-        track.innerHTML = `
-          <div class="marquee-group">${cardsHtml}</div>
-          <div class="marquee-group" aria-hidden="true">${cardsHtml}</div>
-        `;
+      try {
+        const file = fileInput.files[0];
+        const fileExt = file.name.split('.').pop();
+        const fileName = `thumb_${Date.now()}.${fileExt}`;
 
-        const durationSec = Math.max(20, baseList.length * 5);
-        track.style.setProperty('--marquee-duration', `${durationSec}s`);
-        section.style.display = 'block';
+        const { error: uploadError } = await db.storage
+          .from('news-images')
+          .upload(fileName, file);
+
+        if (uploadError) throw uploadError;
+
+        const { data: publicUrlData } = db.storage
+          .from('news-images')
+          .getPublicUrl(fileName);
+
+        thumbnailUrl = publicUrlData.publicUrl;
+        updateThumbPreview();
+        statusDiv.innerHTML = "✅ トップ画像を設定しました！";
+        fileInput.value = "";
+      } catch (error) {
+        statusDiv.innerHTML = "❌ アップロード失敗: " + error.message;
       }
+    }
 
-      function filterCategory(cat) {
-        currentCategory = cat;
-        currentPage = 1;
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.cat === cat);
-        });
-        renderData();
+    function updateThumbPreview() {
+      const box = document.getElementById('thumb-preview-box');
+      const img = document.getElementById('thumb-preview-img');
+      if (thumbnailUrl) {
+        img.src = thumbnailUrl;
+        box.style.display = "flex";
+      } else {
+        img.src = "";
+        box.style.display = "none";
       }
+    }
 
-      function getTagClass(category) {
-        if (category === '学生演劇人へのインタビュー・クロストーク企画') return 'tag-interview';
-        if (category === 'コラム') return 'tag-column';
-        if (category === '公演情報') return 'tag-info';
-        if (category === '開催企画') return 'tag-event';
-        return 'tag-topics';
+    function removeThumbnail() {
+      thumbnailUrl = null;
+      updateThumbPreview();
+      document.getElementById('thumb-status').style.display = "none";
+    }
+
+    async function uploadInlineImage() {
+      const fileInput = document.getElementById('news-file');
+      const statusDiv = document.getElementById('upload-status');
+      if (!fileInput || fileInput.files.length === 0) return;
+      
+      statusDiv.style.display = "block";
+      statusDiv.innerHTML = "⏳ 画像をアップロード中...";
+
+      try {
+        const file = fileInput.files[0];
+        const fileExt = file.name.split('.').pop();
+        const fileName = `${Date.now()}.${fileExt}`;
+
+        const { error: uploadError } = await db.storage
+          .from('news-images')
+          .upload(fileName, file);
+
+        if (uploadError) throw uploadError;
+
+        const { data: publicUrlData } = db.storage
+          .from('news-images')
+          .getPublicUrl(fileName);
+        
+        uploadedImages.push(publicUrlData.publicUrl);
+
+        const imageCode = `[image${uploadedImages.length}]`;
+        statusDiv.innerHTML = `✅ アップロード完了！本文の好きな場所に <span class="code-badge">${imageCode}</span> と入力してください。`;
+        fileInput.value = ""; 
+      } catch (error) {
+        statusDiv.innerHTML = "❌ アップロード失敗: " + error.message;
       }
+    }
 
-      function getMarkerClass(category) {
-        if (category === '学生演劇人へのインタビュー・クロストーク企画') return 'marker-interview';
-        if (category === 'コラム') return 'marker-column';
-        if (category === '公演情報') return 'marker-info';
-        if (category === '開催企画') return 'marker-event';
-        return 'marker-topics';
-      }
+    // DB保存用 image_url 文字列の構築（thumb: / rec:1 / 本文画像）
+    function buildImageUrlsString() {
+      const list = [];
+      if (thumbnailUrl) list.push(`thumb:${thumbnailUrl}`);
+      const isRec = document.getElementById('news-recommended').checked;
+      if (isRec) list.push('rec:1');
+      uploadedImages.forEach(url => list.push(url));
+      return list.join(',');
+    }
 
-      function renderData() {
-        const filtered = currentCategory === 'すべて' ? allNews : allNews.filter(item => item.category === currentCategory);
-        const totalPages = Math.ceil(filtered.length / itemsPerPage) || 1;
-        const pageItems = filtered.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
-        const listContainer = document.getElementById('news-list');
-        listContainer.innerHTML = '';
-
-        if (pageItems.length === 0) {
-          listContainer.innerHTML = '<p style="padding:50px 0; color:#888; text-align:center;">該当するニュースはありません。</p>';
+    // DBの image_url 文字列を分解
+    function parseImageUrlsString(str) {
+      thumbnailUrl = null;
+      uploadedImages = [];
+      let isRecommended = false;
+      if (!str || str.trim() === '') return { isRecommended };
+      str.split(',').map(s => s.trim()).filter(Boolean).forEach(p => {
+        if (p.startsWith('thumb:')) {
+          thumbnailUrl = p.replace(/^thumb:/, '');
+        } else if (p === 'rec:1') {
+          isRecommended = true;
         } else {
-          pageItems.forEach((item) => {
-            const trans = item.news_translations[0];
-            const dateStr = new Date(item.created_at).toLocaleDateString('ja-JP', {year:'numeric', month:'2-digit', day:'2-digit'}).replace(/\//g, '.');
-            const tagClass = getTagClass(item.category);
-            const markerClass = getMarkerClass(item.category);
-            const globalIndex = allNews.findIndex(n => n.id === item.id);
-            const { thumb } = parseImages(item.image_url);
+          uploadedImages.push(p);
+        }
+      });
+      return { isRecommended };
+    }
 
-            const displayThumb = thumb || DEFAULT_THUMB_URL;
-            const thumbHtml = `<img class="news-thumb" src="${escapeHtml(displayThumb)}" alt="" loading="lazy">`;
+    // サブタイトル＋本文をDB保存用HTMLに結合
+    function buildContentWithSubtitle(subtitle, editorHtml) {
+      const cleanSub = (subtitle || '').replace(/-->/g, '＞').trim();
+      if (cleanSub) {
+        return `<!--SUB:${cleanSub}-->\n${editorHtml}`;
+      }
+      return editorHtml;
+    }
 
-            listContainer.innerHTML += `
-              <div class="news-item" onclick="openDetailPage(${globalIndex})">
-                ${thumbHtml}
-                <div class="news-body-wrap">
-                  <div class="news-meta">
-                    <span class="news-date">${dateStr}</span>
-                    <span class="news-tag ${tagClass}">${escapeHtml(item.category || 'トピックス')}</span>
-                  </div>
-                  <h4 class="news-title"><span class="news-title-text ${markerClass}">${escapeHtml(trans.title)}</span></h4>
-                </div>
-                <span class="news-arrow">›</span>
+    // DBの content からサブタイトルと本文を分離
+    function parseSubtitleAndBody(rawContent) {
+      if (!rawContent) return { subtitle: '', body: '' };
+      const match = rawContent.match(/^<!--SUB:([\s\S]*?)-->\s*/);
+      if (match) {
+        return {
+          subtitle: match[1].trim(),
+          body: rawContent.slice(match[0].length)
+        };
+      }
+      return { subtitle: '', body: rawContent };
+    }
+
+    async function handleFormSubmit(event) {
+      event.preventDefault();
+      if (editingNewsId) {
+        await updateNews();
+      } else {
+        await submitNews();
+      }
+    }
+
+    async function submitNews() {
+      const category = document.getElementById('news-category').value;
+      const titleJa = document.getElementById('news-title-ja').value;
+      const subtitleJa = document.getElementById('news-subtitle-ja').value;
+      const editorHtml = quill ? quill.root.innerHTML : '';
+      const contentJa = buildContentWithSubtitle(subtitleJa, editorHtml);
+
+      try {
+        const imageUrlsString = buildImageUrlsString();
+
+        const { data: newsRows, error: newsError } = await db
+          .from('news')
+          .insert([{ category, image_url: imageUrlsString }])
+          .select();
+        
+        if (newsError) throw newsError;
+        const insertedNews = newsRows[0];
+
+        const { error: transError } = await db.from('news_translations').insert([
+          { news_id: insertedNews.id, lang: 'ja', title: titleJa, content: contentJa }
+        ]);
+        if (transError) throw transError;
+
+        alert('ニュースを掲載しました！');
+        resetForm();
+        await fetchGlobalNews();
+      } catch (error) {
+        alert('掲載に失敗しました: ' + error.message);
+      }
+    }
+
+    async function updateNews() {
+      const category = document.getElementById('news-category').value;
+      const titleJa = document.getElementById('news-title-ja').value;
+      const subtitleJa = document.getElementById('news-subtitle-ja').value;
+      const editorHtml = quill ? quill.root.innerHTML : '';
+      const contentJa = buildContentWithSubtitle(subtitleJa, editorHtml);
+
+      try {
+        const imageUrlsString = buildImageUrlsString();
+
+        const { error: newsError } = await db
+          .from('news')
+          .update({ category, image_url: imageUrlsString })
+          .eq('id', editingNewsId);
+        
+        if (newsError) throw newsError;
+
+        const { error: transError } = await db
+          .from('news_translations')
+          .update({ title: titleJa, content: contentJa })
+          .eq('news_id', editingNewsId)
+          .eq('lang', 'ja');
+
+        if (transError) throw transError;
+
+        alert('ニュースを更新しました！');
+        exitEditMode();
+        await fetchGlobalNews();
+      } catch (error) {
+        alert('更新に失敗しました: ' + error.message);
+      }
+    }
+
+    function startEditMode(index) {
+      const item = allNewsData[index];
+      const translation = item.news_translations[0];
+      if (!item || !translation) return;
+
+      editingNewsId = item.id;
+      document.getElementById('news-category').value = item.category || 'トピックス';
+      document.getElementById('news-title-ja').value = translation.title || '';
+
+      const { subtitle, body } = parseSubtitleAndBody(translation.content || '');
+      document.getElementById('news-subtitle-ja').value = subtitle;
+      
+      if (quill) {
+        quill.clipboard.dangerouslyPasteHTML(body);
+      }
+      
+      const { isRecommended } = parseImageUrlsString(item.image_url);
+      document.getElementById('news-recommended').checked = isRecommended;
+      updateThumbPreview();
+
+      if (uploadedImages.length > 0) {
+        document.getElementById('upload-status').style.display = "block";
+        document.getElementById('upload-status').innerHTML = `ℹ️ 本文用画像が ${uploadedImages.length} 枚登録されています。追加すると [image${uploadedImages.length + 1}] になります。`;
+      } else {
+        document.getElementById('upload-status').style.display = "none";
+      }
+
+      document.getElementById('form-panel').classList.add('editing');
+      document.getElementById('form-title').innerText = "✏️ ニュースを編集する";
+      document.getElementById('submit-button').innerText = "ニュースを更新する";
+      document.getElementById('cancel-button').style.display = "block";
+
+      document.getElementById('form-panel').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function exitEditMode() {
+      editingNewsId = null;
+      document.getElementById('form-panel').classList.remove('editing');
+      document.getElementById('form-title').innerText = "➕ 新しいニュースを掲載する";
+      document.getElementById('submit-button').innerText = "ニュースを掲載する";
+      document.getElementById('cancel-button').style.display = "none";
+      resetForm();
+    }
+
+    function resetForm() {
+      document.getElementById('news-form').reset();
+      document.getElementById('upload-status').style.display = "none";
+      document.getElementById('thumb-status').style.display = "none";
+      document.getElementById('news-recommended').checked = false;
+      thumbnailUrl = null;
+      uploadedImages = [];
+      updateThumbPreview();
+      if (quill) quill.setText('');
+    }
+
+    async function fetchGlobalNews() {
+      try {
+        const { data: newsList, error } = await db
+          .from('news')
+          .select(`id, created_at, category, image_url, news_translations!inner (title, content)`)
+          .eq('news_translations.lang', 'ja')
+          .order('created_at', { ascending: false });
+
+        if (error) return;
+        allNewsData = newsList;
+        renderNewsList(newsList);
+      } catch (error) { console.error('ニュース取得エラー:', error); }
+    }
+
+    function renderNewsList(newsList) {
+      const container = document.getElementById('news-container');
+      container.innerHTML = ''; 
+      if (!newsList || newsList.length === 0) {
+        container.innerHTML = '<p style="color: #aaa;">現在掲載されているニュースはありません。</p>';
+        return;
+      }
+      newsList.forEach((item, index) => {
+        const translation = item.news_translations[0]; 
+        if (!translation) return;
+        const dateStr = new Date(item.created_at).toLocaleDateString('ja-JP', {year: 'numeric', month: '2-digit', day: '2-digit'});
+        const hasThumb = item.image_url && item.image_url.includes('thumb:');
+        const isRec = item.image_url && item.image_url.includes('rec:1');
+        const { subtitle } = parseSubtitleAndBody(translation.content || '');
+        
+        container.innerHTML += `
+          <div class="news-item">
+            <div class="news-info">
+              <div class="news-meta">
+                <span style="color:#c5a059;">[${escapeHtml(item.category || 'トピックス')}]</span>
+                <span>${dateStr}</span>
+                ${isRec ? '<span style="font-size:11px; background:#5a4618; padding:2px 6px; border-radius:3px; color:#ffe082;">⭐ おすすめ</span>' : ''}
+                ${hasThumb ? '<span style="font-size:11px; background:#444; padding:2px 6px; border-radius:3px; color:#ddd;">🖼️ トップ画像あり</span>' : ''}
               </div>
-            `;
-          });
-        }
+              <h4 class="news-title">${escapeHtml(translation.title)}</h4>
+              ${subtitle ? `<p class="news-sub-preview">${escapeHtml(subtitle)}</p>` : ''}
+            </div>
+            <div class="btn-group">
+              <button class="edit-btn" onclick="startEditMode(${index})">編集</button>
+              <button class="delete-btn" onclick="deleteNews('${item.id}')">削除</button>
+            </div>
+          </div>
+        `;
+      });
+    }
 
-        const pager = document.getElementById('pagination');
-        pager.innerHTML = '';
-        for (let i = 1; i <= totalPages; i++) {
-          pager.innerHTML += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
-        }
-      }
+    async function deleteNews(newsId) {
+      if (!confirm('このニュースを削除してもよろしいですか？')) return;
+      try {
+        const { error } = await db.from('news').delete().eq('id', newsId);
+        if (error) throw error;
+        alert('ニュースを削除しました。');
+        if (editingNewsId === newsId) exitEditMode();
+        await fetchGlobalNews();
+      } catch (error) { alert('削除に失敗しました: ' + error.message); }
+    }
 
-      function openDetailPage(index) {
-        const item = allNews[index];
-        if (!item) return;
-        location.hash = 'news-' + item.id;
-      }
-
-      function renderDetailView(item) {
-        const trans = item.news_translations[0];
-        const dateStr = new Date(item.created_at).toLocaleDateString('ja-JP', {year:'numeric', month:'2-digit', day:'2-digit'}).replace(/\//g, '.');
-        document.getElementById('detail-date').innerText = dateStr;
-
-        const tag = document.getElementById('detail-tag');
-        tag.innerText = item.category || 'トピックス';
-        tag.className = 'news-tag ' + getTagClass(item.category);
-        document.getElementById('detail-title').innerText = trans.title;
-
-        const { thumb, inlines } = parseImages(item.image_url);
-        const heroArea = document.getElementById('detail-hero-area');
-        heroArea.innerHTML = thumb ? `<img class="detail-hero-img" src="${escapeHtml(thumb)}" alt="記事トップ画像">` : '';
-
-        let bodyHtml = trans.content || '';
-        if (!/<[a-z][\s\S]*>/i.test(bodyHtml)) {
-          bodyHtml = escapeHtml(bodyHtml).replace(/\n/g, '<br>');
-        }
-        bodyHtml = linkifyHtml(bodyHtml);
-
-        inlines.forEach((url, i) => {
-          const code = `\\[image${i + 1}\\]`;
-          const imgTag = `<img class="inline-story-img" src="${url}" alt="ニュース内画像">`;
-          const regex = new RegExp(code, 'g');
-          bodyHtml = bodyHtml.replace(regex, imgTag);
-        });
-
-        document.getElementById('detail-content-area').innerHTML = bodyHtml;
-        document.getElementById('list-view').style.display = 'none';
-        document.getElementById('detail-view').style.display = 'block';
-        document.getElementById('progress-wrap').style.display = 'block';
-        document.getElementById('progress-bar').style.width = '0%';
-        window.scrollTo(0, 0);
-      }
-
-      function handleHashRoute() {
-        const match = (location.hash || '').match(/^#news-(.+)$/);
-        if (match) {
-          const targetId = decodeURIComponent(match[1]);
-          const item = allNews.find(n => String(n.id) === targetId);
-          if (item) {
-            renderDetailView(item);
-            return;
-          }
-        }
-        showListView();
-      }
-      window.addEventListener('hashchange', handleHashRoute);
-
-      function copyNewsLink() {
-        const url = location.href;
-        const btn = document.getElementById('copy-link-btn');
-        const original = btn.innerText;
-        const showCopied = () => { btn.innerText = '✅ コピーしました'; setTimeout(() => { btn.innerText = original; }, 1800); };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).then(showCopied).catch(() => { prompt('このURLをコピーしてください:', url); });
-        } else {
-          prompt('このURLをコピーしてください:', url);
-        }
-      }
-
-      function showListView() {
-        document.getElementById('detail-view').style.display = 'none';
-        document.getElementById('progress-wrap').style.display = 'none';
-        document.getElementById('list-view').style.display = 'block';
-        window.scrollTo(0, 0);
-      }
-
-      function linkifyHtml(html) {
-        const container = document.createElement('div');
-        container.innerHTML = html;
-        const urlRegex = /(https?:\/\/[^\s<]+)/g;
-        function walk(node) {
-          if (node.nodeType === Node.TEXT_NODE) {
-            const text = node.textContent;
-            urlRegex.lastIndex = 0;
-            if (!urlRegex.test(text)) return;
-            urlRegex.lastIndex = 0;
-            const frag = document.createDocumentFragment();
-            let lastIndex = 0;
-            let match;
-            while ((match = urlRegex.exec(text)) !== null) {
-              let url = match[0];
-              const trailingPunct = /[.,;:!?、。）」』\)\]]+$/;
-              const trimMatch = url.match(trailingPunct);
-              let trail = '';
-              if (trimMatch) {
-                trail = trimMatch[0];
-                url = url.slice(0, url.length - trail.length);
-              }
-              if (match.index > lastIndex) {
-                frag.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
-              }
-              const a = document.createElement('a');
-              a.href = url;
-              a.target = '_blank';
-              a.rel = 'noopener noreferrer';
-              a.textContent = url;
-              frag.appendChild(a);
-              if (trail) frag.appendChild(document.createTextNode(trail));
-              lastIndex = match.index + match[0].length;
-            }
-            if (lastIndex < text.length) {
-              frag.appendChild(document.createTextNode(text.slice(lastIndex)));
-            }
-            node.parentNode.replaceChild(frag, node);
-          } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== 'A') {
-            Array.from(node.childNodes).forEach(walk);
-          }
-        }
-        Array.from(container.childNodes).forEach(walk);
-        return container.innerHTML;
-      }
-
-      function closeDetailPage() {
-        if (location.hash) {
-          history.pushState('', document.title, window.location.pathname + window.location.search);
-        }
-        showListView();
-      }
-      function changePage(page) { currentPage = page; renderData(); window.scrollTo(0, 0); }
-      function escapeHtml(str) { return str ? str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') : ''; }
+    function escapeHtml(str) { if (!str) return ''; return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
     </script>
   </body>
 </html>
