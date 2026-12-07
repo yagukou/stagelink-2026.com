@@ -449,19 +449,20 @@ header {
   }
 
   .donut-stage {
-    --radius: 260px;
-    --card-w: 270px;
-    --card-h: 360px;
-    position: relative;
-    width: 100%;
-    max-width: 960px;
-    height: 440px;
-    margin: 24px auto 0;
-    perspective: 1100px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+  --radius: 170px;
+  --card-w: 240px;
+  --card-h: 320px;
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  height: 460px;
+  margin: 24px auto 0;
+  perspective: 1400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
 
   /* 真横から見たドーナツの輪（90度水平リング＋中央の穴感） */
   .donut-ring-track {
@@ -591,38 +592,37 @@ header {
 
   /* 真横（90度）水平ドーナツ面をくるくる回転 */
   @keyframes sideDonutOrbit {
-    0% {
-      transform: rotateX(90deg) rotateZ(0deg);
-    }
-    100% {
-      transform: rotateX(90deg) rotateZ(360deg);
-    }
+  0% {
+    transform: rotateX(90deg) rotateZ(0deg);
   }
+  100% {
+    transform: rotateX(90deg) rotateZ(360deg);
+  }
+}
 
   /* リング上の位置（0%=手前下, 25%=右奥, 50%=奥上, 75%=左奥）に合わせて正面向き＋前後感を調整 */
   @keyframes sideDonutCardPose {
-    0% {
-      transform: rotateX(90deg) scale(1.06);
-      filter: brightness(1);
-    }
-    25% {
-      transform: rotateX(90deg) scale(0.9);
-      filter: brightness(0.9);
-    }
-    50% {
-      transform: rotateX(90deg) scale(0.78);
-      filter: brightness(0.8);
-    }
-    75% {
-      transform: rotateX(90deg) scale(0.9);
-      filter: brightness(0.9);
-    }
-    100% {
-      transform: rotateX(90deg) scale(1.06);
-      filter: brightness(1);
-    }
+  0% {
+    transform: rotateX(90deg) scale(1);
+    filter: brightness(1);
   }
-
+  25% {
+    transform: rotateX(90deg) scale(0.92);
+    filter: brightness(0.92);
+  }
+  50% {
+    transform: rotateX(90deg) scale(0.84);
+    filter: brightness(0.84);
+  }
+  75% {
+    transform: rotateX(90deg) scale(0.92);
+    filter: brightness(0.92);
+  }
+  100% {
+    transform: rotateX(90deg) scale(1);
+    filter: brightness(1);
+  }
+}
   @media (max-width: 768px) {
     .donut-stage {
       --radius: 150px;
