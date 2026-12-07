@@ -443,35 +443,37 @@ header {
   .cta-link .arrow { transition: transform 0.25s ease; }
   .cta-link:hover .arrow { transform: translateX(5px); }
 
-  /* ====== 今月の企画：横から見たドーナツ状（3Dリング軌道）くるくる回転 ====== */
+  /* ====== 今月の企画：真横から見たドーナツ状（水平リング）くるくる回転 ====== */
   .monthly-section {
     padding: 80px 0 56px;
   }
 
   .donut-stage {
-    --radius: 230px;
-    --card-w: 280px;
-    --card-h: 370px;
+    --radius: 260px;
+    --card-w: 270px;
+    --card-h: 360px;
     position: relative;
     width: 100%;
-    max-width: 920px;
+    max-width: 960px;
     height: 440px;
     margin: 24px auto 0;
-    perspective: 1200px;
+    perspective: 1100px;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  /* ドーナツの輪（リング）をうっすらガイド表示 */
+  /* 真横から見たドーナツの輪（90度水平リング＋中央の穴感） */
   .donut-ring-track {
     position: absolute;
     width: calc(var(--radius) * 2);
     height: calc(var(--radius) * 2);
     border-radius: 50%;
-    border: 2px dashed rgba(184, 134, 63, 0.35);
-    box-shadow: inset 0 0 28px rgba(184, 134, 63, 0.08);
-    transform: rotateX(74deg) rotateY(-12deg);
+    border: 14px solid rgba(184, 134, 63, 0.16);
+    box-shadow:
+      inset 0 0 18px rgba(124, 41, 70, 0.12),
+      0 0 18px rgba(184, 134, 63, 0.14);
+    transform: rotateX(90deg);
     transform-style: preserve-3d;
     pointer-events: none;
     z-index: 0;
@@ -482,8 +484,8 @@ header {
     width: 100%;
     height: 100%;
     transform-style: preserve-3d;
-    /* 横から見たドーナツ面：X軸を傾けて奥行きと上下・左右の円運動を作る */
-    animation: donutOrbit 22s linear infinite;
+    /* 真横（X軸90度）の水平ドーナツ軌道上をZ軸回転でぐるぐる回る */
+    animation: sideDonutOrbit 20s linear infinite;
     z-index: 1;
   }
 
@@ -502,15 +504,12 @@ header {
     margin-left: calc(var(--card-w) / -2);
     margin-top: calc(var(--card-h) / -2);
     transform-style: preserve-3d;
-    /* 各スロットの角度（--angle）はJSでカード数に応じて自動分配 */
+    /* 水平リングの円周（--angle）上に配置し、カードは垂直（X軸-90度）に立てる */
     transform:
-      rotateX(74deg)
-      rotateY(-12deg)
       rotateZ(var(--angle, 0deg))
       translateY(calc(var(--radius) * -1))
       rotateZ(calc(var(--angle, 0deg) * -1))
-      rotateY(12deg)
-      rotateX(-74deg);
+      rotateX(-90deg);
   }
 
   .donut-card-inner {
@@ -519,23 +518,23 @@ header {
     background: var(--card-bg);
     border-radius: 8px 20px 8px 20px;
     border: 1px solid var(--line);
-    box-shadow: 0 14px 32px rgba(31,26,22,0.14);
+    box-shadow: 0 14px 32px rgba(31,26,22,0.16);
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    /* 公転に合わせて逆回転し、カードが常に正面側を向くように補正 */
-    animation: donutCounterTilt 22s linear infinite;
+    /* リング回転に合わせてX軸を+90度戻して正面を向け、手前/奥のスケール・明度を表現 */
+    animation: sideDonutCardPose 20s linear infinite;
     transition: box-shadow 0.3s ease, border-color 0.3s ease;
     backface-visibility: visible;
   }
 
   .donut-card-slot:hover .donut-card-inner {
     border-color: var(--wine);
-    box-shadow: 0 24px 48px rgba(74,20,40,0.26);
+    box-shadow: 0 24px 48px rgba(74,20,40,0.28);
   }
 
   .fan-card-media {
-    height: 148px;
+    height: 144px;
     background: var(--line);
     overflow: hidden;
     position: relative;
@@ -550,7 +549,7 @@ header {
   }
 
   .fan-card-body {
-    padding: 18px 20px;
+    padding: 16px 18px;
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -570,7 +569,7 @@ header {
   }
 
   .fan-card-title {
-    font-size: 16.5px;
+    font-size: 16px;
     font-weight: 700;
     color: var(--wine-deep);
     margin-bottom: 6px;
@@ -590,49 +589,54 @@ header {
     overflow: hidden;
   }
 
-  @keyframes donutOrbit {
+  /* 真横（90度）水平ドーナツ面をくるくる回転 */
+  @keyframes sideDonutOrbit {
     0% {
-      transform: rotateX(74deg) rotateY(-12deg) rotateZ(0deg);
+      transform: rotateX(90deg) rotateZ(0deg);
     }
     100% {
-      transform: rotateX(74deg) rotateY(-12deg) rotateZ(360deg);
+      transform: rotateX(90deg) rotateZ(360deg);
     }
   }
 
-  @keyframes donutCounterTilt {
+  /* リング上の位置（0%=手前下, 25%=右奥, 50%=奥上, 75%=左奥）に合わせて正面向き＋前後感を調整 */
+  @keyframes sideDonutCardPose {
     0% {
-      transform: rotateZ(0deg) rotateY(12deg) rotateX(-74deg) scale(1);
+      transform: rotateX(90deg) scale(1.06);
       filter: brightness(1);
     }
     25% {
-      transform: rotateZ(-90deg) rotateY(12deg) rotateX(-74deg) scale(0.92);
-      filter: brightness(0.92);
+      transform: rotateX(90deg) scale(0.9);
+      filter: brightness(0.9);
     }
     50% {
-      transform: rotateZ(-180deg) rotateY(12deg) rotateX(-74deg) scale(0.86);
-      filter: brightness(0.85);
+      transform: rotateX(90deg) scale(0.78);
+      filter: brightness(0.8);
     }
     75% {
-      transform: rotateZ(-270deg) rotateY(12deg) rotateX(-74deg) scale(0.92);
-      filter: brightness(0.92);
+      transform: rotateX(90deg) scale(0.9);
+      filter: brightness(0.9);
     }
     100% {
-      transform: rotateZ(-360deg) rotateY(12deg) rotateX(-74deg) scale(1);
+      transform: rotateX(90deg) scale(1.06);
       filter: brightness(1);
     }
   }
 
   @media (max-width: 768px) {
     .donut-stage {
-      --radius: 145px;
-      --card-w: 220px;
-      --card-h: 310px;
-      height: 360px;
-      perspective: 900px;
+      --radius: 150px;
+      --card-w: 215px;
+      --card-h: 300px;
+      height: 350px;
+      perspective: 850px;
     }
-    .fan-card-media { height: 112px; }
-    .fan-card-body { padding: 14px; }
-    .fan-card-title { font-size: 14.5px; }
+    .donut-ring-track {
+      border-width: 10px;
+    }
+    .fan-card-media { height: 108px; }
+    .fan-card-body { padding: 12px 14px; }
+    .fan-card-title { font-size: 14px; }
     .fan-card-desc { font-size: 11.5px; -webkit-line-clamp: 2; }
   }
 
@@ -1017,7 +1021,7 @@ header {
     </div>
   </section>
 
-  <!-- 上段：今月の企画（横から見たドーナツ状リングをくるくる回転） -->
+  <!-- 上段：今月の企画（真横から見たドーナツ状リングをくるくる回転） -->
   <section class="monthly-section">
     <div class="wrap">
       <div class="reveal">
@@ -1206,7 +1210,9 @@ header {
   </footer>
 
 <script>
-  // ドーナツ軌道上のカード角度を枚数に応じて均等割り振り
+  const DONUT_DURATION = 20;
+
+  // 真横ドーナツ軌道上のカード角度と位相を枚数に応じて割り振り
   function layoutDonutCards() {
     const container = document.getElementById('monthly-container');
     if (!container) return;
@@ -1217,11 +1223,34 @@ header {
     slots.forEach((slot, idx) => {
       const deg = (360 / count) * idx;
       slot.style.setProperty('--angle', `${deg}deg`);
-      // 軌道上の位置に応じてアニメ開始位相をずらし、角度ごとのスケール/明度を同期させる
       const inner = slot.querySelector('.donut-card-inner');
       if (inner) {
-        inner.style.animationDelay = `-${(22 / count) * idx}s`;
+        inner.style.animationDelay = `-${(DONUT_DURATION / count) * idx}s`;
       }
+    });
+  }
+
+  // 真横ドーナツ軌道上で、手前に来たカードの重なり順（z-index）を自動更新
+  function updateDonutDepthOrder() {
+    const spinner = document.getElementById('monthly-container');
+    if (!spinner) return;
+    const slots = Array.from(spinner.querySelectorAll('.donut-card-slot'));
+    const count = slots.length;
+    if (count === 0) return;
+
+    const stage = document.getElementById('monthly-stage');
+    const isPaused = stage && stage.matches(':hover');
+    if (isPaused) return;
+
+    const nowSec = (performance.now() / 1000) % DONUT_DURATION;
+    const spinnerDeg = (nowSec / DONUT_DURATION) * 360;
+
+    slots.forEach((slot, idx) => {
+      const baseDeg = (360 / count) * idx;
+      const rad = ((baseDeg + spinnerDeg) * Math.PI) / 180;
+      // -cos(rad) が +1 に近いほど手前側、-1 に近いほど奥側
+      const frontFactor = -Math.cos(rad);
+      slot.style.zIndex = String(Math.round((frontFactor + 1) * 50) + 1);
     });
   }
 
@@ -1257,7 +1286,7 @@ header {
       const monthlyList = data.filter(item => item.is_current || (item.event_date && item.event_date.startsWith(currentYM)));
       const archiveList = data.filter(item => !monthlyList.includes(item));
 
-      // 1. 今月の企画をドーナツ軌道上に描画（データが存在する場合）
+      // 1. 今月の企画を真横ドーナツ軌道上に描画（データが存在する場合）
       if (monthlyList.length > 0) {
         const monthlyContainer = document.getElementById('monthly-container');
         monthlyContainer.innerHTML = '';
@@ -1310,6 +1339,7 @@ header {
   document.addEventListener('DOMContentLoaded', function () {
     layoutDonutCards();
     loadSupabaseData();
+    setInterval(updateDonutDepthOrder, 80);
   });
 
   // Scroll Reveal アニメーション
