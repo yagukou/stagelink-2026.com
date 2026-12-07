@@ -1287,31 +1287,33 @@ header {
       const archiveList = data.filter(item => !monthlyList.includes(item));
 
       // 1. 今月の企画を真横ドーナツ軌道上に描画（データが存在する場合）
-      if (monthlyList.length > 0) {
-        const monthlyContainer = document.getElementById('monthly-container');
-        monthlyContainer.innerHTML = '';
-        monthlyList.slice(0, 6).forEach((item, index) => {
-          const slot = document.createElement('article');
-          slot.className = 'donut-card-slot';
-          const badgeText = index === 0 ? '今月の注目' : '今月の企画';
-          const plainDesc = stripHtml(item.description);
-          slot.innerHTML = `
-            <div class="donut-card-inner">
-              <div class="fan-card-media">
-                <img src="${item.image_url || 'images/default.jpg'}" alt="${item.title}" onerror="this.style.display='none'">
-              </div>
-              <div class="fan-card-body">
-                <span class="fan-card-badge">${badgeText}</span>
-                <h3 class="fan-card-title">${item.title}</h3>
-                <p class="fan-card-desc">${plainDesc}</p>
-                <a href="${item.link_url || '#'}" class="card-btn">詳しく見る <span class="arrow">➔</span></a>
-              </div>
-            </div>
-          `;
-          monthlyContainer.appendChild(slot);
-        });
-        layoutDonutCards();
-      }
+if (monthlyList.length > 0) {
+  const monthlyContainer = document.getElementById('monthly-container');
+  monthlyContainer.innerHTML = '';
+  monthlyList.slice(0, 6).forEach((item, index) => {
+    const slot = document.createElement('article');
+    slot.className = 'donut-card-slot';
+    const badgeText = index === 0 ? '今月の注目' : '今月の企画';
+    const plainDesc = stripHtml(item.description);
+    const imageHtml = item.image_url
+      ? `<div class="fan-card-media"><img src="${item.image_url}" alt="${item.title}" onerror="this.closest('.fan-card-media').style.display='none'"></div>`
+      : '';
+
+    slot.innerHTML = `
+      <div class="donut-card-inner">
+        ${imageHtml}
+        <div class="fan-card-body">
+          <span class="fan-card-badge">${badgeText}</span>
+          <h3 class="fan-card-title">${item.title}</h3>
+          <p class="fan-card-desc">${plainDesc}</p>
+          <a href="${item.link_url || '#'}" class="card-btn">詳しく見る <span class="arrow">➔</span></a>
+        </div>
+      </div>
+    `;
+    monthlyContainer.appendChild(slot);
+  });
+  layoutDonutCards();
+}
 
       // 2. アーカイブを描画
       if (archiveList.length > 0) {
