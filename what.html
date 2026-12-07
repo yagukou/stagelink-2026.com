@@ -443,37 +443,35 @@ header {
   .cta-link .arrow { transition: transform 0.25s ease; }
   .cta-link:hover .arrow { transform: translateX(5px); }
 
-  /* ====== 今月の企画：真横から見たドーナツ状（水平リング）くるくる回転 ====== */
+  /* ====== 今月の企画：真横（水平リング）くるくる回転 ====== */
   .monthly-section {
     padding: 80px 0 56px;
   }
 
   .donut-stage {
-  --radius: 170px;
-  --card-w: 240px;
-  --card-h: 320px;
-  position: relative;
-  width: 100%;
-  max-width: 960px;
-  height: 460px;
-  margin: 24px auto 0;
-  perspective: 1400px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: visible;
-}
+    --radius: 220px;
+    --card-w: 270px;
+    --card-h: 360px;
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    height: 440px;
+    margin: 24px auto 0;
+    perspective: 1300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+  }
 
-  /* 真横から見たドーナツの輪（90度水平リング＋中央の穴感） */
+  /* 真横（水平90度）のリングガイド */
   .donut-ring-track {
     position: absolute;
     width: calc(var(--radius) * 2);
     height: calc(var(--radius) * 2);
     border-radius: 50%;
-    border: 14px solid rgba(184, 134, 63, 0.16);
-    box-shadow:
-      inset 0 0 18px rgba(124, 41, 70, 0.12),
-      0 0 18px rgba(184, 134, 63, 0.14);
+    border: 2px dashed rgba(184, 134, 63, 0.35);
+    box-shadow: inset 0 0 24px rgba(184, 134, 63, 0.08);
     transform: rotateX(90deg);
     transform-style: preserve-3d;
     pointer-events: none;
@@ -485,12 +483,10 @@ header {
     width: 100%;
     height: 100%;
     transform-style: preserve-3d;
-    /* 真横（X軸90度）の水平ドーナツ軌道上をZ軸回転でぐるぐる回る */
-    animation: sideDonutOrbit 20s linear infinite;
+    animation: donutOrbit 22s linear infinite;
     z-index: 1;
   }
 
-  /* カードにカーソルを乗せたらくるくる回転を一時停止 */
   .donut-stage:hover .donut-spinner,
   .donut-stage:hover .donut-card-inner {
     animation-play-state: paused;
@@ -505,7 +501,6 @@ header {
     margin-left: calc(var(--card-w) / -2);
     margin-top: calc(var(--card-h) / -2);
     transform-style: preserve-3d;
-    /* 水平リングの円周（--angle）上に配置し、カードは垂直（X軸-90度）に立てる */
     transform:
       rotateZ(var(--angle, 0deg))
       translateY(calc(var(--radius) * -1))
@@ -523,8 +518,7 @@ header {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    /* リング回転に合わせてX軸を+90度戻して正面を向け、手前/奥のスケール・明度を表現 */
-    animation: sideDonutCardPose 20s linear infinite;
+    animation: donutCounterTilt 22s linear infinite;
     transition: box-shadow 0.3s ease, border-color 0.3s ease;
     backface-visibility: visible;
   }
@@ -590,53 +584,49 @@ header {
     overflow: hidden;
   }
 
-  /* 真横（90度）水平ドーナツ面をくるくる回転 */
-  @keyframes sideDonutOrbit {
-  0% {
-    transform: rotateX(90deg) rotateZ(0deg);
+  @keyframes donutOrbit {
+    0% {
+      transform: rotateX(90deg) rotateZ(0deg);
+    }
+    100% {
+      transform: rotateX(90deg) rotateZ(360deg);
+    }
   }
-  100% {
-    transform: rotateX(90deg) rotateZ(360deg);
-  }
-}
 
-  /* リング上の位置（0%=手前下, 25%=右奥, 50%=奥上, 75%=左奥）に合わせて正面向き＋前後感を調整 */
-  @keyframes sideDonutCardPose {
-  0% {
-    transform: rotateX(90deg) scale(1);
-    filter: brightness(1);
+  @keyframes donutCounterTilt {
+    0% {
+      transform: rotateX(90deg) scale(1.04);
+      filter: brightness(1);
+    }
+    25% {
+      transform: rotateX(90deg) scale(0.92);
+      filter: brightness(0.92);
+    }
+    50% {
+      transform: rotateX(90deg) scale(0.84);
+      filter: brightness(0.84);
+    }
+    75% {
+      transform: rotateX(90deg) scale(0.92);
+      filter: brightness(0.92);
+    }
+    100% {
+      transform: rotateX(90deg) scale(1.04);
+      filter: brightness(1);
+    }
   }
-  25% {
-    transform: rotateX(90deg) scale(0.92);
-    filter: brightness(0.92);
-  }
-  50% {
-    transform: rotateX(90deg) scale(0.84);
-    filter: brightness(0.84);
-  }
-  75% {
-    transform: rotateX(90deg) scale(0.92);
-    filter: brightness(0.92);
-  }
-  100% {
-    transform: rotateX(90deg) scale(1);
-    filter: brightness(1);
-  }
-}
+
   @media (max-width: 768px) {
     .donut-stage {
-      --radius: 150px;
-      --card-w: 215px;
-      --card-h: 300px;
-      height: 350px;
-      perspective: 850px;
+      --radius: 145px;
+      --card-w: 220px;
+      --card-h: 310px;
+      height: 360px;
+      perspective: 950px;
     }
-    .donut-ring-track {
-      border-width: 10px;
-    }
-    .fan-card-media { height: 108px; }
-    .fan-card-body { padding: 12px 14px; }
-    .fan-card-title { font-size: 14px; }
+    .fan-card-media { height: 112px; }
+    .fan-card-body { padding: 14px; }
+    .fan-card-title { font-size: 14.5px; }
     .fan-card-desc { font-size: 11.5px; -webkit-line-clamp: 2; }
   }
 
@@ -912,7 +902,91 @@ header {
   @media (max-width: 560px) {
     .faq-answer { padding-left: 26px; }
     .faq-q { padding: 18px 18px; }
+
+
   }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </style>
 </head>
 <body>
@@ -1021,7 +1095,7 @@ header {
     </div>
   </section>
 
-  <!-- 上段：今月の企画（真横から見たドーナツ状リングをくるくる回転） -->
+  <!-- 上段：今月の企画（横から見たドーナツ状リングをくるくる回転） -->
   <section class="monthly-section">
     <div class="wrap">
       <div class="reveal">
@@ -1088,7 +1162,9 @@ header {
         <div class="intro-title-rule"></div>
       </div>
 
+
       <div class="archive-scroll-container" id="archive-container">
+
         <article class="archive-card">
           <div>
             <div class="archive-date">2026.08</div>
@@ -1100,7 +1176,7 @@ header {
       </div>
     </div>
   </section>
-  
+
   <!-- FAQ（元のよくある質問設定をそのまま維持） -->
   <section class="faq">
     <div class="wrap">
@@ -1210,9 +1286,7 @@ header {
   </footer>
 
 <script>
-  const DONUT_DURATION = 20;
-
-  // 真横ドーナツ軌道上のカード角度と位相を枚数に応じて割り振り
+  // ドーナツ軌道上のカード角度を枚数に応じて均等割り振り
   function layoutDonutCards() {
     const container = document.getElementById('monthly-container');
     if (!container) return;
@@ -1223,34 +1297,11 @@ header {
     slots.forEach((slot, idx) => {
       const deg = (360 / count) * idx;
       slot.style.setProperty('--angle', `${deg}deg`);
+      // 軌道上の位置に応じてアニメ開始位相をずらし、角度ごとのスケール/明度を同期させる
       const inner = slot.querySelector('.donut-card-inner');
       if (inner) {
-        inner.style.animationDelay = `-${(DONUT_DURATION / count) * idx}s`;
+        inner.style.animationDelay = `-${(22 / count) * idx}s`;
       }
-    });
-  }
-
-  // 真横ドーナツ軌道上で、手前に来たカードの重なり順（z-index）を自動更新
-  function updateDonutDepthOrder() {
-    const spinner = document.getElementById('monthly-container');
-    if (!spinner) return;
-    const slots = Array.from(spinner.querySelectorAll('.donut-card-slot'));
-    const count = slots.length;
-    if (count === 0) return;
-
-    const stage = document.getElementById('monthly-stage');
-    const isPaused = stage && stage.matches(':hover');
-    if (isPaused) return;
-
-    const nowSec = (performance.now() / 1000) % DONUT_DURATION;
-    const spinnerDeg = (nowSec / DONUT_DURATION) * 360;
-
-    slots.forEach((slot, idx) => {
-      const baseDeg = (360 / count) * idx;
-      const rad = ((baseDeg + spinnerDeg) * Math.PI) / 180;
-      // -cos(rad) が +1 に近いほど手前側、-1 に近いほど奥側
-      const frontFactor = -Math.cos(rad);
-      slot.style.zIndex = String(Math.round((frontFactor + 1) * 50) + 1);
     });
   }
 
@@ -1261,6 +1312,7 @@ header {
   }
 
   // ====== Supabase 連携スクリプト ======
+
   const SUPABASE_URL = "https://blviywoprvcatwwrrysi.supabase.co";
   const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJsdml5d29wcnZjYXR3d3JyeXNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MzM2MDUsImV4cCI6MjA5ODAwOTYwNX0.SAp7KNf21RKE5SStRlazyX5zKe-LVVCcEHz_fBV6UP8";
 
@@ -1273,6 +1325,7 @@ header {
     if (!supabaseClient) return;
 
     try {
+
       const { data, error } = await supabaseClient
         .from('events')
         .select('*')
@@ -1280,40 +1333,39 @@ header {
 
       if (error || !data) return;
 
+
       const now = new Date();
       const currentYM = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
 
       const monthlyList = data.filter(item => item.is_current || (item.event_date && item.event_date.startsWith(currentYM)));
       const archiveList = data.filter(item => !monthlyList.includes(item));
 
-      // 1. 今月の企画を真横ドーナツ軌道上に描画（データが存在する場合）
-if (monthlyList.length > 0) {
-  const monthlyContainer = document.getElementById('monthly-container');
-  monthlyContainer.innerHTML = '';
-  monthlyList.slice(0, 6).forEach((item, index) => {
-    const slot = document.createElement('article');
-    slot.className = 'donut-card-slot';
-    const badgeText = index === 0 ? '今月の注目' : '今月の企画';
-    const plainDesc = stripHtml(item.description);
-    const imageHtml = item.image_url
-      ? `<div class="fan-card-media"><img src="${item.image_url}" alt="${item.title}" onerror="this.closest('.fan-card-media').style.display='none'"></div>`
-      : '';
-
-    slot.innerHTML = `
-      <div class="donut-card-inner">
-        ${imageHtml}
-        <div class="fan-card-body">
-          <span class="fan-card-badge">${badgeText}</span>
-          <h3 class="fan-card-title">${item.title}</h3>
-          <p class="fan-card-desc">${plainDesc}</p>
-          <a href="${item.link_url || '#'}" class="card-btn">詳しく見る <span class="arrow">➔</span></a>
-        </div>
-      </div>
-    `;
-    monthlyContainer.appendChild(slot);
-  });
-  layoutDonutCards();
-}
+      // 1. 今月の企画をドーナツ軌道上に描画（データが存在する場合）
+      if (monthlyList.length > 0) {
+        const monthlyContainer = document.getElementById('monthly-container');
+        monthlyContainer.innerHTML = '';
+        monthlyList.slice(0, 6).forEach((item, index) => {
+          const slot = document.createElement('article');
+          slot.className = 'donut-card-slot';
+          const badgeText = index === 0 ? '今月の注目' : '今月の企画';
+          const plainDesc = stripHtml(item.description);
+          slot.innerHTML = `
+            <div class="donut-card-inner">
+              <div class="fan-card-media">
+                <img src="${item.image_url || 'images/default.jpg'}" alt="${item.title}" onerror="this.style.display='none'">
+              </div>
+              <div class="fan-card-body">
+                <span class="fan-card-badge">${badgeText}</span>
+                <h3 class="fan-card-title">${item.title}</h3>
+                <p class="fan-card-desc">${plainDesc}</p>
+                <a href="${item.link_url || '#'}" class="card-btn">詳しく見る <span class="arrow">➔</span></a>
+              </div>
+            </div>
+          `;
+          monthlyContainer.appendChild(slot);
+        });
+        layoutDonutCards();
+      }
 
       // 2. アーカイブを描画
       if (archiveList.length > 0) {
@@ -1336,6 +1388,34 @@ if (monthlyList.length > 0) {
     } catch (e) {
       console.log("Supabaseからのデータ取得に失敗したため、初期表示設定を使用します。", e);
     }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    layoutDonutCards();
+    loadSupabaseData();
+  });
+
+const DONUT_DURATION = 22;
+
+  function updateDonutDepthOrder() {
+    const spinner = document.getElementById('monthly-container');
+    if (!spinner) return;
+    const slots = Array.from(spinner.querySelectorAll('.donut-card-slot'));
+    const count = slots.length;
+    if (count === 0) return;
+
+    const stage = document.getElementById('monthly-stage');
+    if (stage && stage.matches(':hover')) return;
+
+    const nowSec = (performance.now() / 1000) % DONUT_DURATION;
+    const spinnerDeg = (nowSec / DONUT_DURATION) * 360;
+
+    slots.forEach((slot, idx) => {
+      const baseDeg = (360 / count) * idx;
+      const rad = ((baseDeg + spinnerDeg) * Math.PI) / 180;
+      const frontFactor = -Math.cos(rad);
+      slot.style.zIndex = String(Math.round((frontFactor + 1) * 50) + 1);
+    });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -1446,7 +1526,45 @@ if (monthlyList.length > 0) {
       });
     });
   })();
+
 </script>
 
 </body>
-</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
