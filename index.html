@@ -72,93 +72,113 @@
     }
 
     /* ==========================================================================
-       2. ヘッダー（レッド基調・洗練されたナビゲーション）
+       2. ヘッダー（参考画像ベースのシンプル＆クリーンな構成）
        ========================================================================== */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background-color: var(--sl-red) !important;
-      padding: 0 36px;
-      height: 84px;
+      background-color: transparent !important;
+      padding: 22px 5%;
+      height: 86px;
+      box-sizing: border-box;
       z-index: 100;
-      box-shadow: 0 2px 16px rgba(171, 23, 23, 0.18);
-      font-family: sans-serif;
+      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
     }
 
-    .menu-left, .menu-right {
-      display: flex;
-      gap: 18px;
+    /* 左側：背景透過ロゴシンボル（下部テキスト除去版）＋ブランド名 */
+    .header-brand {
+      display: inline-flex;
       align-items: center;
-      z-index: 2;
-    }
-
-    .menu-left img, .menu-right img {
-      width: 26px;
-      height: 26px;
-      margin-bottom: 4px;
-    }
-
-    .logo {
+      gap: 10px;
       text-decoration: none;
-      font-family: "Times New Roman", serif;
-      letter-spacing: 3px;
-      text-align: center;
-      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .header-logo-mark {
+      width: 40px;
+      height: 44px;
+      display: block;
+      overflow: visible;
+    }
+
+    .brand-wordmark {
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--sl-red);
+      letter-spacing: 0.02em;
+    }
+
+    /* 中央：シンプルなテキストナビゲーション */
+    .header-nav {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 1;
-      max-width: 40%;
-      white-space: nowrap;
+      gap: 32px;
     }
 
-    .logo-main {
-      font-size: 24px;
-      font-weight: bold;
-      letter-spacing: 3px;
-      color: #ffffff;
-    }
-
-    .logo-sub {
-      font-size: 12px;
-      letter-spacing: 2.5px;
-      color: var(--sl-blue);
-      margin-top: 2px;
-    }
-
-    a {
+    .header-nav a {
+      position: relative;
       text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
       color: var(--text-ink);
+      letter-spacing: 0.06em;
+      padding: 6px 2px;
+      transition: color 0.25s ease;
     }
 
-    .menu-1 {
+    .header-nav a:hover {
+      color: var(--sl-red);
+    }
+
+    /* 現在ページの赤い下線インジケーター */
+    .header-nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 2px;
+      background-color: var(--sl-red);
+    }
+
+    /* 右側：ミニマルなSNS・メニュー導線 */
+    .header-actions {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .header-sns-link {
+      color: var(--text-ink);
+      font-size: 19px;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: transparent !important;
-      box-shadow: none !important;
-      padding: 5px 10px;
-      transition: transform 0.3s ease;
+      transition: color 0.25s ease, transform 0.25s ease;
     }
 
-    .menu-1 span {
-      display: block;
-      text-align: center;
-      margin-top: 4px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      color: #ffffff !important;
-    }
-
-    .menu-1:hover {
+    .header-sns-link:hover {
+      color: var(--sl-red);
       transform: translateY(-2px);
+    }
+
+    .pc-menu-trigger {
+      background: transparent;
+      border: none;
+      color: var(--text-ink);
+      font-size: 20px;
+      cursor: pointer;
+      padding: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.25s ease;
+    }
+
+    .pc-menu-trigger:hover {
+      color: var(--sl-red);
     }
 
     /* ==========================================================================
@@ -166,11 +186,11 @@
        ========================================================================== */
     .tf-style-hero {
       width: 100%;
-      min-height: 86vh;
+      min-height: 84vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4rem 7% 5rem;
+      padding: 2.5rem 7% 5rem;
       box-sizing: border-box;
     }
 
@@ -395,7 +415,6 @@
       color: var(--sl-dark-red);
     }
 
-    /* スライダー（余白を持たせ、縦横比をゆったりと取った写真枠） */
     .slider-frame {
       position: relative;
       width: 100%;
@@ -492,7 +511,7 @@
     }
 
     /* ==========================================================================
-       6. 03 — ACTIVITIES① 9月企画紹介（画面端のみにリボンを覗かせる）
+       6. 03 — ACTIVITIES① 9月企画紹介
        ========================================================================== */
     .planning-section {
       padding: 100px 0 110px;
@@ -853,10 +872,10 @@
     }
 
     /* ==========================================================================
-       9. メディア・コンテンツ導線（余白を持たせた3カラム）
+       9. メディア・コンテンツ導線
        ========================================================================== */
     .media-section {
-      padding: 50px 10% 150px;
+      padding: 50px 10% 130px;
     }
 
     .media-grid {
@@ -870,7 +889,7 @@
     .media-card {
       text-decoration: none;
       overflow: hidden;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--border-soft);
       box-shadow: 0 10px 26px rgba(28, 27, 26, 0.05);
       transition: transform 0.35s ease, box-shadow 0.35s ease;
@@ -924,25 +943,48 @@
     }
 
     /* ==========================================================================
-       10. 05 — FOOTER（大きな曲線リボンが交差し展開する締めくくり）
+       10. 05 — FOOTER（太い2色の帯が大きく交差・展開するデザインを復元）
        ========================================================================== */
     footer {
-      padding: 150px 5% 60px;
+      position: relative;
+      padding: 170px 5% 55px;
       text-align: center;
+      overflow: hidden;
+    }
+
+    .footer-ribbon-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .footer-ribbon-bg svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .footer-inner {
+      position: relative;
+      z-index: 2;
     }
 
     .footer-tagline {
-      font-size: 17px;
-      letter-spacing: 4px;
-      color: var(--text-ink);
-      margin-bottom: 30px;
+      color: #ffffff;
+      font-size: 16px;
+      letter-spacing: 3px;
+      margin-bottom: 28px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
       font-weight: 500;
     }
 
     .sns {
       display: flex;
       justify-content: center;
-      gap: 32px;
+      gap: 35px;
       margin-bottom: 32px;
     }
 
@@ -950,29 +992,29 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 50px;
-      height: 50px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
-      background: #ffffff;
-      border: 1px solid var(--border-soft);
-      box-shadow: 0 6px 18px rgba(28, 27, 26, 0.08);
-      transition: transform 0.3s ease;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+      transition: 0.3s;
     }
 
     .sns a:hover {
-      transform: translateY(-4px);
+      transform: translateY(-4px) scale(1.05);
     }
 
     .sns img {
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
     }
 
     .footer-copy {
-      font-size: 11px;
-      color: var(--text-sub);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.92);
       letter-spacing: 1.5px;
       font-family: sans-serif;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
     }
 
     .hamburger { display: none; }
@@ -1025,6 +1067,7 @@
        11. レスポンシブ調整
        ========================================================================== */
     @media (max-width: 960px) {
+      .header-nav { display: none; }
       .tf-hero-container { flex-direction: column; gap: 2.5rem; text-align: center; }
       .word-main, .word-year { justify-content: center; }
       .hero-lead { margin: 20px auto 0; }
@@ -1039,17 +1082,11 @@
         height: 70px !important;
         padding: 0 20px !important;
       }
-      .logo-main { font-size: 20px; }
-      .logo-sub { font-size: 11px; }
-      .menu-left, .menu-right { display: none !important; }
+      .header-actions { display: none !important; }
       .hamburger {
         display: block !important;
-        position: absolute;
-        top: 50%;
-        right: 20px;
-        transform: translateY(-50%);
         font-size: 26px;
-        color: #ffffff !important;
+        color: var(--text-ink) !important;
         cursor: pointer;
         z-index: 9999 !important;
         font-family: sans-serif;
@@ -1058,6 +1095,7 @@
       .plan-img-box { height: 190px; }
       .news-item { flex-direction: column; align-items: flex-start; gap: 8px; }
       .news-date { width: auto; }
+      footer { padding: 140px 15px 40px; }
     }
   </style>
 
@@ -1085,6 +1123,7 @@
     <a href="Philosophy.html">・私たちの思い ーPhilosophy</a>
     <a href="what.html">・企画紹介</a>
     <a href="Participant.html">・ビラネット</a>
+    <a href="Schedule.html">・スケジュール</a>
     <a href="news.html">・ニュース</a>
     <a href="member.html">・メンバー</a>
     <a href="Inquiry.html">・お問い合わせ</a>
@@ -1095,22 +1134,9 @@
        ======================================================================== -->
   <div class="page-wrapper">
 
-    <!-- 連続ベジェ曲線リボンキャンバス（直線を排し、緩急・交差・画面外抜けを設計） -->
+    <!-- 連続ベジェ曲線リボンキャンバス（HERO〜ABOUT〜ACTIVITIES） -->
     <div class="global-ribbon-canvas" aria-hidden="true">
-      <svg viewBox="0 0 1440 4200" preserveAspectRatio="none">
-        <!--
-          【設計ルール】
-          ・直線／直角折れなし：すべて3次ベジェ曲線（C）で大きな弧を描画
-          ・太さの緩急：メインリボン（78〜84px）／サブリボン（34〜38px）／アクセント（10px）
-          ・端部処理：stroke-linecap="butt" で画面外（x < 0 または x > 1440）へ自然に抜ける
-          ・配置計画：
-            01 HERO (y: 0〜780)      ：画面左下から右上へ大きく横断するメイン2色＋アクセント
-            02 ABOUT (y: 780〜1450)  ：写真の背後を滑らかにうねりながら左右へ抜ける
-            03 ACTIVITIES (y: 1450〜2750)：中央の余白を邪魔せず、左右の画面端だけに部分的に現れる
-            04 NEWS (y: 2750〜3350)  ：装飾を抑えた「何もない余白」を確保
-            05 FOOTER (y: 3500〜4200)：再び大きく展開し、水色と赤が交差して下部へ抜ける
-        -->
-
+      <svg viewBox="0 0 1440 3800" preserveAspectRatio="none">
         <!-- ==================== 01. HERO ＆ 02. ABOUT 連続リボン ==================== -->
         <!-- ライトブルー：メインリボン（太さ 82px）左下から右上へ大きく横断し、ABOUT写真の背後へ -->
         <path d="M -120,660 C 320,620 680,310 1120,240 C 1320,208 1460,260 1560,340"
@@ -1144,45 +1170,66 @@
               fill="none" stroke="#9ADFF3" stroke-width="10" stroke-linecap="butt" />
 
         <!-- ==================== 04. NEWS エリア（意図的な余白：リボンなし） ==================== -->
-
-        <!-- ==================== 05. FOOTER 大きく展開・交差するリボン ==================== -->
-        <!-- メディア下部からフッターへ流れ込むライトブルーの大きな弧（太さ 86px） -->
-        <path d="M 1560,3560 C 1180,3640 860,3880 420,4020 C 180,4095 -20,4090 -140,4070"
-              fill="none" stroke="#9ADFF3" stroke-width="86" stroke-linecap="butt" />
-
-        <!-- 左側から大きくうねり、ライトブルーと立体交差して右下へ抜けるレッド（太さ 84px） -->
-        <path d="M -140,3690 C 260,3720 620,3910 1040,4040 C 1260,4108 1420,4125 1560,4115"
-              fill="none" stroke="#CE2121" stroke-width="84" stroke-linecap="butt" />
-
-        <!-- フッター交差部の重なり陰影（ダークレッド #AB1717） -->
-        <path d="M 650,3918 C 745,3952 840,3985 935,4012"
-              fill="none" stroke="#AB1717" stroke-width="84" stroke-linecap="butt" opacity="0.65" />
-
-        <!-- フッターを横切るサブリボン（太さ 34px） -->
-        <path d="M -140,3765 C 250,3795 610,3985 1030,4115 C 1250,4183 1410,4195 1560,4185"
-              fill="none" stroke="#9ADFF3" stroke-width="12" stroke-linecap="butt" />
       </svg>
     </div>
 
     <!-- ======================================================================
-         ヘッダー
+         ヘッダー（シンプル構成 ＋ 公式ロゴ透過・下部文字除去版）
          ====================================================================== -->
     <header>
-      <div class="menu-left">
-        <a href="what.html" class="menu-1"><img src="what3.png" alt=""><span>企画</span></a>
-        <a href="Participant.html" class="menu-1"><img src="Participant3.png" alt=""><span>ビラネット</span></a>
-        <a href="Schedule.html" class="menu-1"><img src="Schedule3.png" alt=""><span>スケジュール</span></a>
-      </div>
-
-      <a href="index.html" class="logo">
-        <div class="logo-main">StageLink</div>
-        <div class="logo-sub">Official Website</div>
+      <a href="index.html" class="header-brand" aria-label="Stage Link ホーム">
+        <!-- 公式ロゴのシンボル部分のみを背景透過SVGとして再現 -->
+        <svg class="header-logo-mark" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="slLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E61919" />
+              <stop offset="60%" stop-color="#CE2121" />
+              <stop offset="100%" stop-color="#9E0B0B" />
+            </linearGradient>
+          </defs>
+          <!-- 背面の赤い細線ループ -->
+          <path d="M 65 20 L 42 52 C 12 95 6 155 34 176 C 55 190 88 168 118 134"
+                fill="none" stroke="#CE2121" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="65" cy="20" r="3.4" fill="#CE2121" />
+          <!-- メインの傾いた赤い「L」シェイプ -->
+          <g transform="rotate(-24 102 125)">
+            <path d="M 46 46 Q 46 36 56 36 L 82 36 Q 92 36 92 46 L 92 146 L 166 146 Q 176 146 176 156 L 176 182 Q 176 192 166 192 L 58 192 Q 46 192 46 180 Z"
+                  fill="url(#slLogoGrad)" />
+          </g>
+          <!-- 前面を横切る赤い細線ループ -->
+          <path d="M 118 134 C 146 104 166 84 182 94 C 198 106 186 156 164 205"
+                fill="none" stroke="#CE2121" stroke-width="2.6" stroke-linecap="round" />
+          <!-- 右上の青い星・ドット群 -->
+          <circle cx="114" cy="95" r="4" fill="#2B3EE8" />
+          <polygon points="128,80 131,87 138,87 133,92 135,99 128,95 121,99 123,92 118,87 125,87" fill="#2B3EE8" />
+          <polygon points="154,96 157,105 166,105 159,110 162,119 154,114 146,119 149,110 142,105 151,105" fill="#2B3EE8" />
+          <circle cx="176" cy="92" r="2.2" fill="#2B3EE8" />
+          <polygon points="186,98 188,103 193,103 189,106 191,111 186,108 181,111 183,106 179,103 184,103" fill="#2B3EE8" />
+          <circle cx="182" cy="118" r="2" fill="#2B3EE8" />
+        </svg>
+        <span class="brand-wordmark">Stage Link</span>
       </a>
 
-      <div class="menu-right">
-        <a href="news.html" class="menu-1"><img src="news3.png" alt=""><span>ニュース</span></a>
-        <a href="Inquiry.html" class="menu-1"><img src="Inquiry3.png" alt=""><span>お問い合わせ</span></a>
-        <a href="#" class="menu-1 pc-menu-btn"><img src="menu3.png" alt=""><span>メニュー</span></a>
+      <nav class="header-nav" aria-label="グローバルナビゲーション">
+        <a href="index.html" class="active">ホーム</a>
+        <a href="Philosophy.html">Stage Linkについて</a>
+        <a href="what.html">活動紹介</a>
+        <a href="Participant.html">ビラネット</a>
+        <a href="news.html">お知らせ</a>
+        <a href="member.html">メンバー</a>
+        <a href="Inquiry.html">お問い合わせ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://www.instagram.com/soukei_dramalink2026" target="_blank" class="header-sns-link" aria-label="Instagram">
+          <i class="ti ti-brand-instagram"></i>
+        </a>
+        <a href="https://x.com/sokei_dramalink?s=21" target="_blank" class="header-sns-link" aria-label="X">
+          <i class="ti ti-brand-x"></i>
+        </a>
+        <button type="button" class="pc-menu-trigger pc-menu-btn" aria-label="メニューを開く">
+          <i class="ti ti-menu-2"></i>
+        </button>
       </div>
 
       <div class="hamburger">☰</div>
@@ -1223,7 +1270,7 @@
     </section>
 
     <!-- ======================================================================
-         02 — ABOUT ＆ フォトギャラリー（非対称配置＋背後を通過する曲線リボン）
+         02 — ABOUT ＆ フォトギャラリー
          ====================================================================== -->
     <section class="editorial-about-section">
       <div class="editorial-grid">
@@ -1253,7 +1300,7 @@
     </section>
 
     <!-- ======================================================================
-         03 — ACTIVITIES① 9月企画紹介（画面端に部分的にリボンを覗かせる）
+         03 — ACTIVITIES① 9月企画紹介
          ====================================================================== -->
     <section class="planning-section">
       <div class="section-head">
@@ -1391,7 +1438,7 @@
     </section>
 
     <!-- ======================================================================
-         04 — NEWS（装飾を抑えた余白空間で文章の可読性を優先）
+         04 — NEWS
          ====================================================================== -->
     <section class="news-section">
       <div class="section-head">
@@ -1429,16 +1476,35 @@
     </section>
 
     <!-- ======================================================================
-         05 — FOOTER（大きな曲線リボンが交差し展開）
+         05 — FOOTER（太い2色の帯が大きく交差・展開するデザインを復元）
          ====================================================================== -->
     <footer>
-      <p class="footer-tagline">演劇でつながる、もっと広がる。</p>
-      <div class="sns">
-        <a href="https://x.com/sokei_dramalink?s=21" target="_blank"><img src="x.png" alt="X"></a>
-        <a href="https://line.me/ti/g2/561sydqS-m-x2OiOUTy8kvMgwhPWF58wPEW7ug" target="_blank"><img src="line.png" alt="LINE"></a>
-        <a href="https://www.instagram.com/soukei_dramalink2026" target="_blank"><img src="instagram.png" alt="Instagram"></a>
+      <div class="footer-ribbon-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 380" preserveAspectRatio="none">
+          <!-- 背面で大きく広がるライトブルー帯（#9ADFF3） -->
+          <polygon points="1480,10 880,175 930,310 1480,160" fill="#9ADFF3" opacity="0.88" />
+          <polygon points="880,175 340,325 385,390 930,310" fill="#9ADFF3" opacity="0.72" />
+          <polygon points="1480,150 760,380 1480,380" fill="#9ADFF3" opacity="0.95" />
+
+          <!-- 手前でダイナミックに横断しフッター全体を包み込むレッド帯（#CE2121 / #AB1717） -->
+          <polygon points="-60,45 520,175 470,385 -60,385" fill="#CE2121" opacity="0.96" />
+          <polygon points="520,175 1040,290 1015,385 470,385" fill="#CE2121" opacity="0.92" />
+          <polygon points="1040,290 1500,340 1500,385 1015,385" fill="#AB1717" opacity="0.96" />
+
+          <!-- 交差部の重なり陰影（ダークレッド #AB1717） -->
+          <polygon points="730,222 1040,290 990,385 680,385" fill="#AB1717" opacity="0.65" />
+        </svg>
       </div>
-      <div class="footer-copy">© 2026 StageLink. All Rights Reserved.</div>
+
+      <div class="footer-inner">
+        <p class="footer-tagline">演劇でつながる、もっと広がる。</p>
+        <div class="sns">
+          <a href="https://x.com/sokei_dramalink?s=21" target="_blank"><img src="x.png" alt="X"></a>
+          <a href="https://line.me/ti/g2/561sydqS-m-x2OiOUTy8kvMgwhPWF58wPEW7ug" target="_blank"><img src="line.png" alt="LINE"></a>
+          <a href="https://www.instagram.com/soukei_dramalink2026" target="_blank"><img src="instagram.png" alt="Instagram"></a>
+        </div>
+        <div class="footer-copy">© 2026 StageLink. All Rights Reserved.</div>
+      </div>
     </footer>
 
   </div><!-- /.page-wrapper -->
