@@ -65,6 +65,11 @@
       display: block;
     }
 
+    /* PC用・スマホ用リボンSVGの切り替え */
+    .ribbon-svg-mobile {
+      display: none !important;
+    }
+
     /* 全コンテンツをリボンの前面に配置 */
     header, section, footer {
       position: relative;
@@ -86,7 +91,6 @@
       font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
     }
 
-    /* 左側：背景透過ロゴシンボル（下部テキスト除去版）＋ブランド名 */
     .header-brand {
       display: inline-flex;
       align-items: center;
@@ -110,7 +114,6 @@
       letter-spacing: 0.02em;
     }
 
-    /* 中央：シンプルなテキストナビゲーション */
     .header-nav {
       display: flex;
       align-items: center;
@@ -132,7 +135,6 @@
       color: var(--sl-red);
     }
 
-    /* 現在ページの赤い下線インジケーター */
     .header-nav a.active::after {
       content: "";
       position: absolute;
@@ -143,7 +145,6 @@
       background-color: var(--sl-red);
     }
 
-    /* 右側：ミニマルなSNS・メニュー導線 */
     .header-actions {
       display: flex;
       align-items: center;
@@ -290,6 +291,12 @@
       letter-spacing: -0.02em;
       display: flex;
       line-height: 1;
+    }
+
+    /* 「ink」部分をホワイトにして赤いリボンと重なっても美しく映えるように調整 */
+    .char-ink {
+      color: #ffffff;
+      text-shadow: 0 3px 16px rgba(171, 23, 23, 0.32), 0 1px 3px rgba(28, 27, 26, 0.18);
     }
 
     .word-year {
@@ -641,6 +648,7 @@
       background-color: transparent;
       height: 410px;
       perspective: 1000px;
+      cursor: pointer;
     }
 
     .bira-flip-inner {
@@ -652,7 +660,8 @@
       transform-style: preserve-3d;
     }
 
-    .bira-flip-card:hover .bira-flip-inner {
+    .bira-flip-card:hover .bira-flip-inner,
+    .bira-flip-card.is-flipped .bira-flip-inner {
       transform: rotateY(180deg);
     }
 
@@ -943,7 +952,7 @@
     }
 
     /* ==========================================================================
-       10. 05 — FOOTER（太い2色の帯が大きく交差・展開するデザインを復元）
+       10. 05 — FOOTER（太い2色の帯が大きく交差・展開するデザイン）
        ========================================================================== */
     footer {
       position: relative;
@@ -1024,22 +1033,32 @@
       position: fixed;
       top: 0;
       right: -300px;
-      width: 300px;
+      width: 290px;
       height: 100vh;
       background: #1C1B1A;
       box-shadow: -5px 0 25px rgba(0,0,0,0.4);
       z-index: 9999;
       display: flex;
       flex-direction: column;
-      padding-top: 60px;
+      padding-top: 24px;
       transition: right 0.4s cubic-bezier(0.25, 1, 0.5, 1);
     }
 
     #global-dropdown.open { right: 0; }
 
+    .drawer-close {
+      align-self: flex-end;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 26px;
+      padding: 8px 24px 16px;
+      cursor: pointer;
+    }
+
     #global-dropdown a {
       color: #fff;
-      padding: 20px 30px;
+      padding: 18px 28px;
       text-decoration: none;
       font-size: 15px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -1064,38 +1083,164 @@
     }
 
     /* ==========================================================================
-       11. レスポンシブ調整
+       11. スマホ・タブレット完全対応レスポンシブ調整
        ========================================================================== */
     @media (max-width: 960px) {
       .header-nav { display: none; }
-      .tf-hero-container { flex-direction: column; gap: 2.5rem; text-align: center; }
+      .tf-hero-container { flex-direction: column; gap: 2.2rem; text-align: center; }
       .word-main, .word-year { justify-content: center; }
       .hero-lead { margin: 20px auto 0; }
-      .editorial-grid { grid-template-columns: 1fr; gap: 40px; }
-      .bira-grid { grid-template-columns: 1fr; gap: 26px; }
-      .bira-flip-card { height: 350px; }
-      .media-grid { grid-template-columns: 1fr; gap: 28px; }
+      .editorial-grid { grid-template-columns: 1fr; gap: 36px; }
+      .editorial-copy { padding-right: 0; }
+      .bira-grid { grid-template-columns: 1fr; gap: 24px; }
+      .bira-flip-card { height: 340px; }
+      .media-grid { grid-template-columns: 1fr; gap: 24px; }
     }
 
     @media (max-width: 768px) {
+      /* スマホ専用ベジェ曲線リボンSVGへ切り替え */
+      .ribbon-svg-desktop {
+        display: none !important;
+      }
+      .ribbon-svg-mobile {
+        display: block !important;
+      }
+
       header {
-        height: 70px !important;
-        padding: 0 20px !important;
+        height: 68px !important;
+        padding: 0 18px !important;
+      }
+      .header-logo-mark {
+        width: 34px;
+        height: 38px;
+      }
+      .brand-wordmark {
+        font-size: 17px;
       }
       .header-actions { display: none !important; }
       .hamburger {
         display: block !important;
-        font-size: 26px;
+        font-size: 25px;
         color: var(--text-ink) !important;
         cursor: pointer;
         z-index: 9999 !important;
         font-family: sans-serif;
+        padding: 6px;
       }
-      .plan-card { width: 310px; }
-      .plan-img-box { height: 190px; }
-      .news-item { flex-direction: column; align-items: flex-start; gap: 8px; }
-      .news-date { width: auto; }
-      footer { padding: 140px 15px 40px; }
+
+      /* HERO スマホ最適化 */
+      .tf-style-hero {
+        min-height: auto;
+        padding: 2rem 6% 3.5rem;
+      }
+      .logo-block {
+        width: 185px;
+        max-width: 55%;
+      }
+      .hero-kicker {
+        font-size: 10px;
+        letter-spacing: 3px;
+        margin-bottom: 10px;
+      }
+      .word-main {
+        font-size: 3.1rem;
+      }
+      .word-year {
+        font-size: 2.2rem;
+      }
+      .hero-lead {
+        font-size: 14px;
+        line-height: 1.9;
+        margin-top: 18px;
+      }
+
+      /* ABOUT スマホ最適化 */
+      .editorial-about-section {
+        padding: 50px 6% 80px;
+      }
+      .editorial-copy h2 {
+        font-size: 25px;
+      }
+      .editorial-copy p {
+        font-size: 14px;
+        line-height: 1.9;
+      }
+      .slider-frame {
+        aspect-ratio: 4 / 3;
+      }
+
+      /* セクション共通 スマホ最適化 */
+      .section-head {
+        margin-bottom: 40px;
+      }
+      .section-head h2 {
+        font-size: 26px;
+      }
+      .planning-section {
+        padding: 70px 0 80px;
+      }
+      .plan-card {
+        width: 295px;
+      }
+      .plan-img-box {
+        height: 180px;
+      }
+      .plan-info {
+        padding: 22px 20px 26px;
+      }
+      .plan-title {
+        font-size: 19px;
+      }
+
+      .bira-section {
+        padding: 70px 6% 80px;
+      }
+      .bira-flip-card {
+        height: 320px;
+      }
+
+      .news-section {
+        padding: 70px 6% 50px;
+      }
+      .news-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 20px 10px;
+      }
+      .news-date {
+        width: auto;
+        font-size: 13px;
+      }
+      .news-title {
+        font-size: 15.5px;
+      }
+      .news-arrow {
+        display: none;
+      }
+
+      .media-section {
+        padding: 30px 6% 100px;
+      }
+
+      footer {
+        padding: 130px 18px 42px;
+      }
+      .footer-tagline {
+        font-size: 14.5px;
+        letter-spacing: 2px;
+      }
+      .sns {
+        gap: 24px;
+      }
+      .sns a {
+        width: 46px;
+        height: 46px;
+      }
+      .sns img {
+        width: 24px;
+        height: 24px;
+      }
     }
   </style>
 
@@ -1116,10 +1261,11 @@
   <script src="https://udify.app/embed.min.js" id="cfUgpimDdajARduo" defer></script>
   <style>
     #dify-chatbot-bubble-button { background-color: #CE2121 !important; }
-    #dify-chatbot-bubble-window { width: 24rem !important; height: 40rem !important; }
+    #dify-chatbot-bubble-window { width: 22rem !important; height: 36rem !important; max-width: 90vw !important; }
   </style>
 
   <nav id="global-dropdown">
+    <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="閉じる">×</button>
     <a href="Philosophy.html">・私たちの思い ーPhilosophy</a>
     <a href="what.html">・企画紹介</a>
     <a href="Participant.html">・ビラネット</a>
@@ -1134,24 +1280,25 @@
        ======================================================================== -->
   <div class="page-wrapper">
 
-    <!-- 連続ベジェ曲線リボンキャンバス（HERO〜ABOUT〜ACTIVITIES） -->
+    <!-- 連続ベジェ曲線リボンキャンバス（PC用・スマホ用それぞれの最適曲線） -->
     <div class="global-ribbon-canvas" aria-hidden="true">
-      <svg viewBox="0 0 1440 3800" preserveAspectRatio="none">
+      <!-- ① PC・タブレット横画面用リボン -->
+      <svg class="ribbon-svg-desktop" viewBox="0 0 1440 3800" preserveAspectRatio="none">
         <!-- ==================== 01. HERO ＆ 02. ABOUT 連続リボン ==================== -->
-        <!-- ライトブルー：メインリボン（太さ 82px）左下から右上へ大きく横断し、ABOUT写真の背後へ -->
-        <path d="M -120,660 C 320,620 680,310 1120,240 C 1320,208 1460,260 1560,340"
+        <!-- ライトブルー：メインリボン（太さ 82px）左下から右上へ大きく横断 -->
+        <path d="M -120,680 C 340,630 700,320 1130,245 C 1330,210 1465,260 1560,340"
               fill="none" stroke="#9ADFF3" stroke-width="82" stroke-linecap="butt" />
 
-        <!-- レッド：メインリボン（太さ 76px）左上から緩やかな弧を描き、HERO〜ABOUTで水色と交差 -->
-        <path d="M 860,-60 C 940,220 760,520 460,760 C 180,985 -40,1040 -140,1060"
+        <!-- レッド：メインリボン（太さ 76px）ヘッダー文字を避け、右寄りから緩やかな弧を描いて「ink」の背後を通り左下へ -->
+        <path d="M 1160,-40 C 1180,210 1010,510 660,770 C 340,1005 40,1065 -140,1085"
               fill="none" stroke="#CE2121" stroke-width="76" stroke-linecap="butt" />
 
         <!-- 交差部の重なり陰影（ダークレッド #AB1717） -->
-        <path d="M 815,305 C 785,375 745,440 700,500"
+        <path d="M 1135,205 C 1110,280 1075,355 1030,425"
               fill="none" stroke="#AB1717" stroke-width="76" stroke-linecap="butt" opacity="0.55" />
 
         <!-- 細いアクセントリボン（太さ 11px）：メイン曲線に寄り添う繊細な流れ -->
-        <path d="M -100,725 C 340,685 700,375 1140,305 C 1340,273 1470,320 1560,395"
+        <path d="M -100,745 C 360,695 720,385 1150,310 C 1350,275 1475,320 1560,395"
               fill="none" stroke="#CE2121" stroke-width="11" stroke-linecap="butt" />
 
         <!-- 02 ABOUT 写真背後を右へ抜けるサブリボン（太さ 38px） -->
@@ -1168,13 +1315,42 @@
               fill="none" stroke="#CE2121" stroke-width="64" stroke-linecap="butt" />
         <path d="M -110,2225 C 110,2305 140,2495 -110,2615"
               fill="none" stroke="#9ADFF3" stroke-width="10" stroke-linecap="butt" />
+      </svg>
 
-        <!-- ==================== 04. NEWS エリア（意図的な余白：リボンなし） ==================== -->
+      <!-- ② スマートフォン縦画面専用リボン（縦長比でも美しく滑らかな曲線を維持） -->
+      <svg class="ribbon-svg-mobile" viewBox="0 0 430 4600" preserveAspectRatio="none">
+        <!-- HERO：左下から右上へ横断するライトブルー帯（太さ 48px） -->
+        <path d="M -50,510 C 110,480 260,330 480,290"
+              fill="none" stroke="#9ADFF3" stroke-width="48" stroke-linecap="butt" />
+
+        <!-- HERO〜ABOUT：右上から「ink」背後を通り左下へ抜けるレッド帯（太さ 44px） -->
+        <path d="M 380,140 C 370,320 270,560 -50,760"
+              fill="none" stroke="#CE2121" stroke-width="44" stroke-linecap="butt" />
+
+        <!-- 交差部のダークレッド陰影 -->
+        <path d="M 366,275 C 358,315 346,355 330,395"
+              fill="none" stroke="#AB1717" stroke-width="44" stroke-linecap="butt" opacity="0.55" />
+
+        <!-- 寄り添う細線アクセント（太さ 7px） -->
+        <path d="M -50,550 C 120,520 270,370 480,330"
+              fill="none" stroke="#CE2121" stroke-width="7" stroke-linecap="butt" />
+
+        <!-- ABOUT 写真の背後を通るライトブルーサブリボン（太さ 26px） -->
+        <path d="M -40,1220 C 140,1150 300,1180 480,1260"
+              fill="none" stroke="#9ADFF3" stroke-width="26" stroke-linecap="butt" />
+
+        <!-- ACTIVITIES：右端に部分的にのぞくライトブルー曲線（太さ 42px） -->
+        <path d="M 470,1680 C 390,1740 385,1860 470,1930"
+              fill="none" stroke="#9ADFF3" stroke-width="42" stroke-linecap="butt" />
+
+        <!-- ACTIVITIES②：左端に部分的にのぞくレッド曲線（太さ 40px） -->
+        <path d="M -40,2480 C 40,2540 45,2660 -40,2730"
+              fill="none" stroke="#CE2121" stroke-width="40" stroke-linecap="butt" />
       </svg>
     </div>
 
     <!-- ======================================================================
-         ヘッダー（シンプル構成 ＋ 公式ロゴ透過・下部文字除去版）
+         ヘッダー
          ====================================================================== -->
     <header>
       <a href="index.html" class="header-brand" aria-label="Stage Link ホーム">
@@ -1187,19 +1363,15 @@
               <stop offset="100%" stop-color="#9E0B0B" />
             </linearGradient>
           </defs>
-          <!-- 背面の赤い細線ループ -->
           <path d="M 65 20 L 42 52 C 12 95 6 155 34 176 C 55 190 88 168 118 134"
                 fill="none" stroke="#CE2121" stroke-width="2.6" stroke-linecap="round" />
           <circle cx="65" cy="20" r="3.4" fill="#CE2121" />
-          <!-- メインの傾いた赤い「L」シェイプ -->
           <g transform="rotate(-24 102 125)">
             <path d="M 46 46 Q 46 36 56 36 L 82 36 Q 92 36 92 46 L 92 146 L 166 146 Q 176 146 176 156 L 176 182 Q 176 192 166 192 L 58 192 Q 46 192 46 180 Z"
                   fill="url(#slLogoGrad)" />
           </g>
-          <!-- 前面を横切る赤い細線ループ -->
           <path d="M 118 134 C 146 104 166 84 182 94 C 198 106 186 156 164 205"
                 fill="none" stroke="#CE2121" stroke-width="2.6" stroke-linecap="round" />
-          <!-- 右上の青い星・ドット群 -->
           <circle cx="114" cy="95" r="4" fill="#2B3EE8" />
           <polygon points="128,80 131,87 138,87 133,92 135,99 128,95 121,99 123,92 118,87 125,87" fill="#2B3EE8" />
           <polygon points="154,96 157,105 166,105 159,110 162,119 154,114 146,119 149,110 142,105 151,105" fill="#2B3EE8" />
@@ -1232,7 +1404,7 @@
         </button>
       </div>
 
-      <div class="hamburger">☰</div>
+      <div class="hamburger" aria-label="メニューを開く">☰</div>
     </header>
 
     <!-- ======================================================================
@@ -1255,7 +1427,7 @@
           <span class="hero-kicker">INTER-TROUPE THEATER NETWORK</span>
           <h1 class="massive-title">
             <span class="word-main">
-              <span class="char">S</span><span class="char">t</span><span class="char">a</span><span class="char">g</span><span class="char">e</span><span class="char">L</span><span class="char">i</span><span class="char">n</span><span class="char">k</span>
+              <span class="char">S</span><span class="char">t</span><span class="char">a</span><span class="char">g</span><span class="char">e</span><span class="char">L</span><span class="char char-ink">i</span><span class="char char-ink">n</span><span class="char char-ink">k</span>
             </span>
             <span class="word-year">
               <span class="char-num">2</span><span class="char-num">0</span><span class="char-num">2</span><span class="char-num">6</span>
@@ -1476,7 +1648,7 @@
     </section>
 
     <!-- ======================================================================
-         05 — FOOTER（太い2色の帯が大きく交差・展開するデザインを復元）
+         05 — FOOTER（太い2色の帯が大きく交差・展開するデザイン）
          ====================================================================== -->
     <footer>
       <div class="footer-ribbon-bg" aria-hidden="true">
@@ -1524,6 +1696,7 @@
     /* 2. サイドメニュー開閉処理 */
     const hamburgerBtn = document.querySelector(".hamburger");
     const pcMenuBtn = document.querySelector(".pc-menu-btn");
+    const drawerCloseBtn = document.getElementById("drawerCloseBtn");
     const globalDropdown = document.getElementById("global-dropdown");
     const menuOverlay = document.getElementById("menu-overlay");
 
@@ -1536,15 +1709,26 @@
       menuOverlay.classList.toggle("open");
     }
 
+    function closeMenu() {
+      globalDropdown.classList.remove("open");
+      menuOverlay.classList.remove("open");
+    }
+
     if (hamburgerBtn) hamburgerBtn.onclick = toggleMenu;
     if (pcMenuBtn) pcMenuBtn.onclick = toggleMenu;
-    if (menuOverlay) menuOverlay.onclick = toggleMenu;
+    if (drawerCloseBtn) drawerCloseBtn.onclick = closeMenu;
+    if (menuOverlay) menuOverlay.onclick = closeMenu;
 
     document.querySelectorAll("#global-dropdown a").forEach(link => {
-      link.onclick = () => {
-        globalDropdown.classList.remove("open");
-        menuOverlay.classList.remove("open");
-      };
+      link.onclick = closeMenu;
+    });
+
+    /* スマホ向け：3Dフリップカードのタップ反転サポート */
+    document.querySelectorAll(".bira-flip-card").forEach(card => {
+      card.addEventListener("click", function (e) {
+        if (e.target.closest("a")) return;
+        this.classList.toggle("is-flipped");
+      });
     });
 
     /* 3. Supabaseから最新ニュース3件を取得 */
