@@ -293,12 +293,6 @@
       line-height: 1;
     }
 
-    /* 「ink」部分をホワイトにして赤いリボンと重なっても美しく映えるように調整 */
-    .char-ink {
-      color: #ffffff;
-      text-shadow: 0 3px 16px rgba(171, 23, 23, 0.32), 0 1px 3px rgba(28, 27, 26, 0.18);
-    }
-
     .word-year {
       font-size: clamp(2.4rem, 5.5vw, 5rem);
       font-weight: 900;
@@ -482,7 +476,41 @@
     }
 
     /* ==========================================================================
-       5. 共通セクション見出し
+       5. 03 — MVV（千鳥配置：Vision 左図右文 / Mission 左文右図 / Value 左図右文）
+       ========================================================================== */
+    .mvv-section {
+      padding: 60px 8% 100px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .mvv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .mvv-figure {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mvv-figure img {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      display: block;
+    }
+
+    .mvv-copy p {
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       6. 共通セクション見出し
        ========================================================================== */
     .section-head {
       text-align: center;
@@ -518,278 +546,7 @@
     }
 
     /* ==========================================================================
-       6. 03 — ACTIVITIES① 9月企画紹介
-       ========================================================================== */
-    .planning-section {
-      padding: 100px 0 110px;
-      overflow: hidden;
-    }
-
-    .planning-slider-wrapper {
-      width: 100%;
-      margin-top: 40px;
-      overflow: hidden;
-    }
-
-    .planning-slider-wrapper:hover .planning-track {
-      animation-play-state: paused;
-    }
-
-    .planning-track {
-      display: flex;
-      gap: 32px;
-      width: max-content;
-      animation: infinite-slide 28s linear infinite;
-    }
-
-    @keyframes infinite-slide {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(calc(-50% - 16px)); }
-    }
-
-    .plan-card {
-      width: 450px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid var(--border-soft);
-      border-top: 3px solid var(--sl-red);
-      box-shadow: 0 12px 32px rgba(28, 27, 26, 0.05);
-      flex-shrink: 0;
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
-    }
-
-    .plan-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 18px 40px rgba(206, 33, 33, 0.1);
-    }
-
-    .plan-img-box {
-      position: relative;
-      width: 100%;
-      height: 245px;
-      overflow: hidden;
-      background: #eae4dc;
-    }
-
-    .plan-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.6s ease;
-    }
-
-    .plan-card:hover .plan-img {
-      transform: scale(1.04);
-    }
-
-    .plan-tag {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      background: var(--sl-red);
-      color: #ffffff;
-      font-size: 10px;
-      letter-spacing: 2px;
-      padding: 4px 12px;
-      font-family: sans-serif;
-      font-weight: 700;
-    }
-
-    .plan-info {
-      padding: 28px 26px 34px;
-    }
-
-    .plan-sub {
-      display: block;
-      color: var(--sl-dark-red);
-      font-size: 12.5px;
-      letter-spacing: 0.8px;
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-
-    .plan-title {
-      font-size: 22px;
-      margin: 0 0 14px 0;
-      font-family: "Yu Mincho", serif;
-      color: var(--text-ink);
-      font-weight: 600;
-      line-height: 1.35;
-    }
-
-    .plan-title-sub {
-      font-size: 14px;
-      color: var(--text-sub);
-      font-weight: normal;
-    }
-
-    .plan-desc {
-      color: var(--text-sub);
-      font-size: 14px;
-      line-height: 1.85;
-      margin: 0;
-    }
-
-    /* ==========================================================================
-       7. 03 — ACTIVITIES② ビラネットワーク（3Dフリップ）
-       ========================================================================== */
-    .bira-section {
-      padding: 100px 7% 110px;
-    }
-
-    .bira-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-      max-width: 1280px;
-      margin: 40px auto 0;
-    }
-
-    .bira-flip-card {
-      background-color: transparent;
-      height: 410px;
-      perspective: 1000px;
-      cursor: pointer;
-    }
-
-    .bira-flip-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      text-align: center;
-      transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
-      transform-style: preserve-3d;
-    }
-
-    .bira-flip-card:hover .bira-flip-inner,
-    .bira-flip-card.is-flipped .bira-flip-inner {
-      transform: rotateY(180deg);
-    }
-
-    .bira-flip-front, .bira-flip-back {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      -webkit-backface-visibility: hidden;
-      backface-visibility: hidden;
-      border: 1px solid var(--border-soft);
-      border-top: 3px solid var(--sl-red);
-      box-sizing: border-box;
-      overflow: hidden;
-      box-shadow: 0 12px 28px rgba(28, 27, 26, 0.06);
-    }
-
-    .bira-flip-front {
-      background-color: #1c1b1a;
-    }
-
-    .bira-flip-front img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: brightness(0.78);
-      transition: 0.5s;
-    }
-
-    .bira-flip-card:hover .bira-flip-front img {
-      filter: brightness(0.9);
-    }
-
-    .bira-front-overlay {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 26px 22px;
-      background: linear-gradient(to top, rgba(20, 19, 18, 0.9), transparent);
-      text-align: left;
-    }
-
-    .bira-front-overlay h3 {
-      font-size: 22px;
-      margin: 0 0 6px 0;
-      font-family: "Yu Mincho", serif;
-      color: #ffffff;
-    }
-
-    .flip-hint {
-      font-size: 10.5px;
-      color: var(--sl-blue);
-      letter-spacing: 1.5px;
-      font-family: sans-serif;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .bira-flip-back {
-      background: #ffffff;
-      color: var(--text-ink);
-      transform: rotateY(180deg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 32px 26px;
-      border-top: 3px solid var(--sl-blue);
-    }
-
-    .bira-back-content {
-      text-align: left;
-    }
-
-    .bira-back-num {
-      font-family: "Times New Roman", serif;
-      font-size: 32px;
-      font-weight: bold;
-      color: var(--sl-red);
-      display: block;
-      margin-bottom: 10px;
-    }
-
-    .bira-back-content h3 {
-      font-size: 20px;
-      margin: 0 0 14px 0;
-      font-family: "Yu Mincho", serif;
-      color: var(--text-ink);
-    }
-
-    .bira-back-content p {
-      color: var(--text-sub);
-      line-height: 1.85;
-      font-size: 13.5px;
-      margin-bottom: 24px;
-    }
-
-    .bira-mini-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 22px;
-      background: var(--sl-red);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      transition: background 0.3s ease;
-    }
-
-    .bira-mini-btn:hover {
-      background: var(--sl-dark-red);
-    }
-
-    .bira-number {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      font-family: "Times New Roman", serif;
-      font-size: 15px;
-      color: #ffffff;
-      background: var(--sl-red);
-      padding: 3px 11px;
-      font-weight: bold;
-    }
-
-    /* ==========================================================================
-       8. 04 — NEWS（装飾を抑えた余白空間で可読性を最優先）
+       7. 04 — NEWS（装飾を抑えた余白空間で可読性を最優先）
        ========================================================================== */
     .news-section {
       padding: 100px 10% 70px;
@@ -881,7 +638,7 @@
     }
 
     /* ==========================================================================
-       9. メディア・コンテンツ導線
+       8. メディア・コンテンツ導線
        ========================================================================== */
     .media-section {
       padding: 50px 10% 130px;
@@ -952,7 +709,7 @@
     }
 
     /* ==========================================================================
-       10. 05 — FOOTER（太い2色の帯が大きく交差・展開するデザイン）
+       9. 05 — FOOTER（太い2色の帯が大きく交差・展開するデザイン）
        ========================================================================== */
     footer {
       position: relative;
@@ -1083,17 +840,23 @@
     }
 
     /* ==========================================================================
-       11. スマホ・タブレット完全対応レスポンシブ調整
+       10. スマホ・タブレット完全対応レスポンシブ調整
        ========================================================================== */
     @media (max-width: 960px) {
       .header-nav { display: none; }
       .tf-hero-container { flex-direction: column; gap: 2.2rem; text-align: center; }
       .word-main, .word-year { justify-content: center; }
       .hero-lead { margin: 20px auto 0; }
-      .editorial-grid { grid-template-columns: 1fr; gap: 36px; }
+      .editorial-grid,
+      .mvv-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
       .editorial-copy { padding-right: 0; }
-      .bira-grid { grid-template-columns: 1fr; gap: 24px; }
-      .bira-flip-card { height: 340px; }
+      /* スマホでは図が上・文章が下に揃うように調整 */
+      .mvv-grid--text-left .mvv-figure {
+        order: -1;
+      }
       .media-grid { grid-template-columns: 1fr; gap: 24px; }
     }
 
@@ -1154,9 +917,12 @@
         margin-top: 18px;
       }
 
-      /* ABOUT スマホ最適化 */
+      /* ABOUT / MVV スマホ最適化 */
       .editorial-about-section {
-        padding: 50px 6% 80px;
+        padding: 50px 6% 70px;
+      }
+      .mvv-section {
+        padding: 50px 6% 70px;
       }
       .editorial-copy h2 {
         font-size: 25px;
@@ -1175,28 +941,6 @@
       }
       .section-head h2 {
         font-size: 26px;
-      }
-      .planning-section {
-        padding: 70px 0 80px;
-      }
-      .plan-card {
-        width: 295px;
-      }
-      .plan-img-box {
-        height: 180px;
-      }
-      .plan-info {
-        padding: 22px 20px 26px;
-      }
-      .plan-title {
-        font-size: 19px;
-      }
-
-      .bira-section {
-        padding: 70px 6% 80px;
-      }
-      .bira-flip-card {
-        height: 320px;
       }
 
       .news-section {
@@ -1285,65 +1029,51 @@
       <!-- ① PC・タブレット横画面用リボン -->
       <svg class="ribbon-svg-desktop" viewBox="0 0 1440 3800" preserveAspectRatio="none">
         <!-- ==================== 01. HERO ＆ 02. ABOUT 連続リボン ==================== -->
-        <!-- ライトブルー：メインリボン（太さ 82px）左下から右上へ大きく横断 -->
         <path d="M -120,680 C 340,630 700,320 1130,245 C 1330,210 1465,260 1560,340"
               fill="none" stroke="#9ADFF3" stroke-width="82" stroke-linecap="butt" />
 
-        <!-- レッド：メインリボン（太さ 76px）ヘッダー文字を避け、右寄りから緩やかな弧を描いて「ink」の背後を通り左下へ -->
         <path d="M 1160,-40 C 1180,210 1010,510 660,770 C 340,1005 40,1065 -140,1085"
               fill="none" stroke="#CE2121" stroke-width="76" stroke-linecap="butt" />
 
-        <!-- 交差部の重なり陰影（ダークレッド #AB1717） -->
         <path d="M 1135,205 C 1110,280 1075,355 1030,425"
               fill="none" stroke="#AB1717" stroke-width="76" stroke-linecap="butt" opacity="0.55" />
 
-        <!-- 細いアクセントリボン（太さ 11px）：メイン曲線に寄り添う繊細な流れ -->
         <path d="M -100,745 C 360,695 720,385 1150,310 C 1350,275 1475,320 1560,395"
               fill="none" stroke="#CE2121" stroke-width="11" stroke-linecap="butt" />
 
-        <!-- 02 ABOUT 写真背後を右へ抜けるサブリボン（太さ 38px） -->
         <path d="M 620,1180 C 920,1090 1220,1140 1560,1290"
               fill="none" stroke="#9ADFF3" stroke-width="38" stroke-linecap="butt" />
 
-        <!-- ==================== 03. ACTIVITIES 画面端の部分的なリボン ==================== -->
-        <!-- 9月企画紹介の右端に部分的に顔を出し、自然に画面外へ消える曲線（太さ 68px） -->
+        <!-- ==================== 03. MVV 画面端の部分的なリボン ==================== -->
         <path d="M 1540,1520 C 1360,1610 1340,1780 1540,1890"
               fill="none" stroke="#9ADFF3" stroke-width="68" stroke-linecap="butt" />
 
-        <!-- ビラネットワークの左端に部分的に現れるレッド曲線（太さ 64px）＋細線（10px） -->
         <path d="M -110,2180 C 80,2260 110,2450 -110,2570"
               fill="none" stroke="#CE2121" stroke-width="64" stroke-linecap="butt" />
         <path d="M -110,2225 C 110,2305 140,2495 -110,2615"
               fill="none" stroke="#9ADFF3" stroke-width="10" stroke-linecap="butt" />
       </svg>
 
-      <!-- ② スマートフォン縦画面専用リボン（縦長比でも美しく滑らかな曲線を維持） -->
+      <!-- ② スマートフォン縦画面専用リボン -->
       <svg class="ribbon-svg-mobile" viewBox="0 0 430 4600" preserveAspectRatio="none">
-        <!-- HERO：左下から右上へ横断するライトブルー帯（太さ 48px） -->
         <path d="M -50,510 C 110,480 260,330 480,290"
               fill="none" stroke="#9ADFF3" stroke-width="48" stroke-linecap="butt" />
 
-        <!-- HERO〜ABOUT：右上から「ink」背後を通り左下へ抜けるレッド帯（太さ 44px） -->
         <path d="M 380,140 C 370,320 270,560 -50,760"
               fill="none" stroke="#CE2121" stroke-width="44" stroke-linecap="butt" />
 
-        <!-- 交差部のダークレッド陰影 -->
         <path d="M 366,275 C 358,315 346,355 330,395"
               fill="none" stroke="#AB1717" stroke-width="44" stroke-linecap="butt" opacity="0.55" />
 
-        <!-- 寄り添う細線アクセント（太さ 7px） -->
         <path d="M -50,550 C 120,520 270,370 480,330"
               fill="none" stroke="#CE2121" stroke-width="7" stroke-linecap="butt" />
 
-        <!-- ABOUT 写真の背後を通るライトブルーサブリボン（太さ 26px） -->
         <path d="M -40,1220 C 140,1150 300,1180 480,1260"
               fill="none" stroke="#9ADFF3" stroke-width="26" stroke-linecap="butt" />
 
-        <!-- ACTIVITIES：右端に部分的にのぞくライトブルー曲線（太さ 42px） -->
         <path d="M 470,1680 C 390,1740 385,1860 470,1930"
               fill="none" stroke="#9ADFF3" stroke-width="42" stroke-linecap="butt" />
 
-        <!-- ACTIVITIES②：左端に部分的にのぞくレッド曲線（太さ 40px） -->
         <path d="M -40,2480 C 40,2540 45,2660 -40,2730"
               fill="none" stroke="#CE2121" stroke-width="40" stroke-linecap="butt" />
       </svg>
@@ -1354,7 +1084,6 @@
          ====================================================================== -->
     <header>
       <a href="index.html" class="header-brand" aria-label="Stage Link ホーム">
-        <!-- 公式ロゴのシンボル部分のみを背景透過SVGとして再現 -->
         <svg class="header-logo-mark" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="slLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1427,7 +1156,7 @@
           <span class="hero-kicker">INTER-TROUPE THEATER NETWORK</span>
           <h1 class="massive-title">
             <span class="word-main">
-              <span class="char">S</span><span class="char">t</span><span class="char">a</span><span class="char">g</span><span class="char">e</span><span class="char">L</span><span class="char char-ink">i</span><span class="char char-ink">n</span><span class="char char-ink">k</span>
+              <span class="char">S</span><span class="char">t</span><span class="char">a</span><span class="char">g</span><span class="char">e</span><span class="char">L</span><span class="char">i</span><span class="char">n</span><span class="char">k</span>
             </span>
             <span class="word-year">
               <span class="char-num">2</span><span class="char-num">0</span><span class="char-num">2</span><span class="char-num">6</span>
@@ -1442,7 +1171,7 @@
     </section>
 
     <!-- ======================================================================
-         02 — ABOUT ＆ フォトギャラリー
+         02 — ABOUT ＆ フォトギャラリー（左：文章 ／ 右：写真）
          ====================================================================== -->
     <section class="editorial-about-section">
       <div class="editorial-grid">
@@ -1472,139 +1201,49 @@
     </section>
 
     <!-- ======================================================================
-         03 — ACTIVITIES① 9月企画紹介
+         03 — VISION（左：図 ／ 右：文章）
          ====================================================================== -->
-    <section class="planning-section">
-      <div class="section-head">
-        <p class="section-en">Planning</p>
-        <h2>9月企画紹介</h2>
-      </div>
-
-      <div class="planning-slider-wrapper">
-        <div class="planning-track">
-          <div class="plan-card">
-            <div class="plan-img-box">
-              <img src="ws-bbq.jpg" alt="夏の交流WS＋BBQ" class="plan-img">
-              <span class="plan-tag">WORKSHOP &amp; BBQ</span>
-            </div>
-            <div class="plan-info">
-              <span class="plan-sub">劇団の垣根を越えて、新たな表現技法と仲間に出会う</span>
-              <h3 class="plan-title">夏の交流WS＋BBQ</h3>
-              <p class="plan-desc">所属サークルを超えて、誰もがフラットに集まるワークショップです。<br><span style="color:#CE2121; font-size: 12px; font-weight:bold;">（慶應義塾の劇団所属メンバー限定）</span></p>
-            </div>
-          </div>
-
-          <div class="plan-card">
-            <div class="plan-img-box">
-              <img src="keigekisai.jpg" alt="慶劇祭（慶應義塾大学演劇祭）" class="plan-img">
-              <span class="plan-tag">FESTIVAL</span>
-            </div>
-            <div class="plan-info">
-              <span class="plan-sub">個性が交わる特別な舞台。慶應義塾の舞台のすべてが集結</span>
-              <h3 class="plan-title">慶劇祭<span class="plan-title-sub">（慶應義塾大学演劇祭）</span></h3>
-              <p class="plan-desc">塾生注目～！異なる特色を持つ劇団が1つの舞台に集う、StageLink最大のフェスティバルです！</p>
-            </div>
-          </div>
-
-          <!-- 無限ループ複製 -->
-          <div class="plan-card">
-            <div class="plan-img-box">
-              <img src="ws-bbq.jpg" alt="夏の交流WS＋BBQ" class="plan-img">
-              <span class="plan-tag">WORKSHOP &amp; BBQ</span>
-            </div>
-            <div class="plan-info">
-              <span class="plan-sub">劇団の垣根を越えて、新たな表現技法と仲間に出会う</span>
-              <h3 class="plan-title">夏の交流WS＋BBQ</h3>
-              <p class="plan-desc">所属サークルを超えて、誰もがフラットに集まるワークショップです。<br><span style="color:#CE2121; font-size: 12px; font-weight:bold;">（慶應義塾の劇団所属メンバー限定）</span></p>
-            </div>
-          </div>
-
-          <div class="plan-card">
-            <div class="plan-img-box">
-              <img src="keigekisai.jpg" alt="慶劇祭（慶應義塾大学演劇祭）" class="plan-img">
-              <span class="plan-tag">FESTIVAL</span>
-            </div>
-            <div class="plan-info">
-              <span class="plan-sub">個性が交わる特別な舞台。慶應義塾の舞台のすべてが集結</span>
-              <h3 class="plan-title">慶劇祭<span class="plan-title-sub">（慶應義塾大学演劇祭）</span></h3>
-              <p class="plan-desc">塾生注目～！異なる特色を持つ劇団が1つの舞台に集う、StageLink最大のフェスティバルです！</p>
-            </div>
-          </div>
+    <section class="mvv-section">
+      <div class="mvv-grid">
+        <div class="mvv-figure">
+          <img src="vision.png" alt="VISION">
+        </div>
+        <div class="editorial-copy mvv-copy">
+          <span class="editorial-label">VISION</span>
+          <h2>演劇が、知らない人にも届く世界へ</h2>
+          <p>観客が身内や関係者だけにとどまらず、演劇を知らなかった人が劇場に足を運ぶ。そんな状態を目指しています。</p>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         03 — ACTIVITIES② ビラネットワーク
+         03 — MISSION（左：文章 ／ 右：図）
          ====================================================================== -->
-    <section class="bira-section">
-      <div class="section-head">
-        <p class="section-en">Bira Network</p>
-        <h2>ビラネットワーク</h2>
+    <section class="mvv-section">
+      <div class="mvv-grid mvv-grid--text-left">
+        <div class="editorial-copy mvv-copy">
+          <span class="editorial-label">MISSION</span>
+          <h2>千の色を持つ劇団同士をつなぐ</h2>
+          <p>演劇に枠やルールはなく、千の劇団があれば千の色があります。演劇の魅力を伝えるために必要なのは、一つひとつの色が他を出し抜くことではなく、色を重ねて繋がることです。演劇祭や交流WSでのCo-creation、ビラ折り込みなどでのCollaborationを通じて、一つの劇団だけでは届かなかった観客にも演劇の魅力が広がっていく状態をつくります。</p>
+        </div>
+        <div class="mvv-figure">
+          <img src="mission.png" alt="MISSION">
+        </div>
       </div>
+    </section>
 
-      <div class="bira-grid">
-        <div class="bira-flip-card">
-          <div class="bira-flip-inner">
-            <div class="bira-flip-front">
-              <img src="bira-img-1.jpg" alt="相互挟み込み">
-              <span class="bira-number">01</span>
-              <div class="bira-front-overlay">
-                <h3>相互挟み込み</h3>
-                <span class="flip-hint"><i class="ti ti-rotate-clockwise-2"></i> HOVER / TAP</span>
-              </div>
-            </div>
-            <div class="bira-flip-back">
-              <div class="bira-back-content">
-                <span class="bira-back-num">01</span>
-                <h3>相互挟み込み</h3>
-                <p>他団体の公演プログラムへのビラ挟み込み依頼や、自団体公演での受け入れ調整をスムーズにマッチングします。</p>
-                <a href="Participant.html" class="bira-mini-btn">詳細を見る <i class="ti ti-arrow-right"></i></a>
-              </div>
-            </div>
-          </div>
+    <!-- ======================================================================
+         03 — VALUE（左：図 ／ 右：文章）
+         ====================================================================== -->
+    <section class="mvv-section">
+      <div class="mvv-grid">
+        <div class="mvv-figure">
+          <img src="value.png" alt="VALUE">
         </div>
-
-        <div class="bira-flip-card">
-          <div class="bira-flip-inner">
-            <div class="bira-flip-front">
-              <img src="bira-img-2.jpg" alt="告知・広報連携">
-              <span class="bira-number">02</span>
-              <div class="bira-front-overlay">
-                <h3>告知・広報連携</h3>
-                <span class="flip-hint"><i class="ti ti-rotate-clockwise-2"></i> HOVER / TAP</span>
-              </div>
-            </div>
-            <div class="bira-flip-back">
-              <div class="bira-back-content">
-                <span class="bira-back-num">02</span>
-                <h3>告知・広報連携</h3>
-                <p>加盟団体同士で公演情報やビラ画像を連携・シェアし、演劇ファンへより深くアプローチします。</p>
-                <a href="Participant.html" class="bira-mini-btn">詳細を見る <i class="ti ti-arrow-right"></i></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="bira-flip-card">
-          <div class="bira-flip-inner">
-            <div class="bira-flip-front">
-              <img src="bira-img-3.jpg" alt="デジタルライブラリ">
-              <span class="bira-number">03</span>
-              <div class="bira-front-overlay">
-                <h3>デジタルライブラリ</h3>
-                <span class="flip-hint"><i class="ti ti-rotate-clockwise-2"></i> HOVER / TAP</span>
-              </div>
-            </div>
-            <div class="bira-flip-back">
-              <div class="bira-back-content">
-                <span class="bira-back-num">03</span>
-                <h3>デジタルライブラリ</h3>
-                <p>過去の公演ビラをアーカイブ化。劇団の歴史や実績を美しく保存し、いつでも閲覧可能な状態にします。</p>
-                <a href="Participant.html" class="bira-mini-btn">詳細を見る <i class="ti ti-arrow-right"></i></a>
-              </div>
-            </div>
-          </div>
+        <div class="editorial-copy mvv-copy">
+          <span class="editorial-label">VALUE</span>
+          <h2>届かなければ、意味がない</h2>
+          <p>演劇は、作る側と観客の両方があって初めて成り立つものです。どれだけ良い舞台を作っても、観てほしい人に届かなければ自己満足で終わってしまう。演劇をもっと面白くできる余地は、観客と演劇の関係の中にあります。演劇はもっと面白くできる、だから私たちは舞台でつながる。</p>
         </div>
       </div>
     </section>
@@ -1653,17 +1292,14 @@
     <footer>
       <div class="footer-ribbon-bg" aria-hidden="true">
         <svg viewBox="0 0 1440 380" preserveAspectRatio="none">
-          <!-- 背面で大きく広がるライトブルー帯（#9ADFF3） -->
           <polygon points="1480,10 880,175 930,310 1480,160" fill="#9ADFF3" opacity="0.88" />
           <polygon points="880,175 340,325 385,390 930,310" fill="#9ADFF3" opacity="0.72" />
           <polygon points="1480,150 760,380 1480,380" fill="#9ADFF3" opacity="0.95" />
 
-          <!-- 手前でダイナミックに横断しフッター全体を包み込むレッド帯（#CE2121 / #AB1717） -->
           <polygon points="-60,45 520,175 470,385 -60,385" fill="#CE2121" opacity="0.96" />
           <polygon points="520,175 1040,290 1015,385 470,385" fill="#CE2121" opacity="0.92" />
           <polygon points="1040,290 1500,340 1500,385 1015,385" fill="#AB1717" opacity="0.96" />
 
-          <!-- 交差部の重なり陰影（ダークレッド #AB1717） -->
           <polygon points="730,222 1040,290 990,385 680,385" fill="#AB1717" opacity="0.65" />
         </svg>
       </div>
@@ -1721,14 +1357,6 @@
 
     document.querySelectorAll("#global-dropdown a").forEach(link => {
       link.onclick = closeMenu;
-    });
-
-    /* スマホ向け：3Dフリップカードのタップ反転サポート */
-    document.querySelectorAll(".bira-flip-card").forEach(card => {
-      card.addEventListener("click", function (e) {
-        if (e.target.closest("a")) return;
-        this.classList.toggle("is-flipped");
-      });
     });
 
     /* 3. Supabaseから最新ニュース3件を取得 */
