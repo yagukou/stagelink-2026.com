@@ -366,7 +366,6 @@
       gap: 0.2rem;
     }
 
-    /* ①「る。」まで1つの行に収まるように max-width を広げ、PC幅では折り返さない */
     .hero-lead {
       margin-top: 26px;
       font-size: 16px;
@@ -497,7 +496,7 @@
       color: var(--sl-dark-red);
     }
 
-    /* ④ スライダー：ダイナミックなクロススライド＋スケールトランジション */
+    /* スライダー：ダイナミックなクロススライド＋スケールトランジション */
     .slider-frame {
       position: relative;
       width: 100%;
@@ -583,7 +582,7 @@
     }
 
     /* ==========================================================================
-       5. 03 — MVV（千鳥配置：Vision 左図右文 / Mission 左文右図 / Value 左図右文）
+       5. 03 — MVV・GOAL・ORIGIN
        ========================================================================== */
     .mvv-section {
       padding: 60px 8% 100px;
@@ -618,7 +617,6 @@
       transform: scale(1.025);
     }
 
-    /* ⑥ VISION / MISSION / VALUE のフォントサイズを大きく見やすく変更 */
     .mvv-label {
       font-family: "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
       font-size: clamp(22px, 2.2vw, 28px);
@@ -631,7 +629,6 @@
       line-height: 1.2;
     }
 
-    /* ⑤ MVV本文のフォントを Noto Sans JP に変更 */
     .mvv-copy p {
       font-family: "Noto Sans JP", sans-serif;
       font-weight: 400;
@@ -641,8 +638,40 @@
       margin-bottom: 0;
     }
 
+    /* GOAL / ORIGIN テキスト中心セクション */
+    .mvv-centered {
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+      padding-right: 0;
+    }
+
+    .mvv-centered h2 {
+      font-size: clamp(26px, 2.8vw, 34px);
+    }
+
+    .origin-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--sl-red);
+      letter-spacing: 0.06em;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--sl-red);
+      transition: transform 0.35s var(--apple-ease), color 0.3s var(--apple-ease);
+    }
+
+    .origin-link:hover {
+      color: var(--sl-dark-red);
+      transform: translateY(3px);
+    }
+
     /* ==========================================================================
-       6. 共通セクション見出し（② News and Stories 交絡する淡い6色の帯アニメーション）
+       6. 共通セクション見出し（News and Stories 交絡する淡い6色の帯アニメーション）
        ========================================================================== */
     .section-head {
       text-align: center;
@@ -666,6 +695,17 @@
       color: var(--text-ink);
       font-weight: 500;
       letter-spacing: 2px;
+    }
+
+    /* ① News and Stories の N をレッド太字、S をブルー太字に */
+    .news-accent-n {
+      color: var(--sl-red);
+      font-weight: 900;
+    }
+
+    .news-accent-s {
+      color: var(--sl-blue);
+      font-weight: 900;
     }
 
     .interwoven-divider {
@@ -1488,27 +1528,33 @@
     </section>
 
     <!-- ======================================================================
-         03 — VALUE（左：図 ／ 右：文章）
+         03 — GOAL（テキスト中心）
          ====================================================================== -->
     <section class="mvv-section">
-      <div class="mvv-grid">
-        <div class="mvv-figure reveal-scale" data-parallax="0.04">
-          <img src="value.png" alt="VALUE">
-        </div>
-        <div class="editorial-copy mvv-copy reveal delay-1">
-          <span class="mvv-label">VALUE</span>
-          <h2>届かなければ、意味がない</h2>
-          <p>演劇は、作る側と観客の両方があって初めて成り立つものです。どれだけ良い舞台を作っても、観てほしい人に届かなければ自己満足で終わってしまう。演劇をもっと面白くできる余地は、観客と演劇の関係の中にあります。演劇はもっと面白くできる、だから私たちは舞台でつながる。</p>
-        </div>
+      <div class="editorial-copy mvv-copy mvv-centered reveal">
+        <span class="mvv-label">GOAL</span>
+        <h2>学生演劇界の金字塔となる演劇フェスを創る</h2>
+        <p>演劇の魅力を伝えるためには、学生演劇が一団となって人を巻き込む、求心力のある「ナニカ」を設計する必要がある。公演が、舞台や既存の劇団の枠組を越えたお祭りになったらどうだろう。私たちは、学生演劇の祭典をつくり、千の劇団が輝ける舞台を提供します。</p>
       </div>
     </section>
 
     <!-- ======================================================================
-         04 — NEWS AND STORIES（交絡する6色の淡い細い帯のアニメーション）
+         03 — ORIGIN（Philosophyへ繋ぐ）
+         ====================================================================== -->
+    <section class="mvv-section">
+      <div class="editorial-copy mvv-copy mvv-centered reveal">
+        <span class="mvv-label">ORIGIN</span>
+        <h2>「Stage Linkの原点は、早慶戦にあり」</h2>
+        <a href="Philosophy.html" class="origin-link">…もっと見る？↓</a>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         04 — NEWS AND STORIES（Nをレッド太字・Sをブルー太字＋交絡する6色の帯）
          ====================================================================== -->
     <section class="news-section">
       <div class="section-head reveal">
-        <h2>News and Stories</h2>
+        <h2><span class="news-accent-n">N</span>ews and <span class="news-accent-s">S</span>tories</h2>
         <div class="interwoven-divider" aria-hidden="true">
           <svg viewBox="0 0 600 60" preserveAspectRatio="none">
             <path class="interwoven-band band-1" d="M -20,30 C 60,6 130,54 210,30 C 290,6 370,54 450,30 C 520,10 570,48 620,26" />
@@ -1597,7 +1643,6 @@
         sliderFrame.classList.toggle("dir-prev", direction === "prev");
       }
 
-      // 強制リフローで開始位置を確定させる
       nextSlide.classList.remove("exit", "active");
       void nextSlide.offsetWidth;
 
