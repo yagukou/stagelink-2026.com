@@ -9,6 +9,9 @@
 
   <title>StageLink - Official Website</title>
   <meta name="description" content="他団体の公演プログラムへのビラ挟み込み依頼や受け入れ調整をスムーズにマッチングします。加盟団体同士で公演情報やビラ画像を連携・シェアし、演劇ファンへより深くアプローチします。過去の公演ビラをアーカイブ化し、多言語（Language）対応で劇団の歴史や実績を美しく保存・公開します。">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./static/css/mvp.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.4.0/dist/tabler-icons.min.css">
 
@@ -174,7 +177,7 @@
     .header-nav {
       display: flex;
       align-items: center;
-      gap: 32px;
+      gap: 28px;
     }
 
     .header-nav a {
@@ -185,6 +188,7 @@
       color: var(--text-ink);
       letter-spacing: 0.06em;
       padding: 6px 2px;
+      white-space: nowrap;
       transition: color 0.3s var(--apple-ease);
     }
 
@@ -362,16 +366,22 @@
       gap: 0.2rem;
     }
 
+    /* ①「る。」まで1つの行に収まるように max-width を広げ、PC幅では折り返さない */
     .hero-lead {
       margin-top: 26px;
       font-size: 16px;
       line-height: 2;
       color: var(--text-ink);
-      max-width: 480px;
-      letter-spacing: 0.04em;
+      max-width: none;
+      letter-spacing: 0.03em;
       opacity: 0;
       transform: translate3d(0, 20px, 0);
       animation: heroFadeUp 1.05s var(--apple-ease) 1.55s forwards;
+    }
+
+    .hero-lead-line {
+      display: inline-block;
+      white-space: nowrap;
     }
 
     @keyframes heroFadeUp {
@@ -487,6 +497,7 @@
       color: var(--sl-dark-red);
     }
 
+    /* ④ スライダー：ダイナミックなクロススライド＋スケールトランジション */
     .slider-frame {
       position: relative;
       width: 100%;
@@ -507,18 +518,39 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: none;
-      opacity: 0;
-      transform: scale(1.04);
-      transition: opacity 0.85s var(--apple-ease), transform 6s ease-out;
       position: absolute;
       inset: 0;
+      display: block;
+      opacity: 0;
+      transform: translate3d(8%, 0, 0) scale(1.12);
+      transition:
+        opacity 0.95s var(--apple-ease),
+        transform 1.15s var(--apple-ease);
+      z-index: 1;
+      pointer-events: none;
+      will-change: opacity, transform;
     }
 
     .slide.active {
-      display: block;
       opacity: 1;
-      transform: scale(1);
+      transform: translate3d(0, 0, 0) scale(1);
+      z-index: 3;
+    }
+
+    .slide.exit {
+      opacity: 0;
+      transform: translate3d(-8%, 0, 0) scale(0.96);
+      z-index: 2;
+    }
+
+    .slider-frame.dir-prev .slide {
+      transform: translate3d(-8%, 0, 0) scale(1.12);
+    }
+    .slider-frame.dir-prev .slide.active {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    .slider-frame.dir-prev .slide.exit {
+      transform: translate3d(8%, 0, 0) scale(0.96);
     }
 
     .slider-controls {
@@ -586,12 +618,31 @@
       transform: scale(1.025);
     }
 
+    /* ⑥ VISION / MISSION / VALUE のフォントサイズを大きく見やすく変更 */
+    .mvv-label {
+      font-family: "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
+      font-size: clamp(22px, 2.2vw, 28px);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--sl-red);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: block;
+      line-height: 1.2;
+    }
+
+    /* ⑤ MVV本文のフォントを Noto Sans JP に変更 */
     .mvv-copy p {
+      font-family: "Noto Sans JP", sans-serif;
+      font-weight: 400;
+      font-size: 15.5px;
+      line-height: 2;
+      color: var(--text-sub);
       margin-bottom: 0;
     }
 
     /* ==========================================================================
-       6. 共通セクション見出し
+       6. 共通セクション見出し（② News and Stories 交絡する淡い6色の帯アニメーション）
        ========================================================================== */
     .section-head {
       text-align: center;
@@ -609,7 +660,7 @@
     }
 
     .section-head h2 {
-      font-size: 34px;
+      font-size: 36px;
       margin: 0;
       font-family: "Yu Mincho", serif;
       color: var(--text-ink);
@@ -617,19 +668,82 @@
       letter-spacing: 2px;
     }
 
-    .section-head::after {
-      content: "";
-      display: block;
-      width: 40px;
-      height: 1.5px;
-      background: var(--sl-red);
-      margin: 20px auto 0;
-      transform: scaleX(0);
-      transition: transform 0.9s var(--apple-ease) 0.2s;
+    .interwoven-divider {
+      width: min(560px, 88%);
+      height: 54px;
+      margin: 18px auto 0;
+      overflow: hidden;
     }
 
-    .section-head.is-visible::after {
-      transform: scaleX(1);
+    .interwoven-divider svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .interwoven-band {
+      fill: none;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      opacity: 0.92;
+      mix-blend-mode: multiply;
+      will-change: transform, stroke-dashoffset;
+    }
+
+    .interwoven-band.band-1 {
+      stroke: #FCE883; /* 淡いイエロー */
+      animation: weaveWaveA 5.8s ease-in-out infinite alternate;
+    }
+    .interwoven-band.band-2 {
+      stroke: #E7D6F7; /* 淡いラベンダー */
+      animation: weaveWaveB 6.6s ease-in-out infinite alternate;
+    }
+    .interwoven-band.band-3 {
+      stroke: #BDE4FC; /* 淡いスカイブルー */
+      animation: weaveWaveC 5.2s ease-in-out infinite alternate;
+    }
+    .interwoven-band.band-4 {
+      stroke: #FDC3D5; /* 淡いピンク */
+      animation: weaveWaveD 6.1s ease-in-out infinite alternate;
+    }
+    .interwoven-band.band-5 {
+      stroke: #B9ECD3; /* 淡いミントグリーン */
+      animation: weaveWaveE 5.5s ease-in-out infinite alternate;
+    }
+    .interwoven-band.band-6 {
+      stroke: #FED7B8; /* 淡いピーチ */
+      animation: weaveWaveF 6.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes weaveWaveA {
+      0%   { transform: translate3d(-12px, -3px, 0); }
+      50%  { transform: translate3d(10px, 4px, 0); }
+      100% { transform: translate3d(-8px, 2px, 0); }
+    }
+    @keyframes weaveWaveB {
+      0%   { transform: translate3d(10px, 4px, 0); }
+      50%  { transform: translate3d(-10px, -4px, 0); }
+      100% { transform: translate3d(12px, -2px, 0); }
+    }
+    @keyframes weaveWaveC {
+      0%   { transform: translate3d(-8px, 3px, 0); }
+      50%  { transform: translate3d(12px, -3px, 0); }
+      100% { transform: translate3d(-10px, -2px, 0); }
+    }
+    @keyframes weaveWaveD {
+      0%   { transform: translate3d(12px, -2px, 0); }
+      50%  { transform: translate3d(-8px, 4px, 0); }
+      100% { transform: translate3d(8px, 3px, 0); }
+    }
+    @keyframes weaveWaveE {
+      0%   { transform: translate3d(-10px, -4px, 0); }
+      50%  { transform: translate3d(8px, 3px, 0); }
+      100% { transform: translate3d(-12px, 1px, 0); }
+    }
+    @keyframes weaveWaveF {
+      0%   { transform: translate3d(8px, 3px, 0); }
+      50%  { transform: translate3d(-12px, -3px, 0); }
+      100% { transform: translate3d(10px, -1px, 0); }
     }
 
     /* ==========================================================================
@@ -959,13 +1073,19 @@
       .global-ribbon-canvas {
         transform: none !important;
       }
+      .interwoven-band {
+        animation: none !important;
+      }
     }
 
     /* ==========================================================================
        11. スマホ・タブレット完全対応レスポンシブ調整
        ========================================================================== */
-    @media (max-width: 960px) {
+    @media (max-width: 1080px) {
       .header-nav { display: none; }
+    }
+
+    @media (max-width: 960px) {
       .tf-hero-container { flex-direction: column; gap: 2.2rem; text-align: center; }
       .word-main, .word-year { justify-content: center; }
       .hero-lead { margin: 20px auto 0; }
@@ -1038,12 +1158,21 @@
         line-height: 1.9;
         margin-top: 18px;
       }
+      .hero-lead-line {
+        white-space: normal;
+      }
 
       .editorial-about-section {
         padding: 50px 6% 70px;
       }
       .mvv-section {
         padding: 50px 6% 70px;
+      }
+      .mvv-label {
+        font-size: 22px;
+      }
+      .mvv-copy p {
+        font-size: 14.5px;
       }
       .editorial-copy h2 {
         font-size: 25px;
@@ -1060,7 +1189,7 @@
         margin-bottom: 40px;
       }
       .section-head h2 {
-        font-size: 26px;
+        font-size: 28px;
       }
 
       .news-section {
@@ -1134,7 +1263,7 @@
     <a href="what.html">・企画紹介</a>
     <a href="Participant.html">・ビラネット</a>
     <a href="Schedule.html">・スケジュール</a>
-    <a href="news.html">・ニュース</a>
+    <a href="news.html">・News and Stories</a>
     <a href="member.html">・メンバー</a>
     <a href="Inquiry.html">・お問い合わせ</a>
   </nav>
@@ -1242,7 +1371,7 @@
         <a href="Philosophy.html">Stage Linkについて</a>
         <a href="what.html">活動紹介</a>
         <a href="Participant.html">ビラネット</a>
-        <a href="news.html">お知らせ</a>
+        <a href="news.html">News and Stories</a>
         <a href="member.html">メンバー</a>
         <a href="Inquiry.html">お問い合わせ</a>
       </nav>
@@ -1290,7 +1419,7 @@
           </h1>
           <p class="hero-lead">
             演劇をする人も、観る人も。<br>
-            劇団の垣根を越えた交流と、新たな表現に出会う場所をつくる。
+            <span class="hero-lead-line">劇団の垣根を越えた交流と、新たな表現に出会う場所をつくる。</span>
           </p>
         </div>
       </div>
@@ -1310,7 +1439,7 @@
           <a href="Philosophy.html" class="editorial-link">私たちの思いを知る ➔</a>
         </div>
 
-        <div class="slider-frame reveal-scale delay-1" data-parallax="0.045">
+        <div class="slider-frame reveal-scale delay-1" id="sliderFrame" data-parallax="0.045">
           <div class="slides">
             <img src="img1.jpg" class="slide active" alt="StageLink 活動風景1">
             <img src="img2.jpg" class="slide" alt="StageLink 活動風景2">
@@ -1335,7 +1464,7 @@
           <img src="vision.png" alt="VISION">
         </div>
         <div class="editorial-copy mvv-copy reveal delay-1">
-          <span class="editorial-label">VISION</span>
+          <span class="mvv-label">VISION</span>
           <h2>演劇が、知らない人にも届く世界へ</h2>
           <p>観客が身内や関係者だけにとどまらず、演劇を知らなかった人が劇場に足を運ぶ。そんな状態を目指しています。</p>
         </div>
@@ -1348,9 +1477,9 @@
     <section class="mvv-section">
       <div class="mvv-grid mvv-grid--text-left">
         <div class="editorial-copy mvv-copy reveal">
-          <span class="editorial-label">MISSION</span>
+          <span class="mvv-label">MISSION</span>
           <h2>千の色を持つ劇団同士をつなぐ</h2>
-          <p>演劇に枠やルールはなく、千の劇団があれば千の色があります。演劇の魅力を伝えるために必要なのは、一つひとつの色が他を出し抜くことではなく、色を重ねて繋がることです。演劇祭や交流WSでのCo-creation、ビラ折り込みなどでのCollaborationを通じて、一つの劇団だけでは届かなかった観客にも演劇の魅力が広がっていく状態をつくります。</p>
+          <p>演劇に枠やルールはなく、千の劇団があれば千の色があります。演劇の魅力を伝えるために必要なのは、一つひとつの色が他を出し抜くことではなく、色を重ねて繋がることです。演劇祭や交流WSでのCo-Creation、ビラ折り込みなどでのCollaborationを通じて、一つの劇団だけでは届かなかった観客にも演劇の魅力が広がっていく状態をつくります。</p>
         </div>
         <div class="mvv-figure reveal-scale delay-1" data-parallax="-0.035">
           <img src="mission.png" alt="MISSION">
@@ -1367,7 +1496,7 @@
           <img src="value.png" alt="VALUE">
         </div>
         <div class="editorial-copy mvv-copy reveal delay-1">
-          <span class="editorial-label">VALUE</span>
+          <span class="mvv-label">VALUE</span>
           <h2>届かなければ、意味がない</h2>
           <p>演劇は、作る側と観客の両方があって初めて成り立つものです。どれだけ良い舞台を作っても、観てほしい人に届かなければ自己満足で終わってしまう。演劇をもっと面白くできる余地は、観客と演劇の関係の中にあります。演劇はもっと面白くできる、だから私たちは舞台でつながる。</p>
         </div>
@@ -1375,12 +1504,21 @@
     </section>
 
     <!-- ======================================================================
-         04 — NEWS
+         04 — NEWS AND STORIES（交絡する6色の淡い細い帯のアニメーション）
          ====================================================================== -->
     <section class="news-section">
       <div class="section-head reveal">
-        <p class="section-en">News</p>
-        <h2>ニュース</h2>
+        <h2>News and Stories</h2>
+        <div class="interwoven-divider" aria-hidden="true">
+          <svg viewBox="0 0 600 60" preserveAspectRatio="none">
+            <path class="interwoven-band band-1" d="M -20,30 C 60,6 130,54 210,30 C 290,6 370,54 450,30 C 520,10 570,48 620,26" />
+            <path class="interwoven-band band-2" d="M -20,22 C 70,52 150,8 235,34 C 315,56 395,10 475,32 C 535,48 580,14 620,34" />
+            <path class="interwoven-band band-3" d="M -20,40 C 55,14 140,48 220,20 C 305,46 385,12 465,40 C 525,20 575,44 620,22" />
+            <path class="interwoven-band band-4" d="M -20,16 C 85,46 165,18 250,42 C 335,16 410,48 495,18 C 545,36 585,20 620,40" />
+            <path class="interwoven-band band-5" d="M -20,36 C 75,18 155,50 245,26 C 325,8 405,46 490,28 C 545,14 585,42 620,30" />
+            <path class="interwoven-band band-6" d="M -20,28 C 90,50 175,12 265,36 C 350,52 425,14 510,38 C 555,22 590,34 620,18" />
+          </svg>
+        </div>
       </div>
 
       <div class="news-list" id="top-news-list">
@@ -1444,16 +1582,58 @@
   </div><!-- /.page-wrapper -->
 
   <script>
-    /* 1. スライダー制御 */
+    /* 1. ダイナミック・スライダー制御（exit / active / 方向判定） */
     let index = 0;
+    const sliderFrame = document.getElementById("sliderFrame");
     const slides = document.querySelectorAll(".slide");
-    function showSlide(n) {
-      slides.forEach(slide => slide.classList.remove("active"));
-      slides[n].classList.add("active");
+    let slideTimer = null;
+
+    function goToSlide(nextIndex, direction = "next") {
+      if (nextIndex === index || slides.length === 0) return;
+      const currentSlide = slides[index];
+      const nextSlide = slides[nextIndex];
+
+      if (sliderFrame) {
+        sliderFrame.classList.toggle("dir-prev", direction === "prev");
+      }
+
+      // 強制リフローで開始位置を確定させる
+      nextSlide.classList.remove("exit", "active");
+      void nextSlide.offsetWidth;
+
+      slides.forEach(s => {
+        if (s !== currentSlide && s !== nextSlide) {
+          s.classList.remove("active", "exit");
+        }
+      });
+
+      currentSlide.classList.remove("active");
+      currentSlide.classList.add("exit");
+      nextSlide.classList.add("active");
+
+      index = nextIndex;
+
+      setTimeout(() => {
+        currentSlide.classList.remove("exit");
+      }, 1150);
     }
-    document.querySelector(".next").onclick = () => { index = (index + 1) % slides.length; showSlide(index); };
-    document.querySelector(".prev").onclick = () => { index = (index - 1 + slides.length) % slides.length; showSlide(index); };
-    setInterval(() => { index = (index + 1) % slides.length; showSlide(index); }, 9000);
+
+    function resetAutoSlide() {
+      if (slideTimer) clearInterval(slideTimer);
+      slideTimer = setInterval(() => {
+        goToSlide((index + 1) % slides.length, "next");
+      }, 6500);
+    }
+
+    document.querySelector(".next").onclick = () => {
+      goToSlide((index + 1) % slides.length, "next");
+      resetAutoSlide();
+    };
+    document.querySelector(".prev").onclick = () => {
+      goToSlide((index - 1 + slides.length) % slides.length, "prev");
+      resetAutoSlide();
+    };
+    resetAutoSlide();
 
     /* 2. サイドメニュー開閉処理 */
     const hamburgerBtn = document.querySelector(".hamburger");
