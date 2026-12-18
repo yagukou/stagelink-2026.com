@@ -679,6 +679,22 @@
       overflow: visible;
     }
 
+    .mission-orbit-stroke {
+      fill: none;
+      stroke-linecap: round;
+      opacity: 0;
+    }
+
+    .mission-orbit-blue {
+      stroke: var(--sl-blue);
+      stroke-width: 4.2;
+    }
+
+    .mission-orbit-red {
+      stroke: var(--sl-red);
+      stroke-width: 3.6;
+    }
+
     .mvv-label {
       font-family: "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
       font-size: clamp(22px, 2.2vw, 28px);
@@ -1613,7 +1629,7 @@
     </section>
 
     <!-- ======================================================================
-         03 — MISSION（左：文章 ／ 右：パステル長方形がリンクして円になるSVGアニメ）
+         03 — MISSION（左：文章 ／ 右：パステル長方形が加速リンク→円→ブルー＆レッド周回）
          ====================================================================== -->
     <section class="mvv-section">
       <div class="mvv-grid mvv-grid--text-left">
@@ -1623,8 +1639,14 @@
           <p>演劇に枠やルールはなく、千の劇団があれば千の色があります。演劇の魅力を伝えるために必要なのは、一つひとつの色が他を出し抜くことではなく、色を重ねて繋がることです。演劇祭や交流WSでのCo-Creation、ビラ折り込みなどでのCollaborationを通じて、一つの劇団だけでは届かなかった観客にも演劇の魅力が広がっていく状態をつくります。</p>
         </div>
         <div class="mvv-figure reveal-scale delay-1" data-parallax="-0.035">
-          <div class="mission-anim-wrapper" id="missionLinkAnim" role="img" aria-label="異なる淡いパステルカラーの長方形が右から左へ流れ込んでリンクし、最後に円になってつながる図">
+          <div class="mission-anim-wrapper" id="missionLinkAnim" role="img" aria-label="異なる淡いパステルカラーの長方形が右から左へ加速しながら流れ込んでリンクし、最後に円になってつながり、Stage Linkブルーとレッドが周回する図">
             <svg class="mission-anim-svg" id="missionLinkSvg" viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+              <g id="missionOrbitLayer">
+                <circle id="missionOrbitBlue" class="mission-orbit-stroke mission-orbit-blue"
+                        cx="240" cy="140" r="114" transform="rotate(-90 240 140)" />
+                <circle id="missionOrbitRed" class="mission-orbit-stroke mission-orbit-red"
+                        cx="240" cy="140" r="120" transform="rotate(-90 240 140)" />
+              </g>
               <g id="missionLinksLayer"></g>
               <g id="missionNodesLayer"></g>
             </svg>
@@ -2032,12 +2054,14 @@
       wrapper.addEventListener("click", playVisionAnim);
     })();
 
-    /* 8. Mission：淡いパステルマーカー付き長方形が流れ込み、リンクして円になるアニメーション */
+    /* 8. Mission：淡いパステルマーカー付き長方形が加速しながら流れ込み、リンクして円になり、最後にブルー＆レッドが周回 */
     (function () {
       const wrapper = document.getElementById("missionLinkAnim");
       const nodesLayer = document.getElementById("missionNodesLayer");
       const linksLayer = document.getElementById("missionLinksLayer");
-      if (!wrapper || !nodesLayer || !linksLayer) return;
+      const orbitBlue = document.getElementById("missionOrbitBlue");
+      const orbitRed = document.getElementById("missionOrbitRed");
+      if (!wrapper || !nodesLayer || !linksLayer || !orbitBlue || !orbitRed) return;
 
       const svgNS = "http://www.w3.org/2000/svg";
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2048,7 +2072,29 @@
       const LINE_SPACING = 76;
       const RING_RADIUS = 88;
 
-      // 下部分をラフなマーカーで塗ったように見せる6パターンのパス（中心(0,0), 幅50 高さ34基準）
+      // ① 各長方形の開始時間・移動時間を徐々に短くし、後半ほど加速する設計
+      const nodeStarts = [0, 580, 1030, 1380, 1650, 1850];
+      const nodeDurs   = [860, 720, 600, 490, 400, 320];
+      const lastNodeEnd = nodeStarts[N - 1] + nodeDurs[N - 1]; // 2170ms
+
+      const morphStart = lastNodeEnd + 320; // 2490ms
+      const morphDur = 1350;                // → 3840ms
+      const closeLinkStart = morphStart + morphDur - 200; // 3640ms
+      const closeLinkDur = 420;             // → 4060ms
+
+      // ② 円が完成するときにブルー（先行）＆レッド（すぐ真横を追走）が周回
+      const orbitStart = closeLinkStart + 180; // 3820ms
+      const orbitDur = 1150;
+      const redLag = 35; // ほぼ差がないごくわずかな追走差（ms）
+
+      const blueCircum = 2 * Math.PI * parseFloat(orbitBlue.getAttribute("r"));
+      const redCircum = 2 * Math.PI * parseFloat(orbitRed.getAttribute("r"));
+      const blueDashLen = blueCircum * 0.34;
+      const redDashLen = redCircum * 0.31;
+
+      orbitBlue.style.strokeDasharray = `${blueDashLen} ${blueCircum}`;
+      orbitRed.style.strokeDasharray = `${redDashLen} ${redCircum}`;
+
       const markerPaths = [
         "M -22 8 C -11 5, 4 10, 21 6 L 23 14 C 9 16, -9 14, -21 15 Z",
         "M -21 9 C -7 6, 8 11, 22 7 L 21 15 C 6 16, -10 13, -22 14 Z",
@@ -2067,21 +2113,17 @@
       const nodes = [];
       const links = [];
 
-      // 各長方形ノードを生成
       for (let i = 0; i < N; i++) {
         const g = createSvgEl("g", { opacity: "0" });
-        // ベース背景（アイボリー）
         const bg = createSvgEl("rect", {
           x: "-25", y: "-17", width: "50", height: "34", rx: "8", ry: "8",
           fill: "#F5EFE8"
         });
-        // 下部分のラフなパステルマーカー塗り
         const marker = createSvgEl("path", {
           d: markerPaths[i % markerPaths.length],
           fill: colors[i],
           opacity: "0.78"
         });
-        // 少し雑なタッチを出す細い重ねストローク
         const markerStroke = createSvgEl("path", {
           d: `M -19 ${11 + (i % 2)} Q 0 ${9 - (i % 2)} 19 ${12 - (i % 2)}`,
           fill: "none",
@@ -2090,7 +2132,6 @@
           "stroke-linecap": "round",
           opacity: "0.52"
         });
-        // 外枠（Visionと同じ落ち着いた赤茶ライン）
         const border = createSvgEl("rect", {
           x: "-25", y: "-17", width: "50", height: "34", rx: "8", ry: "8",
           fill: "none",
@@ -2106,7 +2147,6 @@
         nodes.push(g);
       }
 
-      // ノード間をつなぐリンクパーツを生成（最後の一つは端と端をつなぐリング閉鎖用）
       for (let i = 0; i < N; i++) {
         const g = createSvgEl("g", { opacity: "0" });
         const capsule = createSvgEl("rect", {
@@ -2120,7 +2160,6 @@
         links.push(g);
       }
 
-      // 直線配置と円形配置の座標計算
       function getLineState(i) {
         return {
           x: CX + (i - (N - 1) / 2) * LINE_SPACING,
@@ -2146,20 +2185,29 @@
         return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       }
 
+      function easeInOutQuart(t) {
+        return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+      }
+
       function clamp01(v) {
         return Math.max(0, Math.min(1, v));
       }
 
-      function renderFrame(elapsed) {
-        // タイミング設計（ms）
-        const enterStart = 0;
-        const enterStagger = 420;
-        const enterDur = 720;
-        const morphStart = enterStart + (N - 1) * enterStagger + enterDur + 350;
-        const morphDur = 1400;
-        const closeLinkStart = morphStart + morphDur - 220;
-        const closeLinkDur = 450;
+      function updateOrbit(el, circum, dashLen, t) {
+        if (t <= 0 || t >= 1) {
+          el.style.opacity = "0";
+          return;
+        }
+        const eased = easeInOutQuart(t);
+        const offset = dashLen - (circum + dashLen) * eased;
+        el.style.strokeDashoffset = offset.toFixed(2);
+        // 始まりと終わりを滑らかにフェード
+        const fadeIn = clamp01(t / 0.14);
+        const fadeOut = clamp01((1 - t) / 0.18);
+        el.style.opacity = (Math.min(fadeIn, fadeOut) * 0.95).toFixed(3);
+      }
 
+      function renderFrame(elapsed) {
         const morphT = easeInOutCubic(clamp01((elapsed - morphStart) / morphDur));
         const currentPos = [];
 
@@ -2167,8 +2215,7 @@
           const line = getLineState(i);
           const ring = getRingState(i);
 
-          // 右から左へ流れ込む進捗
-          const inT = easeOutCubic(clamp01((elapsed - (enterStart + i * enterStagger)) / enterDur));
+          const inT = easeOutCubic(clamp01((elapsed - nodeStarts[i]) / nodeDurs[i]));
           const slideX = (line.x + 290) + (line.x - (line.x + 290)) * inT;
           const x = slideX + (ring.x - line.x) * morphT;
           const y = line.y + (ring.y - line.y) * morphT;
@@ -2179,7 +2226,6 @@
           nodes[i].setAttribute("opacity", clamp01(inT * 2.2).toFixed(3));
         }
 
-        // 各ノード間のリンクを更新（常に2つのノードの中点・角度に追従）
         for (let i = 0; i < N; i++) {
           const a = currentPos[i];
           const b = currentPos[(i + 1) % N];
@@ -2190,12 +2236,12 @@
           let linkOp = 0;
           let linkScale = 0.6;
           if (i < N - 1) {
-            const linkStart = enterStart + (i + 1) * enterStagger + 360;
-            const lt = easeOutCubic(clamp01((elapsed - linkStart) / 360));
+            const linkStart = nodeStarts[i + 1] + nodeDurs[i + 1] * 0.65;
+            const linkDur = Math.max(200, nodeDurs[i + 1] * 0.48);
+            const lt = easeOutCubic(clamp01((elapsed - linkStart) / linkDur));
             linkOp = lt;
             linkScale = 0.5 + 0.5 * lt;
           } else {
-            // 端と端（5と0）をつなぐ最後のリンク
             const lt = easeOutCubic(clamp01((elapsed - closeLinkStart) / closeLinkDur));
             linkOp = lt;
             linkScale = 0.4 + 0.6 * lt;
@@ -2208,7 +2254,13 @@
           links[i].setAttribute("opacity", linkOp.toFixed(3));
         }
 
-        return elapsed < closeLinkStart + closeLinkDur + 100;
+        // ブルー先行、レッドがそのすぐ真横をほぼ差なく追走
+        const blueT = clamp01((elapsed - orbitStart) / orbitDur);
+        const redT = clamp01((elapsed - (orbitStart + redLag)) / orbitDur);
+        updateOrbit(orbitBlue, blueCircum, blueDashLen, blueT);
+        updateOrbit(orbitRed, redCircum, redDashLen, redT);
+
+        return elapsed < orbitStart + redLag + orbitDur + 60;
       }
 
       let rafId = null;
@@ -2233,7 +2285,6 @@
         rafId = requestAnimationFrame(tick);
       }
 
-      // 初期状態（非表示）を描画
       renderFrame(0);
 
       const missionObserver = new IntersectionObserver((entries) => {
@@ -2247,7 +2298,6 @@
 
       missionObserver.observe(wrapper);
 
-      // ホバー／タップでリプレイ
       wrapper.addEventListener("mouseenter", playMissionAnim);
       wrapper.addEventListener("click", playMissionAnim);
     })();
