@@ -111,7 +111,6 @@
       transform: translate3d(0, 0, 0) scale(1);
     }
 
-    /* 時間差（Stagger）用 */
     .delay-1 { transition-delay: 0.08s; }
     .delay-2 { transition-delay: 0.18s; }
     .delay-3 { transition-delay: 0.28s; }
@@ -323,7 +322,6 @@
       transform: rotateY(-360deg);
     }
 
-    /* StageLink 2026 タイポグラフィ */
     .massive-title-wrapper {
       flex: 1;
     }
@@ -707,6 +705,10 @@
       line-height: 1.2;
     }
 
+    .mvv-label--blue {
+      color: var(--sl-blue);
+    }
+
     .mvv-copy p {
       font-family: "Noto Sans JP", sans-serif;
       font-weight: 400;
@@ -749,7 +751,7 @@
     }
 
     /* ==========================================================================
-       6. 共通セクション見出し（News and Stories 交絡する淡い6色の帯アニメーション）
+       6. 共通セクション見出し（News and Stories 交絡するクリアな6色の帯アニメーション）
        ========================================================================== */
     .section-head {
       text-align: center;
@@ -786,81 +788,27 @@
     }
 
     .interwoven-divider {
-      width: min(560px, 88%);
-      height: 54px;
-      margin: 18px auto 0;
-      overflow: hidden;
+      width: min(560px, 90%);
+      height: 56px;
+      margin: 14px auto 0;
+      overflow: visible;
     }
 
     .interwoven-divider svg {
       width: 100%;
       height: 100%;
       display: block;
+      overflow: visible;
     }
 
     .interwoven-band {
       fill: none;
-      stroke-width: 5.5;
+      stroke-width: 2.8;
       stroke-linecap: round;
-      opacity: 0.92;
-      mix-blend-mode: multiply;
-      will-change: transform, stroke-dashoffset;
-    }
-
-    .interwoven-band.band-1 {
-      stroke: #FCE883;
-      animation: weaveWaveA 5.8s ease-in-out infinite alternate;
-    }
-    .interwoven-band.band-2 {
-      stroke: #E7D6F7;
-      animation: weaveWaveB 6.6s ease-in-out infinite alternate;
-    }
-    .interwoven-band.band-3 {
-      stroke: #BDE4FC;
-      animation: weaveWaveC 5.2s ease-in-out infinite alternate;
-    }
-    .interwoven-band.band-4 {
-      stroke: #FDC3D5;
-      animation: weaveWaveD 6.1s ease-in-out infinite alternate;
-    }
-    .interwoven-band.band-5 {
-      stroke: #B9ECD3;
-      animation: weaveWaveE 5.5s ease-in-out infinite alternate;
-    }
-    .interwoven-band.band-6 {
-      stroke: #FED7B8;
-      animation: weaveWaveF 6.9s ease-in-out infinite alternate;
-    }
-
-    @keyframes weaveWaveA {
-      0%   { transform: translate3d(-12px, -3px, 0); }
-      50%  { transform: translate3d(10px, 4px, 0); }
-      100% { transform: translate3d(-8px, 2px, 0); }
-    }
-    @keyframes weaveWaveB {
-      0%   { transform: translate3d(10px, 4px, 0); }
-      50%  { transform: translate3d(-10px, -4px, 0); }
-      100% { transform: translate3d(12px, -2px, 0); }
-    }
-    @keyframes weaveWaveC {
-      0%   { transform: translate3d(-8px, 3px, 0); }
-      50%  { transform: translate3d(12px, -3px, 0); }
-      100% { transform: translate3d(-10px, -2px, 0); }
-    }
-    @keyframes weaveWaveD {
-      0%   { transform: translate3d(12px, -2px, 0); }
-      50%  { transform: translate3d(-8px, 4px, 0); }
-      100% { transform: translate3d(8px, 3px, 0); }
-    }
-    @keyframes weaveWaveE {
-      0%   { transform: translate3d(-10px, -4px, 0); }
-      50%  { transform: translate3d(8px, 3px, 0); }
-      100% { transform: translate3d(-12px, 1px, 0); }
-    }
-    @keyframes weaveWaveF {
-      0%   { transform: translate3d(8px, 3px, 0); }
-      50%  { transform: translate3d(-12px, -3px, 0); }
-      100% { transform: translate3d(10px, -1px, 0); }
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+      mix-blend-mode: normal;
+      opacity: 0.96;
     }
 
     /* ==========================================================================
@@ -1074,6 +1022,7 @@
       color: #ffffff;
       font-size: 16px;
       letter-spacing: 3px;
+      line-height: 1.9;
       margin-bottom: 28px;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
       font-weight: 500;
@@ -1189,9 +1138,6 @@
       }
       .global-ribbon-canvas {
         transform: none !important;
-      }
-      .interwoven-band {
-        animation: none !important;
       }
       .vision-door-leaf {
         transform: scaleX(0.48) skewY(11deg) !important;
@@ -1656,42 +1602,35 @@
     </section>
 
     <!-- ======================================================================
-         03 — GOAL（テキスト中心）
+         03 — GOAL（テキスト中心・Stage Linkブルー）
          ====================================================================== -->
     <section class="mvv-section">
       <div class="editorial-copy mvv-copy mvv-centered reveal">
-        <span class="mvv-label">GOAL</span>
+        <span class="mvv-label mvv-label--blue">GOAL</span>
         <h2>学生演劇界の金字塔となる演劇フェスを創る</h2>
         <p>演劇の魅力を伝えるためには、学生演劇が一団となって人を巻き込む、求心力のある「ナニカ」を設計する必要がある。公演が、舞台や既存の劇団の枠組を越えたお祭りになったらどうだろう。私たちは、学生演劇の祭典をつくり、千の劇団が輝ける舞台を提供します。</p>
       </div>
     </section>
 
     <!-- ======================================================================
-         03 — ORIGIN（Philosophyへ繋ぐ）
+         03 — ORIGIN（Philosophyへ繋ぐ・Stage Linkブルー）
          ====================================================================== -->
     <section class="mvv-section">
       <div class="editorial-copy mvv-copy mvv-centered reveal">
-        <span class="mvv-label">ORIGIN</span>
+        <span class="mvv-label mvv-label--blue">ORIGIN</span>
         <h2>「Stage Linkの原点は、早慶戦にあり」</h2>
         <a href="Philosophy.html" class="origin-link">…もっと見る？↓</a>
       </div>
     </section>
 
     <!-- ======================================================================
-         04 — NEWS AND STORIES（Nをレッド太字・Sをブルー太字＋交絡する6色の帯）
+         04 — NEWS AND STORIES（Nをレッド太字・Sをブルー太字＋クリアな6色交絡波）
          ====================================================================== -->
     <section class="news-section">
       <div class="section-head reveal">
         <h2><span class="news-accent-n">N</span>ews and <span class="news-accent-s">S</span>tories</h2>
         <div class="interwoven-divider" aria-hidden="true">
-          <svg viewBox="0 0 600 60" preserveAspectRatio="none">
-            <path class="interwoven-band band-1" d="M -20,30 C 60,6 130,54 210,30 C 290,6 370,54 450,30 C 520,10 570,48 620,26" />
-            <path class="interwoven-band band-2" d="M -20,22 C 70,52 150,8 235,34 C 315,56 395,10 475,32 C 535,48 580,14 620,34" />
-            <path class="interwoven-band band-3" d="M -20,40 C 55,14 140,48 220,20 C 305,46 385,12 465,40 C 525,20 575,44 620,22" />
-            <path class="interwoven-band band-4" d="M -20,16 C 85,46 165,18 250,42 C 335,16 410,48 495,18 C 545,36 585,20 620,40" />
-            <path class="interwoven-band band-5" d="M -20,36 C 75,18 155,50 245,26 C 325,8 405,46 490,28 C 545,14 585,42 620,30" />
-            <path class="interwoven-band band-6" d="M -20,28 C 90,50 175,12 265,36 C 350,52 425,14 510,38 C 555,22 590,34 620,18" />
-          </svg>
+          <svg id="interwovenSvg" viewBox="0 0 600 56" preserveAspectRatio="xMidYMid meet"></svg>
         </div>
       </div>
 
@@ -1743,7 +1682,7 @@
       </div>
 
       <div class="footer-inner reveal">
-        <p class="footer-tagline">演劇でつながる、もっと広がる。</p>
+        <p class="footer-tagline">舞台はもっと面白くできる<br>だから僕らは、舞台で繋がる</p>
         <div class="sns">
           <a href="https://x.com/sokei_dramalink?s=21" target="_blank"><img src="x.png" alt="X"></a>
           <a href="https://line.me/ti/g2/561sydqS-m-x2OiOUTy8kvMgwhPWF58wPEW7ug" target="_blank"><img src="line.png" alt="LINE"></a>
@@ -2072,20 +2011,18 @@
       const LINE_SPACING = 76;
       const RING_RADIUS = 88;
 
-      // ① 各長方形の開始時間・移動時間を徐々に短くし、後半ほど加速する設計
       const nodeStarts = [0, 580, 1030, 1380, 1650, 1850];
       const nodeDurs   = [860, 720, 600, 490, 400, 320];
-      const lastNodeEnd = nodeStarts[N - 1] + nodeDurs[N - 1]; // 2170ms
+      const lastNodeEnd = nodeStarts[N - 1] + nodeDurs[N - 1];
 
-      const morphStart = lastNodeEnd + 320; // 2490ms
-      const morphDur = 1350;                // → 3840ms
-      const closeLinkStart = morphStart + morphDur - 200; // 3640ms
-      const closeLinkDur = 420;             // → 4060ms
+      const morphStart = lastNodeEnd + 320;
+      const morphDur = 1350;
+      const closeLinkStart = morphStart + morphDur - 200;
+      const closeLinkDur = 420;
 
-      // ② 円が完成するときにブルー（先行）＆レッド（すぐ真横を追走）が周回
-      const orbitStart = closeLinkStart + 180; // 3820ms
+      const orbitStart = closeLinkStart + 180;
       const orbitDur = 1150;
-      const redLag = 35; // ほぼ差がないごくわずかな追走差（ms）
+      const redLag = 35;
 
       const blueCircum = 2 * Math.PI * parseFloat(orbitBlue.getAttribute("r"));
       const redCircum = 2 * Math.PI * parseFloat(orbitRed.getAttribute("r"));
@@ -2201,7 +2138,6 @@
         const eased = easeInOutQuart(t);
         const offset = dashLen - (circum + dashLen) * eased;
         el.style.strokeDashoffset = offset.toFixed(2);
-        // 始まりと終わりを滑らかにフェード
         const fadeIn = clamp01(t / 0.14);
         const fadeOut = clamp01((1 - t) / 0.18);
         el.style.opacity = (Math.min(fadeIn, fadeOut) * 0.95).toFixed(3);
@@ -2254,7 +2190,6 @@
           links[i].setAttribute("opacity", linkOp.toFixed(3));
         }
 
-        // ブルー先行、レッドがそのすぐ真横をほぼ差なく追走
         const blueT = clamp01((elapsed - orbitStart) / orbitDur);
         const redT = clamp01((elapsed - (orbitStart + redLag)) / orbitDur);
         updateOrbit(orbitBlue, blueCircum, blueDashLen, blueT);
@@ -2302,7 +2237,62 @@
       wrapper.addEventListener("click", playMissionAnim);
     })();
 
-    /* 9. Apple風スクロール連動（ヘッダーすりガラス化 ＆ 視差パララックス） */
+    /* 9. News and Stories：クリアな6色の細い帯が滑らかに交絡して流れるアニメーション */
+    (function () {
+      const svg = document.getElementById("interwovenSvg");
+      if (!svg) return;
+
+      const svgNS = "http://www.w3.org/2000/svg";
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const bands = [
+        { color: "#F7D44C", amp: 13, freq: 1.5, speed: 3.1, phase: 0.0, width: 2.8 },
+        { color: "#BA9DF5", amp: 11, freq: 1.8, speed: 2.6, phase: 1.1, width: 2.6 },
+        { color: "#6DC9F7", amp: 14, freq: 1.4, speed: 3.5, phase: 2.2, width: 3.0 },
+        { color: "#F58FB1", amp: 12, freq: 1.7, speed: 2.8, phase: 3.3, width: 2.7 },
+        { color: "#69D6A3", amp: 10, freq: 1.9, speed: 3.3, phase: 4.4, width: 2.6 },
+        { color: "#F9B07C", amp: 13, freq: 1.6, speed: 2.9, phase: 5.3, width: 2.8 }
+      ];
+
+      const WIDTH = 600;
+      const MID_Y = 28;
+      const SEGMENTS = 80;
+
+      const paths = bands.map(b => {
+        const p = document.createElementNS(svgNS, "path");
+        p.setAttribute("class", "interwoven-band");
+        p.setAttribute("stroke", b.color);
+        p.setAttribute("stroke-width", b.width);
+        svg.appendChild(p);
+        return p;
+      });
+
+      function render(tSec) {
+        bands.forEach((b, idx) => {
+          let d = "";
+          for (let i = 0; i <= SEGMENTS; i++) {
+            const u = i / SEGMENTS;
+            const x = u * WIDTH;
+            const env = Math.sin(u * Math.PI);
+            const y = MID_Y + Math.sin(u * Math.PI * 2 * b.freq - tSec * b.speed + b.phase) * b.amp * env;
+            d += (i === 0 ? "M " : " L ") + x.toFixed(1) + " " + y.toFixed(2);
+          }
+          paths[idx].setAttribute("d", d);
+        });
+      }
+
+      render(0);
+      if (reduceMotion) return;
+
+      const start = performance.now();
+      function tick(now) {
+        render((now - start) / 1000);
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    /* 10. Apple風スクロール連動（ヘッダーすりガラス化 ＆ 視差パララックス） */
     (function () {
       const header = document.getElementById("siteHeader");
       const ribbonCanvas = document.querySelector(".global-ribbon-canvas");
