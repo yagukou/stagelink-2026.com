@@ -777,14 +777,55 @@
       letter-spacing: 2px;
     }
 
+    /* N：Stage Linkレッド塗りの四角＋白抜き文字 */
     .news-accent-n {
-      color: var(--sl-red);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--sl-red);
+      color: #ffffff;
       font-weight: 900;
+      line-height: 1;
+      padding: 0.12em 0.2em;
+      margin-right: 0.06em;
+      border: 2px solid var(--sl-red);
+      vertical-align: baseline;
     }
 
+    /* S：文字・外枠ともにStage Linkブルー */
     .news-accent-s {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: transparent;
       color: var(--sl-blue);
       font-weight: 900;
+      line-height: 1;
+      padding: 0.12em 0.2em;
+      margin-right: 0.06em;
+      border: 2px solid var(--sl-blue);
+      vertical-align: baseline;
+    }
+
+    /* ヘッダー・ドロワー用のコンパクトサイズ */
+    .header-nav .news-accent-n,
+    .header-nav .news-accent-s,
+    #global-dropdown .news-accent-n,
+    #global-dropdown .news-accent-s {
+      padding: 0.12em 0.24em;
+      border-width: 1.5px;
+      font-size: 0.92em;
+    }
+
+    .news-heading-link {
+      color: inherit;
+      text-decoration: none;
+      display: inline-block;
+      transition: opacity 0.3s var(--apple-ease);
+    }
+
+    .news-heading-link:hover {
+      opacity: 0.72;
     }
 
     .interwoven-divider {
@@ -989,6 +1030,106 @@
     }
 
     /* ==========================================================================
+       Philosophyカード：acepe.風 哲学者ホログラムアニメーション
+       ========================================================================== */
+    .philosophy-holo-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 65% 38%, #1d1214 0%, #090b10 58%, #040507 100%);
+      overflow: hidden;
+      perspective: 900px;
+      isolation: isolate;
+    }
+
+    .philosophy-holo-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--holo-rx, 0deg)) rotateY(var(--holo-ry, 0deg));
+      transition: transform 0.25s var(--apple-ease);
+      will-change: transform;
+    }
+
+    .holo-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .holo-layer-red {
+      mix-blend-mode: screen;
+      opacity: 0.78;
+      transform: translate3d(var(--holo-shift-x, -3px), var(--holo-shift-y, -1px), 0);
+      transition: transform 0.2s ease-out;
+    }
+
+    .holo-layer-blue {
+      mix-blend-mode: screen;
+      opacity: 0.72;
+      transform: translate3d(calc(var(--holo-shift-x, -3px) * -1), calc(var(--holo-shift-y, -1px) * -1), 0);
+      transition: transform 0.2s ease-out;
+    }
+
+    .holo-layer-base {
+      opacity: 0.96;
+    }
+
+    .holo-sheen {
+      position: absolute;
+      inset: -20%;
+      pointer-events: none;
+      background:
+        radial-gradient(
+          circle at var(--holo-gx, 55%) var(--holo-gy, 40%),
+          rgba(154, 223, 243, 0.42) 0%,
+          rgba(206, 33, 33, 0.28) 28%,
+          rgba(255, 255, 255, 0.14) 42%,
+          transparent 68%
+        ),
+        linear-gradient(
+          125deg,
+          transparent 20%,
+          rgba(154, 223, 243, 0.18) 38%,
+          rgba(255, 255, 255, 0.22) 50%,
+          rgba(206, 33, 33, 0.22) 62%,
+          transparent 80%
+        );
+      background-position: var(--holo-bg-x, 50%) var(--holo-bg-y, 50%);
+      background-size: 160% 160%;
+      mix-blend-mode: color-dodge;
+      opacity: 0.55;
+      transition: opacity 0.35s ease;
+    }
+
+    .media-card:hover .holo-sheen {
+      opacity: 0.92;
+    }
+
+    .holo-scanlines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.045) 0px,
+        rgba(255, 255, 255, 0.045) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+      opacity: 0.55;
+      animation: holoScanMove 7s linear infinite;
+    }
+
+    @keyframes holoScanMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 40px; }
+    }
+
+    /* ==========================================================================
        9. 05 — FOOTER（太い2色の帯が大きく交差・展開するデザイン）
        ========================================================================== */
     footer {
@@ -1136,8 +1277,15 @@
         animation: none !important;
         transition: none !important;
       }
-      .global-ribbon-canvas {
+      .global-ribbon-canvas,
+      .philosophy-holo-inner,
+      .holo-layer-red,
+      .holo-layer-blue {
         transform: none !important;
+        transition: none !important;
+      }
+      .holo-scanlines {
+        animation: none !important;
       }
       .vision-door-leaf {
         transform: scaleX(0.48) skewY(11deg) !important;
@@ -1334,7 +1482,7 @@
     <a href="what.html">・企画紹介</a>
     <a href="Participant.html">・ビラネット</a>
     <a href="Schedule.html">・スケジュール</a>
-    <a href="news.html">・News and Stories</a>
+    <a href="news.html">・<span class="news-accent-n">N</span>ews and <span class="news-accent-s">S</span>tories</a>
     <a href="member.html">・メンバー</a>
     <a href="Inquiry.html">・お問い合わせ</a>
   </nav>
@@ -1442,7 +1590,7 @@
         <a href="Philosophy.html">Stage Linkについて</a>
         <a href="what.html">活動紹介</a>
         <a href="Participant.html">ビラネット</a>
-        <a href="news.html">News and Stories</a>
+        <a href="news.html"><span class="news-accent-n">N</span>ews and <span class="news-accent-s">S</span>tories</a>
         <a href="member.html">メンバー</a>
         <a href="Inquiry.html">お問い合わせ</a>
       </nav>
@@ -1624,11 +1772,15 @@
     </section>
 
     <!-- ======================================================================
-         04 — NEWS AND STORIES（Nをレッド太字・Sをブルー太字＋クリアな6色交絡波）
+         04 — NEWS AND STORIES（N赤四角白文字・S青枠青文字＋クリア6色交絡波）
          ====================================================================== -->
     <section class="news-section">
       <div class="section-head reveal">
-        <h2><span class="news-accent-n">N</span>ews and <span class="news-accent-s">S</span>tories</h2>
+        <h2>
+          <a href="news.html" class="news-heading-link">
+            <span class="news-accent-n">N</span>ews and <span class="news-accent-s">S</span>tories
+          </a>
+        </h2>
         <div class="interwoven-divider" aria-hidden="true">
           <svg id="interwovenSvg" viewBox="0 0 600 56" preserveAspectRatio="xMidYMid meet"></svg>
         </div>
@@ -1656,8 +1808,87 @@
           <div class="media-thumb-wrapper"><img src="ai-img-2.jpg" alt="運営メンバー一覧"></div>
           <div class="media-text"><h3>運営メンバー一覧</h3><span>➔</span></div>
         </a>
-        <a href="Philosophy.html" class="media-card reveal-scale delay-3">
-          <div class="media-thumb-wrapper"><img src="ai-img-3.jpg" alt="Philosophyについて知る"></div>
+        <a href="Philosophy.html" class="media-card reveal-scale delay-3" id="philosophyHoloCard">
+          <div class="media-thumb-wrapper">
+            <div class="philosophy-holo-stage" id="philosophyHoloStage" role="img" aria-label="手をあごに当てて先を見通す哲学者のホログラムアニメーション">
+              <div class="philosophy-holo-inner">
+                <svg class="holo-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="holoRedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#FF4A3D" />
+                      <stop offset="48%" stop-color="#CE2121" />
+                      <stop offset="100%" stop-color="#5E0808" />
+                    </linearGradient>
+                    <linearGradient id="holoBlueGrad" x1="100%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#C9F1FF" />
+                      <stop offset="50%" stop-color="#9ADFF3" />
+                      <stop offset="100%" stop-color="#174D66" />
+                    </linearGradient>
+                    <linearGradient id="holoCoreGrad" x1="20%" y1="10%" x2="90%" y2="90%">
+                      <stop offset="0%" stop-color="#1a1a1f" />
+                      <stop offset="55%" stop-color="#0d0d12" />
+                      <stop offset="100%" stop-color="#040406" />
+                    </linearGradient>
+                    <filter id="holoGlow" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="2.2" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+
+                    <g id="philosopherSilhouette">
+                      <path d="M 78 300
+                               C 94 252, 118 228, 152 214
+                               C 162 206, 168 192, 164 176
+                               C 146 168, 134 150, 132 128
+                               C 129 94, 144 62, 174 44
+                               C 206 25, 248 26, 274 52
+                               C 286 64, 294 82, 294 98
+                               C 302 110, 308 124, 306 132
+                               C 302 138, 294 139, 294 146
+                               C 298 153, 300 160, 294 166
+                               C 291 169, 286 170, 286 175
+                               C 287 184, 284 195, 272 201
+                               C 262 206, 250 207, 240 206
+                               C 246 218, 246 232, 240 246
+                               C 256 256, 276 274, 286 300 Z" />
+                      <path d="M 218 82 C 242 78, 266 82, 284 96" fill="none" stroke-width="3.5" stroke-linecap="round" />
+                      <path d="M 244 102 C 258 98, 274 102, 286 112" fill="none" stroke-width="2.2" stroke-linecap="round" />
+                      <path d="M 196 106 C 186 112, 182 128, 188 144 C 194 156, 206 154, 208 140" fill="none" stroke-width="2.8" stroke-linecap="round" />
+                      <path d="M 152 84 C 166 72, 186 70, 202 82" fill="none" stroke-width="2.2" stroke-linecap="round" />
+                      <path d="M 142 108 C 156 96, 174 96, 188 106" fill="none" stroke-width="2.2" stroke-linecap="round" />
+                      <path d="M 138 134 C 152 124, 168 126, 180 136" fill="none" stroke-width="2" stroke-linecap="round" />
+                      <path d="M 264 202 C 276 206, 288 214, 294 226 C 282 232, 270 228, 258 220" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M 294 226 L 274 300" fill="none" stroke-width="3.5" stroke-linecap="round" />
+                      <path d="M 258 220 L 242 268" fill="none" stroke-width="2.2" stroke-linecap="round" />
+                    </g>
+                  </defs>
+
+                  <circle cx="280" cy="116" r="108" fill="url(#holoRedGrad)" opacity="0.16" />
+                  <circle cx="170" cy="150" r="120" fill="url(#holoBlueGrad)" opacity="0.12" />
+
+                  <g class="holo-layer-base" fill="url(#holoCoreGrad)" stroke="#2c2426" stroke-width="1.5">
+                    <use href="#philosopherSilhouette" />
+                  </g>
+
+                  <g class="holo-layer-red" fill="none" stroke="url(#holoRedGrad)" stroke-width="2.4" filter="url(#holoGlow)">
+                    <use href="#philosopherSilhouette" />
+                  </g>
+
+                  <g class="holo-layer-blue" fill="none" stroke="url(#holoBlueGrad)" stroke-width="1.9" filter="url(#holoGlow)">
+                    <use href="#philosopherSilhouette" />
+                  </g>
+
+                  <line x1="286" y1="108" x2="386" y2="88" stroke="#9ADFF3" stroke-width="1.1" opacity="0.45" />
+                  <line x1="288" y1="116" x2="394" y2="108" stroke="#CE2121" stroke-width="1.1" opacity="0.42" />
+                </svg>
+
+                <div class="holo-sheen"></div>
+                <div class="holo-scanlines"></div>
+              </div>
+            </div>
+          </div>
           <div class="media-text"><h3>Philosophyについて知る</h3><span>➔</span></div>
         </a>
       </div>
@@ -2138,201 +2369,4 @@
         const eased = easeInOutQuart(t);
         const offset = dashLen - (circum + dashLen) * eased;
         el.style.strokeDashoffset = offset.toFixed(2);
-        const fadeIn = clamp01(t / 0.14);
-        const fadeOut = clamp01((1 - t) / 0.18);
-        el.style.opacity = (Math.min(fadeIn, fadeOut) * 0.95).toFixed(3);
-      }
-
-      function renderFrame(elapsed) {
-        const morphT = easeInOutCubic(clamp01((elapsed - morphStart) / morphDur));
-        const currentPos = [];
-
-        for (let i = 0; i < N; i++) {
-          const line = getLineState(i);
-          const ring = getRingState(i);
-
-          const inT = easeOutCubic(clamp01((elapsed - nodeStarts[i]) / nodeDurs[i]));
-          const slideX = (line.x + 290) + (line.x - (line.x + 290)) * inT;
-          const x = slideX + (ring.x - line.x) * morphT;
-          const y = line.y + (ring.y - line.y) * morphT;
-          const rot = ring.rot * morphT;
-
-          currentPos.push({ x, y, rot });
-          nodes[i].setAttribute("transform", `translate(${x.toFixed(2)}, ${y.toFixed(2)}) rotate(${rot.toFixed(2)})`);
-          nodes[i].setAttribute("opacity", clamp01(inT * 2.2).toFixed(3));
-        }
-
-        for (let i = 0; i < N; i++) {
-          const a = currentPos[i];
-          const b = currentPos[(i + 1) % N];
-          const mx = (a.x + b.x) / 2;
-          const my = (a.y + b.y) / 2;
-          const ang = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
-
-          let linkOp = 0;
-          let linkScale = 0.6;
-          if (i < N - 1) {
-            const linkStart = nodeStarts[i + 1] + nodeDurs[i + 1] * 0.65;
-            const linkDur = Math.max(200, nodeDurs[i + 1] * 0.48);
-            const lt = easeOutCubic(clamp01((elapsed - linkStart) / linkDur));
-            linkOp = lt;
-            linkScale = 0.5 + 0.5 * lt;
-          } else {
-            const lt = easeOutCubic(clamp01((elapsed - closeLinkStart) / closeLinkDur));
-            linkOp = lt;
-            linkScale = 0.4 + 0.6 * lt;
-          }
-
-          links[i].setAttribute(
-            "transform",
-            `translate(${mx.toFixed(2)}, ${my.toFixed(2)}) rotate(${ang.toFixed(2)}) scale(${linkScale.toFixed(3)}, 1)`
-          );
-          links[i].setAttribute("opacity", linkOp.toFixed(3));
-        }
-
-        const blueT = clamp01((elapsed - orbitStart) / orbitDur);
-        const redT = clamp01((elapsed - (orbitStart + redLag)) / orbitDur);
-        updateOrbit(orbitBlue, blueCircum, blueDashLen, blueT);
-        updateOrbit(orbitRed, redCircum, redDashLen, redT);
-
-        return elapsed < orbitStart + redLag + orbitDur + 60;
-      }
-
-      let rafId = null;
-
-      function playMissionAnim() {
-        if (rafId) cancelAnimationFrame(rafId);
-
-        if (reduceMotion) {
-          renderFrame(99999);
-          return;
-        }
-
-        const startTime = performance.now();
-        function tick(now) {
-          const keepGoing = renderFrame(now - startTime);
-          if (keepGoing) {
-            rafId = requestAnimationFrame(tick);
-          } else {
-            rafId = null;
-          }
-        }
-        rafId = requestAnimationFrame(tick);
-      }
-
-      renderFrame(0);
-
-      const missionObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            playMissionAnim();
-            missionObserver.unobserve(wrapper);
-          }
-        });
-      }, { threshold: 0.3 });
-
-      missionObserver.observe(wrapper);
-
-      wrapper.addEventListener("mouseenter", playMissionAnim);
-      wrapper.addEventListener("click", playMissionAnim);
-    })();
-
-    /* 9. News and Stories：クリアな6色の細い帯が滑らかに交絡して流れるアニメーション */
-    (function () {
-      const svg = document.getElementById("interwovenSvg");
-      if (!svg) return;
-
-      const svgNS = "http://www.w3.org/2000/svg";
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      const bands = [
-        { color: "#F7D44C", amp: 13, freq: 1.5, speed: 3.1, phase: 0.0, width: 2.8 },
-        { color: "#BA9DF5", amp: 11, freq: 1.8, speed: 2.6, phase: 1.1, width: 2.6 },
-        { color: "#6DC9F7", amp: 14, freq: 1.4, speed: 3.5, phase: 2.2, width: 3.0 },
-        { color: "#F58FB1", amp: 12, freq: 1.7, speed: 2.8, phase: 3.3, width: 2.7 },
-        { color: "#69D6A3", amp: 10, freq: 1.9, speed: 3.3, phase: 4.4, width: 2.6 },
-        { color: "#F9B07C", amp: 13, freq: 1.6, speed: 2.9, phase: 5.3, width: 2.8 }
-      ];
-
-      const WIDTH = 600;
-      const MID_Y = 28;
-      const SEGMENTS = 80;
-
-      const paths = bands.map(b => {
-        const p = document.createElementNS(svgNS, "path");
-        p.setAttribute("class", "interwoven-band");
-        p.setAttribute("stroke", b.color);
-        p.setAttribute("stroke-width", b.width);
-        svg.appendChild(p);
-        return p;
-      });
-
-      function render(tSec) {
-        bands.forEach((b, idx) => {
-          let d = "";
-          for (let i = 0; i <= SEGMENTS; i++) {
-            const u = i / SEGMENTS;
-            const x = u * WIDTH;
-            const env = Math.sin(u * Math.PI);
-            const y = MID_Y + Math.sin(u * Math.PI * 2 * b.freq - tSec * b.speed + b.phase) * b.amp * env;
-            d += (i === 0 ? "M " : " L ") + x.toFixed(1) + " " + y.toFixed(2);
-          }
-          paths[idx].setAttribute("d", d);
-        });
-      }
-
-      render(0);
-      if (reduceMotion) return;
-
-      const start = performance.now();
-      function tick(now) {
-        render((now - start) / 1000);
-        requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    })();
-
-    /* 10. Apple風スクロール連動（ヘッダーすりガラス化 ＆ 視差パララックス） */
-    (function () {
-      const header = document.getElementById("siteHeader");
-      const ribbonCanvas = document.querySelector(".global-ribbon-canvas");
-      const parallaxEls = document.querySelectorAll("[data-parallax]");
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let ticking = false;
-
-      function updateOnScroll() {
-        const scrollY = window.scrollY || window.pageYOffset;
-
-        if (header) {
-          header.classList.toggle("scrolled", scrollY > 40);
-        }
-
-        if (!reduceMotion) {
-          if (ribbonCanvas) {
-            ribbonCanvas.style.setProperty("--ribbon-parallax", (scrollY * -0.045).toFixed(2) + "px");
-          }
-
-          const vh = window.innerHeight;
-          parallaxEls.forEach(el => {
-            if (!el.classList.contains("is-visible")) return;
-            const speed = parseFloat(el.dataset.parallax || "0");
-            const rect = el.getBoundingClientRect();
-            const offset = (rect.top + rect.height / 2 - vh / 2) * speed;
-            el.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
-          });
-        }
-        ticking = false;
-      }
-
-      window.addEventListener("scroll", () => {
-        if (!ticking) {
-          window.requestAnimationFrame(updateOnScroll);
-          ticking = true;
-        }
-      }, { passive: true });
-
-      updateOnScroll();
-    })();
-  </script>
-</body>
-</html>
+        const fadeIn = clamp01(t /
