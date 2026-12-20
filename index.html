@@ -1030,25 +1030,43 @@
       transform: translateX(5px);
     }
 
-    /* ③ Philosophyカード：acepe.風 哲学者ホログラムアニメーション */
+    /* ③ Philosophyカード：左に静止テキスト「Philosophy」、右に哲学者ホログラムアニメーション */
     .philosophy-holo-stage {
       position: relative;
       width: 100%;
       height: 100%;
-      background: radial-gradient(circle at 65% 38%, #1d1214 0%, #090b10 58%, #040507 100%);
+      background: #070809;
       overflow: hidden;
       perspective: 900px;
       isolation: isolate;
     }
 
-    .philosophy-holo-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
+    /* 左側の静止テキスト（アニメーションなし） */
+    .philosophy-static-title {
+      position: absolute;
+      left: 6%;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      margin: 0;
+      color: #ffffff;
+      font-family: "Times New Roman", "Yu Mincho", "Noto Serif JP", serif;
+      font-size: clamp(22px, 2.3vw, 31px);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    /* 右側の哲学者ホログラム専用レイヤー（ここにだけチルト・色収差・光沢をかける） */
+    .philosophy-holo-portrait-wrap {
+      position: absolute;
+      inset: 0;
       transform-style: preserve-3d;
       transform: rotateX(var(--holo-rx, 0deg)) rotateY(var(--holo-ry, 0deg));
       transition: transform 0.25s var(--apple-ease);
       will-change: transform;
+      z-index: 2;
     }
 
     .holo-svg {
@@ -1061,66 +1079,67 @@
 
     .holo-layer-red {
       mix-blend-mode: screen;
-      opacity: 0.78;
-      transform: translate3d(var(--holo-shift-x, -3px), var(--holo-shift-y, -1px), 0);
+      opacity: 0.62;
+      transform: translate3d(var(--holo-shift-x, -2.2px), var(--holo-shift-y, -0.8px), 0);
       transition: transform 0.2s ease-out;
     }
 
     .holo-layer-blue {
       mix-blend-mode: screen;
-      opacity: 0.72;
-      transform: translate3d(calc(var(--holo-shift-x, -3px) * -1), calc(var(--holo-shift-y, -1px) * -1), 0);
+      opacity: 0.56;
+      transform: translate3d(calc(var(--holo-shift-x, -2.2px) * -1), calc(var(--holo-shift-y, -0.8px) * -1), 0);
       transition: transform 0.2s ease-out;
-    }
-
-    .holo-layer-base {
-      opacity: 0.96;
     }
 
     .holo-sheen {
       position: absolute;
-      inset: -20%;
+      inset: 0;
+      left: 38%;
       pointer-events: none;
+      z-index: 3;
       background:
         radial-gradient(
-          circle at var(--holo-gx, 55%) var(--holo-gy, 40%),
-          rgba(154, 223, 243, 0.42) 0%,
-          rgba(206, 33, 33, 0.28) 28%,
-          rgba(255, 255, 255, 0.14) 42%,
-          transparent 68%
+          circle at var(--holo-gx, 65%) var(--holo-gy, 42%),
+          rgba(154, 223, 243, 0.34) 0%,
+          rgba(206, 33, 33, 0.26) 34%,
+          transparent 70%
         ),
         linear-gradient(
-          125deg,
-          transparent 20%,
-          rgba(154, 223, 243, 0.18) 38%,
-          rgba(255, 255, 255, 0.22) 50%,
-          rgba(206, 33, 33, 0.22) 62%,
-          transparent 80%
+          120deg,
+          transparent 22%,
+          rgba(154, 223, 243, 0.16) 40%,
+          rgba(255, 255, 255, 0.18) 50%,
+          rgba(206, 33, 33, 0.18) 60%,
+          transparent 78%
         );
       background-position: var(--holo-bg-x, 50%) var(--holo-bg-y, 50%);
-      background-size: 160% 160%;
+      background-size: 165% 165%;
       mix-blend-mode: color-dodge;
-      opacity: 0.55;
+      opacity: 0.48;
       transition: opacity 0.35s ease;
     }
 
     .media-card:hover .holo-sheen {
-      opacity: 0.92;
+      opacity: 0.88;
     }
 
     .holo-scanlines {
       position: absolute;
       inset: 0;
+      left: 38%;
       pointer-events: none;
+      z-index: 4;
       background: repeating-linear-gradient(
         to bottom,
-        rgba(255, 255, 255, 0.045) 0px,
-        rgba(255, 255, 255, 0.045) 1px,
+        rgba(255, 255, 255, 0.04) 0px,
+        rgba(255, 255, 255, 0.04) 1px,
         transparent 1px,
         transparent 4px
       );
-      opacity: 0.55;
+      opacity: 0.5;
       animation: holoScanMove 7s linear infinite;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 28%, #000 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 28%, #000 100%);
     }
 
     @keyframes holoScanMove {
@@ -1277,7 +1296,7 @@
         transition: none !important;
       }
       .global-ribbon-canvas,
-      .philosophy-holo-inner,
+      .philosophy-holo-portrait-wrap,
       .holo-layer-red,
       .holo-layer-blue {
         transform: none !important;
@@ -1809,78 +1828,144 @@
         </a>
         <a href="Philosophy.html" class="media-card reveal-scale delay-3" id="philosophyHoloCard">
           <div class="media-thumb-wrapper">
-            <div class="philosophy-holo-stage" id="philosophyHoloStage" role="img" aria-label="手をあごに当てて先を見通す哲学者のホログラムアニメーション">
-              <div class="philosophy-holo-inner">
-                <svg class="holo-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+            <div class="philosophy-holo-stage" id="philosophyHoloStage" role="img" aria-label="Philosophyと手をあごに添えた哲学者のホログラム肖像画">
+              <!-- 左側の文字：アニメーションなし -->
+              <span class="philosophy-static-title">Philosophy</span>
+
+              <!-- 右側の肖像画のみホログラム＆アニメーション -->
+              <div class="philosophy-holo-portrait-wrap">
+                <svg class="holo-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
                   <defs>
-                    <linearGradient id="holoRedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#FF4A3D" />
-                      <stop offset="48%" stop-color="#CE2121" />
-                      <stop offset="100%" stop-color="#5E0808" />
+                    <linearGradient id="philoFaceSplit" x1="20%" y1="45%" x2="88%" y2="42%">
+                      <stop offset="0%" stop-color="#6CB9CD" />
+                      <stop offset="32%" stop-color="#85CFE0" />
+                      <stop offset="50%" stop-color="#1E3036" />
+                      <stop offset="72%" stop-color="#8F141A" />
+                      <stop offset="100%" stop-color="#CE2121" />
                     </linearGradient>
-                    <linearGradient id="holoBlueGrad" x1="100%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stop-color="#C9F1FF" />
-                      <stop offset="50%" stop-color="#9ADFF3" />
-                      <stop offset="100%" stop-color="#174D66" />
+                    <linearGradient id="philoCoatGrad" x1="15%" y1="30%" x2="90%" y2="75%">
+                      <stop offset="0%" stop-color="#13191D" />
+                      <stop offset="42%" stop-color="#274049" />
+                      <stop offset="70%" stop-color="#111216" />
+                      <stop offset="100%" stop-color="#3E090C" />
                     </linearGradient>
-                    <linearGradient id="holoCoreGrad" x1="20%" y1="10%" x2="90%" y2="90%">
-                      <stop offset="0%" stop-color="#1a1a1f" />
-                      <stop offset="55%" stop-color="#0d0d12" />
-                      <stop offset="100%" stop-color="#040406" />
+                    <linearGradient id="philoHandGrad" x1="0%" y1="20%" x2="100%" y2="80%">
+                      <stop offset="0%" stop-color="#9ADFF3" />
+                      <stop offset="55%" stop-color="#538D9D" />
+                      <stop offset="100%" stop-color="#1A262B" />
+                    </linearGradient>
+                    <radialGradient id="philoRedRim" cx="84%" cy="54%" r="36%">
+                      <stop offset="0%" stop-color="#CE2121" stop-opacity="0.72" />
+                      <stop offset="48%" stop-color="#8E0E12" stop-opacity="0.34" />
+                      <stop offset="100%" stop-color="#070809" stop-opacity="0" />
+                    </radialGradient>
+                    <radialGradient id="philoBlueGlow" cx="62%" cy="46%" r="28%">
+                      <stop offset="0%" stop-color="#9ADFF3" stop-opacity="0.28" />
+                      <stop offset="100%" stop-color="#070809" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="philoRedLineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#FF5A4E" />
+                      <stop offset="100%" stop-color="#CE2121" />
+                    </linearGradient>
+                    <linearGradient id="philoBlueLineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#D4F5FF" />
+                      <stop offset="100%" stop-color="#9ADFF3" />
                     </linearGradient>
                     <filter id="holoGlow" x="-20%" y="-20%" width="140%" height="140%">
-                      <feGaussianBlur stdDeviation="2.2" result="blur" />
+                      <feGaussianBlur stdDeviation="1.4" result="blur" />
                       <feMerge>
                         <feMergeNode in="blur" />
                         <feMergeNode in="SourceGraphic" />
                       </feMerge>
                     </filter>
 
-                    <g id="philosopherSilhouette">
-                      <path d="M 78 300
-                               C 94 252, 118 228, 152 214
-                               C 162 206, 168 192, 164 176
-                               C 146 168, 134 150, 132 128
-                               C 129 94, 144 62, 174 44
-                               C 206 25, 248 26, 274 52
-                               C 286 64, 294 82, 294 98
-                               C 302 110, 308 124, 306 132
-                               C 302 138, 294 139, 294 146
-                               C 298 153, 300 160, 294 166
-                               C 291 169, 286 170, 286 175
-                               C 287 184, 284 195, 272 201
-                               C 262 206, 250 207, 240 206
-                               C 246 218, 246 232, 240 246
-                               C 256 256, 276 274, 286 300 Z" />
-                      <path d="M 218 82 C 242 78, 266 82, 284 96" fill="none" stroke-width="3.5" stroke-linecap="round" />
-                      <path d="M 244 102 C 258 98, 274 102, 286 112" fill="none" stroke-width="2.2" stroke-linecap="round" />
-                      <path d="M 196 106 C 186 112, 182 128, 188 144 C 194 156, 206 154, 208 140" fill="none" stroke-width="2.8" stroke-linecap="round" />
-                      <path d="M 152 84 C 166 72, 186 70, 202 82" fill="none" stroke-width="2.2" stroke-linecap="round" />
-                      <path d="M 142 108 C 156 96, 174 96, 188 106" fill="none" stroke-width="2.2" stroke-linecap="round" />
-                      <path d="M 138 134 C 152 124, 168 126, 180 136" fill="none" stroke-width="2" stroke-linecap="round" />
-                      <path d="M 264 202 C 276 206, 288 214, 294 226 C 282 232, 270 228, 258 220" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                      <path d="M 294 226 L 274 300" fill="none" stroke-width="3.5" stroke-linecap="round" />
-                      <path d="M 258 220 L 242 268" fill="none" stroke-width="2.2" stroke-linecap="round" />
+                    <!-- 正面を向く哲学者の輪郭＆彫り線 -->
+                    <g id="philoPortraitLines">
+                      <!-- 頭部の輪郭・髪 -->
+                      <path d="M 243 108 C 236 90, 238 66, 252 52 C 268 37, 294 34, 314 42 C 334 50, 344 70, 342 94 C 340 104, 336 112, 334 118" fill="none" stroke-width="1.6" />
+                      <path d="M 248 64 C 266 56, 294 56, 326 66" fill="none" stroke-width="1.1" />
+                      <path d="M 242 82 C 260 72, 286 68, 320 76" fill="none" stroke-width="1.1" />
+                      <path d="M 254 50 C 262 62, 272 68, 284 68" fill="none" stroke-width="1" />
+                      <path d="M 284 42 C 292 54, 302 62, 314 66" fill="none" stroke-width="1" />
+                      <!-- 顔の輪郭 -->
+                      <path d="M 246 108 C 240 108, 237 118, 240 130 C 242 138, 246 142, 251 142" fill="none" stroke-width="1.6" />
+                      <path d="M 332 106 C 338 108, 341 118, 338 130 C 336 138, 332 142, 327 142" fill="none" stroke-width="1.6" />
+                      <path d="M 248 118 C 250 144, 258 168, 272 182 C 282 190, 296 190, 306 182 C 320 168, 328 144, 330 116" fill="none" stroke-width="1.8" />
+                      <!-- 眉・目・鼻・口 -->
+                      <path d="M 256 102 C 264 97, 275 97, 283 102" fill="none" stroke-width="2.2" stroke-linecap="round" />
+                      <path d="M 297 102 C 305 97, 316 97, 324 102" fill="none" stroke-width="2.2" stroke-linecap="round" />
+                      <path d="M 260 113 C 267 106, 277 106, 282 113 C 276 119, 266 119, 260 113 Z" fill="none" stroke-width="1.4" />
+                      <path d="M 298 113 C 304 106, 314 106, 320 113 C 314 119, 304 119, 298 113 Z" fill="none" stroke-width="1.4" />
+                      <path d="M 290 104 L 286 136 C 284 142, 286 146, 290 146 C 294 146, 296 142, 294 136" fill="none" stroke-width="1.5" stroke-linecap="round" />
+                      <path d="M 272 158 C 282 154, 298 154, 308 158" fill="none" stroke-width="1.6" stroke-linecap="round" />
+                      <path d="M 276 164 C 284 168, 296 168, 304 164" fill="none" stroke-width="1.2" stroke-linecap="round" />
+                      <!-- 額と頬の彫り線 -->
+                      <path d="M 262 84 Q 290 79 318 85" fill="none" stroke-width="1" />
+                      <path d="M 266 91 Q 290 86 314 91" fill="none" stroke-width="0.9" />
+                      <path d="M 255 128 C 262 134, 268 144, 274 152" fill="none" stroke-width="1.1" />
+                      <path d="M 325 128 C 318 134, 312 144, 306 152" fill="none" stroke-width="1.1" />
+                      <path d="M 258 148 L 274 176" fill="none" stroke-width="1.2" />
+                      <path d="M 322 148 L 306 176" fill="none" stroke-width="1.2" />
+                      <!-- 肩・ドレープ・あごに添える手／腕 -->
+                      <path d="M 164 300 C 172 252, 200 228, 240 218 L 258 190" fill="none" stroke-width="1.8" />
+                      <path d="M 322 190 L 338 218 C 368 232, 386 258, 392 300" fill="none" stroke-width="1.8" />
+                      <path d="M 284 188 C 288 184, 302 184, 306 190 L 310 216 C 306 222, 294 224, 286 220 C 282 214, 282 194, 284 188 Z" fill="none" stroke-width="1.6" />
+                      <path d="M 286 196 L 306 198 M 286 204 L 306 206 M 287 212 L 305 213" fill="none" stroke-width="1" />
+                      <path d="M 304 218 L 348 300 M 316 210 L 372 300" fill="none" stroke-width="1.6" />
                     </g>
                   </defs>
 
-                  <circle cx="280" cy="116" r="108" fill="url(#holoRedGrad)" opacity="0.16" />
-                  <circle cx="170" cy="150" r="120" fill="url(#holoBlueGrad)" opacity="0.12" />
+                  <!-- 右側の赤リムライト＆左側の淡いブルーグロー -->
+                  <rect x="0" y="0" width="400" height="300" fill="#070809" />
+                  <rect x="160" y="0" width="240" height="300" fill="url(#philoRedRim)" />
+                  <rect x="160" y="0" width="240" height="300" fill="url(#philoBlueGlow)" />
 
-                  <g class="holo-layer-base" fill="url(#holoCoreGrad)" stroke="#2c2426" stroke-width="1.5">
-                    <use href="#philosopherSilhouette" />
+                  <!-- 肩〜胴体の塗り -->
+                  <path d="M 164 300 C 172 252, 200 228, 240 218 L 258 184 L 322 184 L 338 218 C 368 232, 386 258, 392 300 Z"
+                        fill="url(#philoCoatGrad)" />
+                  <path d="M 176 300 C 192 266, 224 252, 268 260 C 244 268, 212 280, 194 300 Z"
+                        fill="#7BC8DB" opacity="0.28" />
+                  <path d="M 188 268 C 216 244, 252 240, 276 248" fill="none" stroke="#8AD0E3" stroke-width="4.5" opacity="0.22" />
+
+                  <!-- 顔・首のベース塗り（左ブルー／右レッドの陰影） -->
+                  <path d="M 264 176 L 316 176 L 322 224 L 258 224 Z" fill="url(#philoFaceSplit)" opacity="0.88" />
+                  <path d="M 248 110 C 244 82, 254 52, 290 48 C 324 46, 336 78, 332 110 C 330 144, 320 170, 304 184 C 294 192, 286 192, 274 184 C 258 170, 250 144, 248 110 Z"
+                        fill="url(#philoFaceSplit)" />
+                  <!-- 耳 -->
+                  <path d="M 246 108 C 239 108, 237 120, 240 132 C 242 138, 246 142, 251 142 Z" fill="#4B8B9C" />
+                  <path d="M 332 106 C 339 108, 341 120, 338 132 C 336 138, 332 142, 327 142 Z" fill="#9A1217" />
+                  <!-- 髪 -->
+                  <path d="M 242 108 C 234 86, 238 58, 254 46 C 272 34, 302 32, 322 44 C 340 56, 346 82, 336 108 C 330 88, 316 74, 290 74 C 266 74, 250 88, 242 108 Z"
+                        fill="#141418" />
+                  <path d="M 304 42 C 328 50, 342 74, 336 108 C 326 84, 314 74, 298 72 Z" fill="#8C1116" opacity="0.52" />
+
+                  <!-- 左右で色味の異なる目 -->
+                  <path d="M 260 113 C 267 106, 277 106, 282 113 C 276 119, 266 119, 260 113 Z" fill="#D2F2FC" />
+                  <circle cx="271" cy="113" r="3.6" fill="#204D5C" />
+                  <circle cx="271" cy="113" r="1.6" fill="#060809" />
+                  <path d="M 298 113 C 304 106, 314 106, 320 113 C 314 119, 304 119, 298 113 Z" fill="#FF3A30" />
+                  <circle cx="309" cy="113" r="3.6" fill="#70090C" />
+                  <circle cx="309" cy="113" r="1.6" fill="#090303" />
+
+                  <!-- あごに添える手と前腕 -->
+                  <path d="M 304 218 L 348 300 L 372 300 L 316 210 Z" fill="url(#philoHandGrad)" />
+                  <path d="M 284 188 C 288 184, 302 184, 306 190 L 310 216 C 306 222, 294 224, 286 220 C 282 214, 282 194, 284 188 Z"
+                        fill="url(#philoHandGrad)" />
+
+                  <!-- ベース輪郭線 -->
+                  <g stroke="#0c0e11" opacity="0.88">
+                    <use href="#philoPortraitLines" />
                   </g>
 
-                  <g class="holo-layer-red" fill="none" stroke="url(#holoRedGrad)" stroke-width="2.4" filter="url(#holoGlow)">
-                    <use href="#philosopherSilhouette" />
+                  <!-- ホログラム・レッド色収差レイヤー -->
+                  <g class="holo-layer-red" stroke="url(#philoRedLineGrad)" filter="url(#holoGlow)">
+                    <use href="#philoPortraitLines" />
                   </g>
 
-                  <g class="holo-layer-blue" fill="none" stroke="url(#holoBlueGrad)" stroke-width="1.9" filter="url(#holoGlow)">
-                    <use href="#philosopherSilhouette" />
+                  <!-- ホログラム・ブルー色収差レイヤー -->
+                  <g class="holo-layer-blue" stroke="url(#philoBlueLineGrad)" filter="url(#holoGlow)">
+                    <use href="#philoPortraitLines" />
                   </g>
-
-                  <line x1="286" y1="108" x2="386" y2="88" stroke="#9ADFF3" stroke-width="1.1" opacity="0.45" />
-                  <line x1="288" y1="116" x2="394" y2="108" stroke="#CE2121" stroke-width="1.1" opacity="0.42" />
                 </svg>
 
                 <div class="holo-sheen"></div>
