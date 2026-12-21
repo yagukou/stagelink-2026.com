@@ -1192,6 +1192,34 @@
       100% { background-position: 0 40px; }
     }
 
+    /* Philosophyカード上のテキスト配置：of（役者頭上）/ Stage Link.（役者足元） */
+    .philosophy-stage-text {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      margin: 0;
+      color: #FFFFFF;
+      font-family: "Times New Roman", "Yu Mincho", "游明朝", "Noto Serif JP", serif;
+      font-weight: 400;
+      white-space: nowrap;
+      pointer-events: none;
+      line-height: 1;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    }
+
+    .philosophy-stage-of {
+      top: 30%;
+      font-size: clamp(16px, 1.5vw, 22px);
+      letter-spacing: 0.06em;
+    }
+
+    .philosophy-stage-link {
+      top: 78%;
+      font-size: clamp(20px, 2vw, 28px);
+      letter-spacing: 0.03em;
+    }
+
     /* ==========================================================================
        9. 05 — FOOTER（太い2色の帯が大きく交差・展開するデザイン）
        ========================================================================== */
@@ -1873,7 +1901,7 @@
         </a>
         <a href="Philosophy.html" class="media-card reveal-scale delay-3" id="philosophyHoloCard">
           <div class="media-thumb-wrapper">
-            <div class="philosophy-holo-stage" id="philosophyHoloStage" role="img" aria-label="スポットライトの当たる2人の役者が立つステージのホログラムアニメーション">
+            <div class="philosophy-holo-stage" id="philosophyHoloStage" role="img" aria-label="Philosophy of Stage Link. とスポットライトの当たる2人の役者が立つステージのホログラムアニメーション">
               <div class="philosophy-holo-portrait-wrap">
                 <img src="ai-img-3.jpg" alt="" class="philosophy-holo-img" />
                 <img src="ai-img-3.jpg" alt="" aria-hidden="true" class="philosophy-holo-img philosophy-holo-img--red" />
@@ -1881,6 +1909,8 @@
                 <div class="holo-sheen"></div>
                 <div class="holo-scanlines"></div>
               </div>
+              <span class="philosophy-stage-text philosophy-stage-of">of</span>
+              <span class="philosophy-stage-text philosophy-stage-link">Stage Link.</span>
             </div>
           </div>
           <div class="media-text"><h3>Philosophyについて知る</h3><span>➔</span></div>
