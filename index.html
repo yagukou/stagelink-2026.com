@@ -751,7 +751,7 @@
     }
 
     /* ==========================================================================
-       6. 共通セクション見出し（News and Stories 交絡するクリアな6色の帯アニメーション）
+       6. 共通セクション見出し（News and Stories：モノクロ・ベースライン統一・密着ボックス）
        ========================================================================== */
     .section-head {
       text-align: center;
@@ -777,51 +777,99 @@
       letter-spacing: 2px;
     }
 
-    /* ① N：Stage Linkレッド塗りの四角＋白抜き文字 */
+    /* News and Stories 共通ラッパー：全要素の下端を1つの軸に揃える */
+    .ns-brand {
+      display: inline-flex;
+      align-items: flex-end;
+      line-height: 1;
+      vertical-align: middle;
+    }
+
+    .ns-tail {
+      display: inline-block;
+      line-height: 0.88;
+      padding-bottom: 0.04em;
+    }
+
+    .ns-space {
+      display: inline-block;
+      width: 0.3em;
+    }
+
+    /* N：黒塗りボックス＋白の極太N（上下すき間なし） */
     .news-accent-n {
       display: inline-flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      background-color: var(--sl-red);
-      color: #ffffff;
+      background-color: #1C1B1A;
+      color: #FFFFFF;
+      border: 2px solid #1C1B1A;
+      font-family: "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
       font-weight: 900;
-      line-height: 1;
-      padding: 0.12em 0.2em;
+      font-size: 1.24em;
+      line-height: 0.72;
+      padding: 0 0.07em;
       margin-right: 0.06em;
-      border: 2px solid var(--sl-red);
-      vertical-align: baseline;
+      overflow: hidden;
+      box-sizing: border-box;
+      letter-spacing: 0;
     }
 
-    /* ① S：文字・外枠ともにStage Linkブルー */
+    /* S：白抜きボックス（黒枠）＋黒の極太S（上下すき間なし） */
     .news-accent-s {
       display: inline-flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      background-color: transparent;
-      color: var(--sl-blue);
+      background-color: #FFFFFF;
+      color: #1C1B1A;
+      border: 2px solid #1C1B1A;
+      font-family: "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
       font-weight: 900;
-      line-height: 1;
-      padding: 0.12em 0.2em;
+      font-size: 1.24em;
+      line-height: 0.72;
+      padding: 0 0.07em;
       margin-right: 0.06em;
-      border: 2px solid var(--sl-blue);
-      vertical-align: baseline;
+      overflow: hidden;
+      box-sizing: border-box;
+      letter-spacing: 0;
     }
 
-    /* ヘッダー・ドロワー用のコンパクトサイズ */
+    /* ヘッダー・ドロワー用のサイズ調整 */
     .header-nav .news-accent-n,
     .header-nav .news-accent-s,
     #global-dropdown .news-accent-n,
     #global-dropdown .news-accent-s {
-      padding: 0.12em 0.24em;
       border-width: 1.5px;
-      font-size: 0.92em;
+      font-size: 1.18em;
+      line-height: 0.74;
+      padding: 0 0.08em;
     }
 
-    /* ② News and Stories 見出しリンク */
+    .header-nav .ns-tail,
+    #global-dropdown .ns-tail {
+      line-height: 0.92;
+      padding-bottom: 0.05em;
+    }
+
+    /* ドロワーメニュー（暗背景）での白黒コントラスト調整 */
+    #global-dropdown .news-accent-n {
+      background-color: #FFFFFF;
+      color: #1C1B1A;
+      border-color: #FFFFFF;
+    }
+
+    #global-dropdown .news-accent-s {
+      background-color: transparent;
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+
+    /* News and Stories 見出しリンク */
     .news-heading-link {
       color: inherit;
       text-decoration: none;
-      display: inline-block;
+      display: inline-flex;
+      align-items: flex-end;
       transition: opacity 0.3s var(--apple-ease);
     }
 
@@ -1030,7 +1078,7 @@
       transform: translateX(5px);
     }
 
-    /* ③ Philosophyカード：貼り付け画像をそのまま使用したホログラム＆アニメーション */
+    /* Philosophyカード：貼り付け画像をそのまま使用したホログラム＆アニメーション */
     .philosophy-holo-stage {
       position: relative;
       width: 100%;
@@ -1041,7 +1089,6 @@
       isolation: isolate;
     }
 
-    /* ステージ上（役者2人の足元付近）に配置する静止テキスト */
     .philosophy-static-title {
       position: absolute;
       left: 50%;
@@ -1060,7 +1107,6 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
     }
 
-    /* 画像＋ホログラムレイヤーの3Dチルト用コンテナ */
     .philosophy-holo-portrait-wrap {
       position: absolute;
       inset: 0;
@@ -1086,7 +1132,6 @@
       transform: none;
     }
 
-    /* ホログラムの色収差シフト用レイヤー（絵そのものは変えず赤・青の揺らぎだけ添加） */
     .philosophy-holo-img--red {
       mix-blend-mode: screen;
       opacity: 0.26;
@@ -1113,7 +1158,6 @@
       transform: translate3d(calc(var(--holo-shift-x, -3px) * -1), calc(var(--holo-shift-y, -1px) * -1), 0);
     }
 
-    /* カーソル・スクロール連動の光沢シマー */
     .holo-sheen {
       position: absolute;
       inset: 0;
@@ -1145,7 +1189,6 @@
       opacity: 0.85;
     }
 
-    /* 動く走査線オーバーレイ */
     .holo-scanlines {
       position: absolute;
       inset: 0;
@@ -1520,7 +1563,7 @@
     <a href="what.html">・企画紹介</a>
     <a href="Participant.html">・ビラネット</a>
     <a href="Schedule.html">・スケジュール</a>
-    <a href="news.html">・<span class="news-accent-n">N</span>ews and <span class="news-accent-s">S</span>tories</a>
+    <a href="news.html">・<span class="ns-brand"><span class="news-accent-n">N</span><span class="ns-tail">ews</span><span class="ns-space"></span><span class="ns-tail">and</span><span class="ns-space"></span><span class="news-accent-s">S</span><span class="ns-tail">tories</span></span></a>
     <a href="member.html">・メンバー</a>
     <a href="Inquiry.html">・お問い合わせ</a>
   </nav>
@@ -1628,7 +1671,7 @@
         <a href="Philosophy.html">Stage Linkについて</a>
         <a href="what.html">活動紹介</a>
         <a href="Participant.html">ビラネット</a>
-        <a href="news.html"><span class="news-accent-n">N</span>ews and <span class="news-accent-s">S</span>tories</a>
+        <a href="news.html"><span class="ns-brand"><span class="news-accent-n">N</span><span class="ns-tail">ews</span><span class="ns-space"></span><span class="ns-tail">and</span><span class="ns-space"></span><span class="news-accent-s">S</span><span class="ns-tail">tories</span></span></a>
         <a href="member.html">メンバー</a>
         <a href="Inquiry.html">お問い合わせ</a>
       </nav>
@@ -1810,13 +1853,13 @@
     </section>
 
     <!-- ======================================================================
-         04 — NEWS AND STORIES（N赤四角白文字・S青枠青文字＋クリア6色交絡波）
+         04 — NEWS AND STORIES（モノクロ・ベースライン統一・密着ボックス＋クリア6色交絡波）
          ====================================================================== -->
     <section class="news-section">
       <div class="section-head reveal">
         <h2>
           <a href="news.html" class="news-heading-link">
-            <span class="news-accent-n">N</span>ews and <span class="news-accent-s">S</span>tories
+            <span class="ns-brand"><span class="news-accent-n">N</span><span class="ns-tail">ews</span><span class="ns-space"></span><span class="ns-tail">and</span><span class="ns-space"></span><span class="news-accent-s">S</span><span class="ns-tail">tories</span></span>
           </a>
         </h2>
         <div class="interwoven-divider" aria-hidden="true">
@@ -1849,10 +1892,8 @@
         <a href="Philosophy.html" class="media-card reveal-scale delay-3" id="philosophyHoloCard">
           <div class="media-thumb-wrapper">
             <div class="philosophy-holo-stage" id="philosophyHoloStage" role="img" aria-label="Philosophyとスポットライトの当たる2人の役者が立つステージのホログラムアニメーション">
-              <!-- ステージ上（役者2人の足元付近）の静止テキスト -->
               <span class="philosophy-static-title">Philosophy</span>
 
-              <!-- 貼り付け画像をそのまま表示＋ホログラム＆3Dチルト -->
               <div class="philosophy-holo-portrait-wrap">
                 <img src="ai-img-3.jpg" alt="" class="philosophy-holo-img" />
                 <img src="ai-img-3.jpg" alt="" aria-hidden="true" class="philosophy-holo-img philosophy-holo-img--red" />
