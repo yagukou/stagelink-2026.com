@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google" content="notranslate">
-    <title>Stage Link - News &amp; Stories</title>
+    <title>Stage Link - News and Stories</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
     
     <style>
       :root {
@@ -20,6 +20,12 @@
         --rule-line: rgba(141, 48, 67, 0.12);
         --border-paper: #e6e1d6;
         --font-tazugane: "Tazugane Gothic", "たづがね角ゴシック", "TazuganeGothicStdN-Regular", "TazuganeGothicStdN-Bold", "Tazugane Gothic StdN", "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+
+        /* News and Stories 共通カラー変数 */
+        --sl-blue: #9ADFF3;
+        --sl-red: #CE2121;
+        --text-ink: #1C1B1A;
+        --apple-ease: cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       body {
@@ -62,35 +68,163 @@
       }
       .page-title-box {
         display: inline-block;
+        max-width: 100%;
       }
       .page-title {
         font-family: var(--font-tazugane);
         font-size: 32px;
         font-weight: 700;
-        margin: 0 0 10px 0;
+        margin: 0 0 6px 0;
         color: #1a1918;
         letter-spacing: 0.04em;
-        line-height: 1.2;
+        line-height: 1.25;
+        display: flex;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: 0.18em;
       }
 
-      /* Stage Link - News & Stories 下のパステル6色均等ライン */
-      .title-pastel-line {
-        display: flex;
-        width: 100%;
-        height: 9px;
-        border-radius: 999px;
+      /* --- News and Stories 共通ラッパー：全要素の下端を1つの軸に揃える --- */
+      .ns-brand {
+        display: inline-flex;
+        align-items: flex-end;
+        line-height: 1;
+        vertical-align: middle;
+      }
+
+      .ns-tail {
+        display: inline-block;
+        line-height: 0.88;
+        padding-bottom: 0.04em;
+      }
+
+      .ns-space {
+        display: inline-block;
+        width: 0.3em;
+      }
+
+      /* N：Stage Linkレッド塗りボックス＋白の極太N（上下すき間なし） */
+      .news-accent-n {
+        display: inline-flex;
+        align-items: flex-end;
+        justify-content: center;
+        background-color: var(--sl-red);
+        color: #FFFFFF;
+        border: 2px solid var(--sl-red);
+        font-family: "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
+        font-weight: 900;
+        font-size: 1.24em;
+        line-height: 0.72;
+        padding: 0 0.07em;
+        margin-right: 0.06em;
         overflow: hidden;
+        box-sizing: border-box;
+        letter-spacing: 0;
       }
-      .title-pastel-line span {
-        flex: 1;
+
+      /* S：白抜きボックス（Stage Linkブルー枠）＋Stage Linkブルーの極太S（上下すき間なし） */
+      .news-accent-s {
+        display: inline-flex;
+        align-items: flex-end;
+        justify-content: center;
+        background-color: #FFFFFF;
+        color: var(--sl-blue);
+        border: 2px solid var(--sl-blue);
+        font-family: "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
+        font-weight: 900;
+        font-size: 1.24em;
+        line-height: 0.72;
+        padding: 0 0.07em;
+        margin-right: 0.06em;
+        overflow: hidden;
+        box-sizing: border-box;
+        letter-spacing: 0;
+      }
+
+      /* 小見出し・ボタン内でのサイズ調整 */
+      .about-title .news-accent-n,
+      .about-title .news-accent-s,
+      .back-btn .news-accent-n,
+      .back-btn .news-accent-s {
+        border-width: 1.5px;
+        font-size: 1.16em;
+        line-height: 0.74;
+        padding: 0 0.08em;
+      }
+
+      .about-title .ns-tail,
+      .back-btn .ns-tail {
+        line-height: 0.92;
+        padding-bottom: 0.05em;
+      }
+
+      /* ヘッダー・ドロワー用のサイズ調整 */
+      .header-nav .news-accent-n,
+      .header-nav .news-accent-s,
+      #global-dropdown .news-accent-n,
+      #global-dropdown .news-accent-s {
+        border-width: 1.5px;
+        font-size: 1.18em;
+        line-height: 0.74;
+        padding: 0 0.08em;
+      }
+
+      .header-nav .ns-tail,
+      #global-dropdown .ns-tail {
+        line-height: 0.92;
+        padding-bottom: 0.05em;
+      }
+
+      /* ドロワー（暗背景）内のみ白黒（モノクロ）表現 */
+      #global-dropdown .news-accent-n {
+        background-color: #FFFFFF;
+        color: #1C1B1A;
+        border-color: #FFFFFF;
+      }
+
+      #global-dropdown .news-accent-s {
+        background-color: transparent;
+        color: #FFFFFF;
+        border-color: #FFFFFF;
+      }
+
+      /* 見出しリンク */
+      .news-heading-link {
+        color: inherit;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: flex-end;
+        transition: opacity 0.3s var(--apple-ease);
+      }
+
+      .news-heading-link:hover {
+        opacity: 0.72;
+      }
+
+      /* --- 6色交絡波アニメーション（見出し下バー） --- */
+      .interwoven-divider {
+        width: min(560px, 100%);
+        height: 46px;
+        margin: 8px 0 0;
+        overflow: visible;
+      }
+
+      .interwoven-divider svg {
+        width: 100%;
         height: 100%;
+        display: block;
+        overflow: visible;
       }
-      .title-pastel-line span:nth-child(1) { background-color: #ffe875; }
-      .title-pastel-line span:nth-child(2) { background-color: #e8d8f8; }
-      .title-pastel-line span:nth-child(3) { background-color: #bae1fa; }
-      .title-pastel-line span:nth-child(4) { background-color: #ffc0d1; }
-      .title-pastel-line span:nth-child(5) { background-color: #b8ebce; }
-      .title-pastel-line span:nth-child(6) { background-color: #ffd6b3; }
+
+      .interwoven-band {
+        fill: none;
+        stroke-width: 2.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        vector-effect: non-scaling-stroke;
+        mix-blend-mode: normal;
+        opacity: 0.96;
+      }
 
       /* ▼ トップ画像無限ループマーキー ▼ */
       .hero-marquee-section {
@@ -519,7 +653,7 @@
         text-underline-offset: 2px;
       }
 
-      /* ③ Stage Linkについて ／ Stage Link - News & Storiesとは（別カラーのパステルライン＋本文同色マーカー） */
+      /* ③ Stage Linkについて ／ Stage Link - News and Storiesとは（別カラーのパステルライン＋本文同色マーカー） */
       .about-section-box {
         padding: 28px 26px;
       }
@@ -553,7 +687,7 @@
         background-color: #ffc0d1; /* Stage Linkについて：パステルピンク */
       }
       .about-pastel-line.blue {
-        background-color: #bae1fa; /* Stage Link - News & Storiesとは：パステルブルー */
+        background-color: #bae1fa; /* Stage Link - News and Storiesとは：パステルブルー */
       }
 
       .about-text {
@@ -851,7 +985,9 @@
       @media (max-width: 640px) {
         .container { padding: 28px 16px; }
         .page-title { font-size: 24px; }
-        .title-pastel-line { height: 7px; }
+        .page-title .news-accent-n,
+        .page-title .news-accent-s { border-width: 1.5px; }
+        .interwoven-divider { height: 38px; margin-top: 6px; }
         .marquee-card { width: 215px; height: 138px; }
         .category-tabs { gap: 14px; }
         .tab-btn { font-size: 13px; padding: 6px 4px 8px 4px; }
@@ -895,9 +1031,12 @@
     <div id="list-view" class="container">
       <div class="page-header">
         <div class="page-title-box">
-          <h2 class="page-title">Stage Link - News &amp; Stories</h2>
-          <div class="title-pastel-line" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span>
+          <h2 class="page-title">
+            <span>Stage Link -</span>
+            <span class="ns-brand"><span class="news-accent-n">N</span><span class="ns-tail">ews</span><span class="ns-space"></span><span class="ns-tail">and</span><span class="ns-space"></span><span class="news-accent-s">S</span><span class="ns-tail">tories</span></span>
+          </h2>
+          <div class="interwoven-divider" aria-hidden="true">
+            <svg id="interwovenSvg" viewBox="0 0 600 56" preserveAspectRatio="xMidYMid meet"></svg>
           </div>
         </div>
       </div>
@@ -954,7 +1093,7 @@
             <div id="rec-grid" class="rec-grid"></div>
           </section>
 
-          <!-- ③ Stage Linkについて ／ Stage Link - News & Storiesとは（色分けパステルライン＋同色マーカー＋排他アコーディオン） -->
+          <!-- ③ Stage Linkについて ／ Stage Link - News and Storiesとは（色分けパステルライン＋同色マーカー＋排他アコーディオン） -->
           <section class="side-box about-section-box">
             <div class="about-block">
               <h4 class="about-title">Stage Linkについて</h4>
@@ -964,7 +1103,7 @@
             </div>
 
             <div class="about-block">
-              <h4 class="about-title">Stage Link - News &amp; Storiesとは</h4>
+              <h4 class="about-title">Stage Link - <span class="ns-brand"><span class="news-accent-n">N</span><span class="ns-tail">ews</span><span class="ns-space"></span><span class="ns-tail">and</span><span class="ns-space"></span><span class="news-accent-s">S</span><span class="ns-tail">tories</span></span>とは</h4>
               <span class="about-pastel-line blue" aria-hidden="true"></span>
               <p id="about-text-2" class="about-text"><span class="hl-blue">学生演劇の表現者や劇団の想い、舞台の魅力を届けるメディア</span>です。</p>
               <button type="button" id="about-btn-2" class="read-more-btn" onclick="toggleExclusiveAbout(2)">続きを読む →</button>
@@ -976,7 +1115,7 @@
 
     <!-- 記事詳細ビュー -->
     <div id="detail-view" class="detail-container">
-      <button class="back-btn" onclick="closeDetailPage()">← Stage Link - News &amp; Storiesに戻る</button>
+      <button class="back-btn" onclick="closeDetailPage()">← Stage Link - <span class="ns-brand"><span class="news-accent-n">N</span><span class="ns-tail">ews</span><span class="ns-space"></span><span class="ns-tail">and</span><span class="ns-space"></span><span class="news-accent-s">S</span><span class="ns-tail">tories</span></span>に戻る</button>
 
       <article class="notebook-sheet">
         <div class="detail-header-meta">
@@ -1006,9 +1145,30 @@
       let allNews = [];
       let currentCategory = 'すべて';
       let currentPage = 1;
-      const itemsPerPage = 7;
 
-      // 「Stage Linkについて」「Stage Link - News & Storiesとは」の短縮文と全文（見出しと同色のパステルハイライト付き）
+      // スマホ版（640px以下）は5件、PC版は7件表示
+      const mobileMediaQuery = window.matchMedia('(max-width: 640px)');
+      function getItemsPerPage() {
+        return mobileMediaQuery.matches ? 5 : 7;
+      }
+
+      // 画面幅がPC⇔スマホを跨いだら自動でページを再描画
+      function handleViewportChange() {
+        if (allNews.length === 0) return;
+        const filtered = currentCategory === 'すべて' ? allNews : allNews.filter(item => item.category === currentCategory);
+        const totalPages = Math.ceil(filtered.length / getItemsPerPage()) || 1;
+        if (currentPage > totalPages) {
+          currentPage = totalPages;
+        }
+        renderData();
+      }
+      if (mobileMediaQuery.addEventListener) {
+        mobileMediaQuery.addEventListener('change', handleViewportChange);
+      } else {
+        mobileMediaQuery.addListener(handleViewportChange);
+      }
+
+      // 「Stage Linkについて」「Stage Link - News and Storiesとは」の短縮文と全文（見出しと同色のパステルハイライト付き）
       const ABOUT_DATA = {
         1: {
           shortHtml: '<span class="hl-pink">演劇に足を運ぶ人、演劇に興味をもってくれる人を増やす</span>。その想いから、Stage Linkは生まれました。',
@@ -1016,7 +1176,7 @@
         },
         2: {
           shortHtml: '<span class="hl-blue">学生演劇の表現者や劇団の想い、舞台の魅力を届けるメディア</span>です。',
-          fullHtml: '「演劇には枠やルールがない。そのため表現者の熱やバックグラウンド、劇団の思惑によって演じ方や何をどう伝えるかは幾通りにも変化する。そのため、千の劇団があれば千の色がある一方、それらの劇団が他の劇団の色に触れる機会は非常に限られており、舞台全体の魅力を発信したり、お互いの色を重ね合わせ舞台を共創する上では、<span class="hl-blue">まず先に劇団どうしが繋がりお互いを知るところからはじめなければならない</span>。」このStage Link の企画理念に立ち、Stage Link - News &amp; Storiesでは、単に舞台の魅力を発信する媒体としてではなく、<span class="hl-blue">演劇界全体として舞台の魅力を発信するため</span>に、<span class="hl-blue">劇団どうしが繋がり異なる演劇の価値観に触れる機会と、それによる繋がりや気付きが劇団の舞台づくりに活かされること</span>を目指しています。'
+          fullHtml: '「演劇には枠やルールがない。そのため表現者の熱やバックグラウンド、劇団の思惑によって演じ方や何をどう伝えるかは幾通りにも変化する。そのため、千の劇団があれば千の色がある一方、それらの劇団が他の劇団の色に触れる機会は非常に限られており、舞台全体の魅力を発信したり、お互いの色を重ね合わせ舞台を共創する上では、<span class="hl-blue">まず先に劇団どうしが繋がりお互いを知るところからはじめなければならない</span>。」このStage Link の企画理念に立ち、Stage Link - News and Storiesでは、単に舞台の魅力を発信する媒体としてではなく、<span class="hl-blue">演劇界全体として舞台の魅力を発信するため</span>に、<span class="hl-blue">劇団どうしが繋がり異なる演劇の価値観に触れる機会と、それによる繋がりや気付きが劇団の舞台づくりに活かされること</span>を目指しています。'
         }
       };
       let openAboutId = null;
@@ -1201,8 +1361,11 @@
       }
 
       function renderData() {
+        const itemsPerPage = getItemsPerPage();
         const filtered = currentCategory === 'すべて' ? allNews : allNews.filter(item => item.category === currentCategory);
         const totalPages = Math.ceil(filtered.length / itemsPerPage) || 1;
+        if (currentPage > totalPages) currentPage = totalPages;
+
         const pageItems = filtered.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
         const listContainer = document.getElementById('news-list');
         listContainer.innerHTML = '';
@@ -1409,6 +1572,61 @@
       }
       function changePage(page) { currentPage = page; renderData(); window.scrollTo(0, 0); }
       function escapeHtml(str) { return str ? str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') : ''; }
+
+      /* News and Stories：クリアな6色の細い帯が滑らかに交絡して流れるアニメーション */
+      (function () {
+        const svg = document.getElementById("interwovenSvg");
+        if (!svg) return;
+
+        const svgNS = "http://www.w3.org/2000/svg";
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        const bands = [
+          { color: "#F7D44C", amp: 13, freq: 1.5, speed: 3.1, phase: 0.0, width: 2.8 },
+          { color: "#BA9DF5", amp: 11, freq: 1.8, speed: 2.6, phase: 1.1, width: 2.6 },
+          { color: "#6DC9F7", amp: 14, freq: 1.4, speed: 3.5, phase: 2.2, width: 3.0 },
+          { color: "#F58FB1", amp: 12, freq: 1.7, speed: 2.8, phase: 3.3, width: 2.7 },
+          { color: "#69D6A3", amp: 10, freq: 1.9, speed: 3.3, phase: 4.4, width: 2.6 },
+          { color: "#F9B07C", amp: 13, freq: 1.6, speed: 2.9, phase: 5.3, width: 2.8 }
+        ];
+
+        const WIDTH = 600;
+        const MID_Y = 28;
+        const SEGMENTS = 80;
+
+        const paths = bands.map(b => {
+          const p = document.createElementNS(svgNS, "path");
+          p.setAttribute("class", "interwoven-band");
+          p.setAttribute("stroke", b.color);
+          p.setAttribute("stroke-width", b.width);
+          svg.appendChild(p);
+          return p;
+        });
+
+        function render(tSec) {
+          bands.forEach((b, idx) => {
+            let d = "";
+            for (let i = 0; i <= SEGMENTS; i++) {
+              const u = i / SEGMENTS;
+              const x = u * WIDTH;
+              const env = Math.sin(u * Math.PI);
+              const y = MID_Y + Math.sin(u * Math.PI * 2 * b.freq - tSec * b.speed + b.phase) * b.amp * env;
+              d += (i === 0 ? "M " : " L ") + x.toFixed(1) + " " + y.toFixed(2);
+            }
+            paths[idx].setAttribute("d", d);
+          });
+        }
+
+        render(0);
+        if (reduceMotion) return;
+
+        const start = performance.now();
+        function tick(now) {
+          render((now - start) / 1000);
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      })();
     </script>
   </body>
 </html>
