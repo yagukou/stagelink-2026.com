@@ -64,11 +64,17 @@
       }
       
       .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+        flex-wrap: wrap;
         margin-bottom: 24px;
       }
       .page-title-box {
         display: inline-block;
         max-width: 100%;
+        flex-shrink: 0;
       }
       .page-title {
         font-family: var(--font-tazugane);
@@ -82,6 +88,68 @@
         align-items: flex-end;
         flex-wrap: wrap;
         gap: 0.18em;
+      }
+
+      /* ▼ ヘッダー右側ナビゲーションバー ▼ */
+      .page-header-nav {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 24px;
+        flex-wrap: wrap;
+        padding-bottom: 6px;
+        margin-left: auto;
+      }
+      .page-header-nav a {
+        position: relative;
+        color: var(--text-ink);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        padding: 6px 0 8px;
+        display: inline-flex;
+        align-items: center;
+        transition: color 0.25s var(--apple-ease), opacity 0.25s var(--apple-ease);
+        white-space: nowrap;
+      }
+      .page-header-nav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        background-color: var(--sl-red);
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.28s var(--apple-ease);
+      }
+      .page-header-nav a:hover,
+      .page-header-nav a:focus-visible {
+        color: #000;
+        opacity: 0.85;
+      }
+      .page-header-nav a:hover::after,
+      .page-header-nav a:focus-visible::after {
+        transform: scaleX(1);
+      }
+      .page-header-nav .nav-ig-link {
+        padding: 4px 2px 6px;
+      }
+      .page-header-nav .nav-ig-link svg {
+        width: 21px;
+        height: 21px;
+        display: block;
+      }
+      .page-header-nav .nav-ig-link::after {
+        background-color: var(--text-ink);
+        height: 1.5px;
+        transform: scaleX(1);
+        opacity: 0.85;
+      }
+      .page-header-nav .nav-ig-link:hover::after {
+        background-color: var(--sl-red);
       }
 
       /* --- News and Stories 共通ラッパー：全要素の下端を1つの軸に揃える --- */
@@ -653,7 +721,7 @@
         text-underline-offset: 2px;
       }
 
-      /* ③ Stage Linkについて ／ Stage Link - News and Storiesとは（別カラーのパステルライン＋本文同色マーカー） */
+      /* ③ Stage Linkについて ／ Stage Link - News and Storiesとは */
       .about-section-box {
         padding: 28px 26px;
       }
@@ -675,7 +743,6 @@
         letter-spacing: 0.04em;
         line-height: 1.4;
       }
-      /* 見出し下のパステルライン（2テーマで色分け） */
       .about-pastel-line {
         display: block;
         width: 44px;
@@ -684,12 +751,11 @@
         margin: 0 0 14px 0;
       }
       .about-pastel-line.pink {
-        background-color: #ffc0d1; /* Stage Linkについて：パステルピンク */
+        background-color: #ffc0d1;
       }
       .about-pastel-line.blue {
-        background-color: #bae1fa; /* Stage Link - News and Storiesとは：パステルブルー */
+        background-color: #bae1fa;
       }
-
       .about-text {
         font-size: 13px;
         font-weight: 400;
@@ -697,7 +763,6 @@
         color: var(--ink-sub);
         margin: 0 0 12px 0;
       }
-      /* 本文中の同色パステル蛍光ペンハイライト */
       .hl-pink {
         background: linear-gradient(transparent 50%, rgba(255, 192, 209, 0.85) 50%);
         color: #1a1918;
@@ -980,6 +1045,16 @@
         .side-column {
           width: 100%;
         }
+        .page-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 14px;
+        }
+        .page-header-nav {
+          margin-left: 0;
+          justify-content: flex-start;
+          gap: 16px 20px;
+        }
       }
 
       @media (max-width: 640px) {
@@ -987,6 +1062,8 @@
         .page-title { font-size: 24px; }
         .page-title .news-accent-n,
         .page-title .news-accent-s { border-width: 1.5px; }
+        .page-header-nav { gap: 10px 16px; }
+        .page-header-nav a { font-size: 13px; padding: 4px 0 6px; }
         .interwoven-divider { height: 38px; margin-top: 6px; }
         .marquee-card { width: 215px; height: 138px; }
         .category-tabs { gap: 14px; }
@@ -1039,6 +1116,21 @@
             <svg id="interwovenSvg" viewBox="0 0 600 56" preserveAspectRatio="xMidYMid meet"></svg>
           </div>
         </div>
+
+        <!-- ヘッダー右側ナビゲーションバー -->
+        <nav class="page-header-nav" aria-label="Stage Link ナビゲーション">
+          <a href="https://stagelink-2026.com">Stage Link トップ</a>
+          <a href="https://stagelink-2026.com/what.html">活動紹介</a>
+          <a href="https://stagelink-2026.com/Philosophy.html">Stage Linkについて</a>
+          <a href="https://stagelink-2026.com/Inquiry.html">問い合わせ</a>
+          <a class="nav-ig-link" href="https://www.instagram.com/stagelink_2026/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" ry="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </a>
+        </nav>
       </div>
 
       <!-- トップ画像マーキー -->
@@ -1093,7 +1185,7 @@
             <div id="rec-grid" class="rec-grid"></div>
           </section>
 
-          <!-- ③ Stage Linkについて ／ Stage Link - News and Storiesとは（色分けパステルライン＋同色マーカー＋排他アコーディオン） -->
+          <!-- ③ Stage Linkについて ／ Stage Link - News and Storiesとは -->
           <section class="side-box about-section-box">
             <div class="about-block">
               <h4 class="about-title">Stage Linkについて</h4>
@@ -1168,7 +1260,6 @@
         mobileMediaQuery.addListener(handleViewportChange);
       }
 
-      // 「Stage Linkについて」「Stage Link - News and Storiesとは」の短縮文と全文（見出しと同色のパステルハイライト付き）
       const ABOUT_DATA = {
         1: {
           shortHtml: '<span class="hl-pink">演劇に足を運ぶ人、演劇に興味をもってくれる人を増やす</span>。その想いから、Stage Linkは生まれました。',
@@ -1196,7 +1287,6 @@
         document.getElementById('progress-bar').style.width = percent + '%';
       });
 
-      // 片方を開くと、もう片方は自動的に「続きを読む →」に戻る排他制御
       function toggleExclusiveAbout(id) {
         openAboutId = (openAboutId === id) ? null : id;
         [1, 2].forEach(num => {
@@ -1212,7 +1302,6 @@
         });
       }
 
-      // image_url から「サムネイル」「おすすめフラグ(rec:1)」「本文用画像配列」を抽出
       function parseImagesAndMeta(imageUrlStr) {
         if (!imageUrlStr || imageUrlStr.trim() === '') return { thumb: null, isRecommended: false, inlines: [] };
         const parts = imageUrlStr.split(',').map(s => s.trim()).filter(Boolean);
@@ -1231,7 +1320,6 @@
         return { thumb, isRecommended, inlines };
       }
 
-      // content の先頭にある <!--SUB:...--> から「サブタイトル」と「本文」を分離
       function parseSubtitleAndBody(rawContent) {
         if (!rawContent) return { subtitle: '', body: '' };
         const match = rawContent.match(/^<!--SUB:([\s\S]*?)-->\s*/);
@@ -1301,7 +1389,6 @@
         section.style.display = 'block';
       }
 
-      // 右サイドバー「Editor's Recommendation」の描画
       function renderRecommendations() {
         const section = document.getElementById('rec-section');
         const grid = document.getElementById('rec-grid');
@@ -1456,7 +1543,6 @@
 
         document.getElementById('detail-content-area').innerHTML = bodyHtml;
 
-        // 前後の記事（次へ・前へ）ナビゲーションの生成
         const currentIndex = allNews.findIndex(n => n.id === item.id);
         const prevItem = currentIndex > 0 ? allNews[currentIndex - 1] : null;
         const nextItem = (currentIndex !== -1 && currentIndex < allNews.length - 1) ? allNews[currentIndex + 1] : null;
